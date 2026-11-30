@@ -1,0 +1,127 @@
+2026-11-30T11:10:43+00:00 server kw 'guance' dated=True: total=0
+2026-11-30T11:10:44+00:00 server kw 'guance' dated=False: total=6
+2026-11-30T11:10:54+00:00 server kw 'guancia' dated=True: total=0
+2026-11-30T11:10:55+00:00 server kw 'guancia' dated=False: total=6
+2026-11-30T11:10:56+00:00 server kw 'gote' dated=True: total=0
+2026-11-30T11:10:57+00:00 server kw 'gote' dated=False: total=0
+2026-11-30T11:10:58+00:00 server kw 'gota' dated=True: total=0
+2026-11-30T11:10:59+00:00 server kw 'gota' dated=False: total=4
+2026-11-30T11:11:00+00:00 server kw 'pomelli' dated=True: total=0
+2026-11-30T11:11:01+00:00 server kw 'pomelli' dated=False: total=18
+2026-11-30T11:11:02+00:00 server kw 'pomello' dated=True: total=1
+2026-11-30T11:11:03+00:00 server kw 'pomello' dated=False: total=37
+2026-11-30T11:11:04+00:00 server kw 'zigomi' dated=True: total=0
+2026-11-30T11:11:05+00:00 server kw 'zigomi' dated=False: total=0
+2026-11-30T11:11:06+00:00 server kw 'labbra' dated=True: total=0
+2026-11-30T11:11:07+00:00 server kw 'labbra' dated=False: total=26
+2026-11-30T11:11:08+00:00 server kw 'labbro' dated=True: total=3
+2026-11-30T11:11:09+00:00 server kw 'labbro' dated=False: total=44
+2026-11-30T11:11:10+00:00 server kw 'incarnato' dated=True: total=8
+2026-11-30T11:11:12+00:00 server kw 'incarnato' dated=False: total=64
+2026-11-30T11:11:13+00:00 server kw 'incarnati' dated=True: total=5
+2026-11-30T11:11:14+00:00 server kw 'incarnati' dated=False: total=29
+2026-11-30T11:11:15+00:00 server kw 'rossore' dated=True: total=0
+2026-11-30T11:11:16+00:00 server kw 'rossore' dated=False: total=29
+2026-11-30T11:11:17+00:00 server kw 'arrossate' dated=True: total=0
+2026-11-30T11:11:18+00:00 server kw 'arrossate' dated=False: total=0
+2026-11-30T11:11:19+00:00 server kw 'arrossati' dated=True: total=0
+2026-11-30T11:11:20+00:00 server kw 'arrossati' dated=False: total=1
+2026-11-30T11:11:21+00:00 server kw 'arrossato' dated=True: total=0
+2026-11-30T11:11:22+00:00 server kw 'arrossato' dated=False: total=0
+2026-11-30T11:11:25+00:00 server kw 'tocchi' dated=True: total=104
+2026-11-30T11:11:33+00:00 server kw 'tocchi' dated=False: total=357
+2026-11-30T11:11:34+00:00 server kw 'tocco' dated=True: total=23
+2026-11-30T11:11:47+00:00 server kw 'tocco' dated=False: total=157
+2026-11-30T11:11:48+00:00 server kw 'macchie' dated=True: total=44
+2026-11-30T11:11:58+00:00 server kw 'macchie' dated=False: total=425
+2026-11-30T11:11:59+00:00 server kw 'macchia' dated=True: total=13
+2026-11-30T11:12:06+00:00 server kw 'macchia' dated=False: total=272
+2026-11-30T11:12:07+00:00 server kw 'punti rossi' dated=True: total=21
+2026-11-30T11:12:09+00:00 server kw 'punti rossi' dated=False: total=81
+2026-11-30T11:12:10+00:00 server kw 'puntini' dated=True: total=20
+2026-11-30T11:12:12+00:00 server kw 'puntini' dated=False: total=85
+2026-11-30T11:12:13+00:00 server kw 'puntini rossi' dated=True: total=4
+2026-11-30T11:12:14+00:00 server kw 'puntini rossi' dated=False: total=9
+2026-11-30T11:12:15+00:00 server kw 'pennellate' dated=True: total=1
+2026-11-30T11:12:16+00:00 server kw 'pennellate' dated=False: total=4
+2026-11-30T11:12:17+00:00 server kw 'pennellata' dated=True: total=0
+2026-11-30T11:12:18+00:00 server kw 'pennellata' dated=False: total=23
+2026-11-30T11:12:19+00:00 server kw 'vermiglione' dated=True: total=0
+2026-11-30T11:12:20+00:00 server kw 'vermiglione' dated=False: total=1
+2026-11-30T11:12:21+00:00 server kw 'vermiglio' dated=True: total=0
+2026-11-30T11:12:22+00:00 server kw 'vermiglio' dated=False: total=20
+2026-11-30T11:12:23+00:00 server kw 'cinabro' dated=True: total=25
+2026-11-30T11:12:25+00:00 server kw 'cinabro' dated=False: total=52
+2026-11-30T11:12:26+00:00 server kw 'minio' dated=True: total=24
+2026-11-30T11:12:28+00:00 server kw 'minio' dated=False: total=95
+2026-11-30T11:12:29+00:00 server kw 'coloritura' dated=True: total=3
+2026-11-30T11:12:30+00:00 server kw 'coloritura' dated=False: total=15
+2026-11-30T11:12:31+00:00 server kw 'colorito' dated=True: total=3
+2026-11-30T11:12:32+00:00 server kw 'colorito' dated=False: total=24
+2026-11-30T11:12:33+00:00 server kw 'lumeggiature' dated=True: total=1
+2026-11-30T11:12:34+00:00 server kw 'lumeggiature' dated=False: total=7
+2026-11-30T11:12:35+00:00 server kw 'lumeggiato' dated=True: total=1
+2026-11-30T11:12:36+00:00 server kw 'lumeggiato' dated=False: total=3
+2026-11-30T11:12:37+00:00 server kw 'acquerellatura' dated=True: total=0
+2026-11-30T11:12:38+00:00 server kw 'acquerellatura' dated=False: total=4
+2026-11-30T11:12:39+00:00 server kw 'acquerellato' dated=True: total=2
+2026-11-30T11:12:42+00:00 server kw 'acquerellato' dated=False: total=70
+2026-11-30T11:12:43+00:00 server kw 'acquerellati' dated=True: total=7
+2026-11-30T11:12:46+00:00 server kw 'acquerellati' dated=False: total=108
+2026-11-30T11:12:47+00:00 server kw 'acquarellato' dated=True: total=2
+2026-11-30T11:12:48+00:00 server kw 'acquarellato' dated=False: total=43
+2026-11-30T11:12:49+00:00 server kw 'volto' dated=True: total=44
+2026-11-30T11:12:59+00:00 server kw 'volto' dated=False: total=489
+2026-11-30T11:13:00+00:00 server kw 'volti' dated=True: total=24
+2026-11-30T11:13:04+00:00 server kw 'volti' dated=False: total=171
+2026-11-30T11:13:06+00:00 server kw 'viso' dated=True: total=35
+2026-11-30T11:13:10+00:00 server kw 'viso' dated=False: total=157
+2026-11-30T11:13:11+00:00 server kw 'visi' dated=True: total=6
+2026-11-30T11:13:12+00:00 server kw 'visi' dated=False: total=44
+2026-11-30T11:13:13+00:00 server kw 'carnagione' dated=True: total=0
+2026-11-30T11:13:14+00:00 server kw 'carnagione' dated=False: total=3
+2026-11-30T11:13:17+00:00 server kw 'disegno a penna' dated=True: total=130
+2026-11-30T11:13:18+00:00 server kw 'disegno a penna' dated=False: total=1041
+2026-11-30T11:13:22+00:00 server kw 'disegni a penna' dated=True: total=137
+2026-11-30T11:13:23+00:00 server kw 'disegni a penna' dated=False: total=1230
+2026-11-30T11:13:24+00:00 server kw 'disegnato a penna' dated=True: total=16
+2026-11-30T11:13:27+00:00 server kw 'disegnato a penna' dated=False: total=128
+2026-11-30T11:13:28+00:00 server kw 'joues' dated=True: total=0
+2026-11-30T11:13:29+00:00 server kw 'joues' dated=False: total=0
+2026-11-30T11:13:30+00:00 server kw 'lèvres' dated=True: total=0
+2026-11-30T11:13:31+00:00 server kw 'lèvres' dated=False: total=0
+2026-11-30T11:13:32+00:00 server kw 'carnation' dated=True: total=0
+2026-11-30T11:13:33+00:00 server kw 'carnation' dated=False: total=0
+2026-11-30T11:13:34+00:00 server kw 'rehauts' dated=True: total=0
+2026-11-30T11:13:35+00:00 server kw 'rehauts' dated=False: total=0
+2026-11-30T11:13:36+00:00 server kw 'lavis' dated=True: total=5
+2026-11-30T11:13:37+00:00 server kw 'lavis' dated=False: total=19
+2026-11-30T11:13:38+00:00 server kw 'vermillon' dated=True: total=0
+2026-11-30T11:13:39+00:00 server kw 'vermillon' dated=False: total=0
+2026-11-30T11:13:40+00:00 server kw 'touches de rouge' dated=True: total=0
+2026-11-30T11:13:41+00:00 server kw 'touches de rouge' dated=False: total=0
+2026-11-30T11:13:42+00:00 server kw 'Wangen' dated=True: total=0
+2026-11-30T11:13:43+00:00 server kw 'Wangen' dated=False: total=0
+2026-11-30T11:13:44+00:00 server kw 'Lippen' dated=True: total=0
+2026-11-30T11:13:45+00:00 server kw 'Lippen' dated=False: total=0
+2026-11-30T11:13:46+00:00 server kw 'Inkarnat' dated=True: total=0
+2026-11-30T11:13:47+00:00 server kw 'Inkarnat' dated=False: total=0
+2026-11-30T11:13:48+00:00 server kw 'Zinnober' dated=True: total=0
+2026-11-30T11:13:49+00:00 server kw 'Zinnober' dated=False: total=0
+2026-11-30T11:13:50+00:00 server kw 'laviert' dated=True: total=0
+2026-11-30T11:13:51+00:00 server kw 'laviert' dated=False: total=0
+2026-11-30T11:13:52+00:00 server kw 'Federzeichnung' dated=True: total=0
+2026-11-30T11:13:53+00:00 server kw 'Federzeichnung' dated=False: total=0
+2026-11-30T11:13:54+00:00 server kw 'cheeks' dated=True: total=0
+2026-11-30T11:13:55+00:00 server kw 'cheeks' dated=False: total=0
+2026-11-30T11:13:56+00:00 server kw 'lips' dated=True: total=0
+2026-11-30T11:13:57+00:00 server kw 'lips' dated=False: total=2
+2026-11-30T11:13:58+00:00 server kw 'flesh' dated=True: total=0
+2026-11-30T11:13:59+00:00 server kw 'flesh' dated=False: total=1
+2026-11-30T11:14:00+00:00 server kw 'tinted' dated=True: total=0
+2026-11-30T11:14:01+00:00 server kw 'tinted' dated=False: total=0
+2026-11-30T11:14:02+00:00 server kw 'pen drawing' dated=True: total=0
+2026-11-30T11:14:03+00:00 server kw 'pen drawing' dated=False: total=0
+2026-11-30T11:14:04+00:00 server kw 'vermilion' dated=True: total=0
+2026-11-30T11:14:05+00:00 server kw 'vermilion' dated=False: total=0
+2026-11-30T11:14:05+00:00 server keyword cross-check DONE

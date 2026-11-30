@@ -1,0 +1,1303 @@
+{
+   "context":{
+      "action":"https://manus.iccu.sbn.it/risultati-ricerca-manoscritti/-/manus-search/results",
+      "method":"post",
+      "class":"search-block-1",
+      "fields":[
+         
+   		
+		{"fieldType":"row","size":"inline","direction":"end","fields":[
+				{"fieldType":"button","type":"reset","bgWhite":"true","label":"Annulla"},
+				{"fieldType":"button","type":"submit","bgWhite":"true","label":"Cerca"}
+			]
+		},
+         {"fieldType":"fixed-info-row","fixed":"Criteri di ricerca","label":"Criteri di ricerca","fields":[
+				{"fieldType":"row","size":"inline","direction":"end","fields":[
+						
+						{"fieldType":"button","type":"reset","bgWhite":"true","label":"Annulla"},
+						{"fieldType":"button","type":"submit","bgWhite":"true","label":"Cerca"}
+					]
+				}
+			]
+		},
+        {
+	        "fieldType":"row",
+	        "groupLabel":"Parole chiave",
+	        "size":12,
+	        "fields":[
+		         {
+		            "fieldType":"row",
+		            "size":"inline",
+		            "previewGroup":"Parole chiave = [0] ([1])",
+		            "fields":[
+		               {
+		                  "fieldType":"input",
+		                  "type":"search",
+		                  "virtualKeyboard":true,
+		                  "name":"item:1016:Keywords",
+		                  "placeholder":"Parole chiave",
+		                  "inlineSize":"grow"
+		               },
+		               {
+		                  "fieldType":"select",
+		                  "name":"struct:1016",
+		                  "options":[
+		                  		{"value":"ricerca.parole_tutte:4=6","label":"Tutte le parole"},
+			              	 	{"value":"ricerca.parole_almeno_una:@or@","label":"Almeno una parola"},
+			              		{"value":"ricerca.frase:4=1","label":"Frase"}
+		                  ]
+		               }               
+		            ]
+		         }
+		     ]
+		 },
+         {
+            "fieldType":"row",
+            "fields":[
+               {
+                        "fieldType":"row",
+	        			"groupLabel":"Biblioteche e fondi",
+                        "fields":[
+                           {
+                              "fieldType":"collapse",
+                              "label":"Biblioteche e fondi",
+                              "size":12,
+                              "id":1,
+                              "fields":[
+                                 {
+                                    "fieldType":"row",
+                                    "fields":[
+                                       {
+                                          "fieldType":"multi-autocomplete",
+                                          "placeholder":"Inizia a scrivere il nome della biblioteca e seleziona il fondo da aggiungere alla lista",
+                                          "name":"item:4088:fondi",
+                                          "size":12,
+                                          "url":"/o/manus-api/libraries-autocomplete"
+                                       }
+                                    ]
+                                 }
+                              ]
+                           }
+                        ]
+                     },
+                     {
+                        "fieldType":"row",
+                        "fields":[
+                           {
+                              "fieldType":"collapse",
+                              "label":"Segnature",
+                              "groupLabel":"Segnature",
+                              "size":12,
+                              "id":2,
+                              "fields":[
+                                 {
+                                    "fieldType":"row",
+                                    "size":"inline",
+                                    "fields":[
+                                       {
+                                          "fieldType":"input",
+                                          "virtualKeyboard":true,
+                                          "placeholder":"Segnature",
+                                          "name":"item:3091:segnature",
+                                          "preview":"Segnature = ",
+                                          "inlineSize":"grow",
+                                          "size":9
+                                       },
+                                       {
+						                  "fieldType":"select",
+						                  "name":"struct:3091",
+						                  "options":[
+						                  		{"value":"ricerca.frase:4=1","label":"Frase"},
+							              	 	{"value":"ricerca.frase.esatta","label":"Frase esatta"}
+						                  ],
+                                          "size":3
+						               }
+                                    ]
+                                 },
+                                 {
+                                    "fieldType":"row",
+                                    "size":"inline",
+                                    "fields":[
+                                       {
+                                          "fieldType":"input",
+                                          "virtualKeyboard":true,
+                                          "placeholder":"Antiche segnature",
+                                          "preview":"Antiche segnature = ",
+                                          "name":"item:4091:antica.segnature",
+                                          "inlineSize":"grow",
+                                          "size":9
+                                       },
+                                       {
+						                  "fieldType":"select",
+						                  "name":"struct:4091",
+						                  "options":[
+						                  		{"value":"ricerca.parole_tutte:4=6","label":"Tutte le parole"},
+							              	 	{"value":"ricerca.parole_almeno_una:@or@","label":"Almeno una parola"},
+							              		{"value":"ricerca.frase:4=1","label":"Frase"}
+						                  ],
+                                          "size":3
+						               }
+                                    ]
+                                 },
+                                 {
+                                    "fieldType":"row",
+                                    "size":"inline",
+                                    "fields":[
+                                       {
+                                          "fieldType":"input",
+                                          "virtualKeyboard":true,
+                                          "placeholder":"Alias",
+                                          "preview":"Alias = ",
+                                          "name":"item:5091:nickname",
+                                          "inlineSize":"grow",
+                                          "size":9
+                                       },
+                                       {
+						                  "fieldType":"select",
+						                  "name":"struct:5091",
+						                  "options":[
+						                  		{"value":"ricerca.parole_tutte:4=6","label":"Tutte le parole"},
+							              	 	{"value":"ricerca.parole_almeno_una:@or@","label":"Almeno una parola"},
+							              		{"value":"ricerca.frase:4=1","label":"Frase"}
+						                  ],
+                                          "size":3
+						               }
+                                    ]
+                                 }
+                              ]
+                           }
+                        ]
+                     },
+                     {
+                        "fieldType":"row",
+                        "fields":[
+                           {
+                              "fieldType":"collapse",
+                              "label":"Datazione",
+                              "groupLabel":"Datazione",
+                              "size":12,
+                              "id":"1-3",
+                              "fields":[
+                                 {
+                                    "fieldType":"row",
+                                    "fields":[
+                                       	{"fieldType":"input","preview":"Datazione manoscritto da = ","placeholder":"(aaaa) Datazione manoscritto da","name":"filter:31:Anno_manoscritto:4:4","size":6},
+              							{"fieldType":"input","preview":"Datazione manoscritto a = ","placeholder":"(aaaa) Datazione manoscritto a","name":"filter:31:Anno_manoscritto:2:4","size":6}
+                                    ]
+                                 },
+                                 {
+                                    "fieldType":"row",
+                                    "fields":[
+                                       	{"fieldType":"input","preview":"Datazione legatura da = ","placeholder":"(aaaa) Datazione legatura da","name":"filter:6031:Anno_legatura:4:4","size":6},
+              							{"fieldType":"input","preview":"Datazione legatura a = ","placeholder":"(aaaa) Datazione legatura a","name":"filter:6031:Anno_legatura:2:4","size":6}
+                                    ]
+                                 },
+                                 {
+                                    "fieldType":"row",
+                                    "fields":[
+                                       	{"fieldType":"input","preview":"Datazione decorazione da = ","placeholder":"(aaaa) Datazione decorazione da","name":"filter:2031:Anno_decorazione:4:4","size":6},
+              							{"fieldType":"input","preview":"Datazione decorazione a = ","placeholder":"(aaaa) Datazione decorazione a","name":"filter:2031:Anno_decorazione:2:4","size":6}
+                                    ]
+                                 },
+                                 {
+                                    "fieldType":"row",
+                                    "fields":[
+                                       	{"fieldType":"input","preview":"Datazione carteggio da = ","placeholder":"(aaaammgg) Datazione carteggio da","name":"filter:5031:DataDaCarteggio","size":6},
+              							{"fieldType":"input","preview":"Datazione carteggio a = ","placeholder":"(aaaammgg) Datazione carteggio a","name":"filter:5032:DataACarteggio","size":6}
+                                    ]
+                                 }
+                              ]
+                           }
+                        ]
+                     },
+                     {
+                        "fieldType":"row",
+                        "fields":[
+                           {
+                              "fieldType":"collapse",
+                              "label":"Codici e identificatori",
+                              "groupLabel":"Codici e identificatori",
+                              "size":12,
+                              "id":"1-1",
+                              "fields":[
+                                 {
+                                    "fieldType":"row",
+                                    "size":"inline",
+                                    "fields":[
+                                       {
+                                          "fieldType":"input",
+                                          "placeholder":"CNMD",
+                                          "preview":"CNMD = ",
+                                          "name":"item:1032:Cnmd",
+                                          "inlineSize":"grow"
+                                       }
+                                    ]
+                                 },
+                                 {
+                                    "fieldType":"row",
+                                    "size":"inline",
+                                    "fields":[
+                                       {
+                                          "fieldType":"input",
+                                          "placeholder":"CNMS",
+                                          "preview":"CNMS = ",
+                                          "name":"item:4032:Cnms",
+                                          "inlineSize":"grow"
+                                       }
+                                    ]
+                                 },
+                                 {
+                                    "fieldType":"row",
+                                    "size":"inline",
+                                    "fields":[
+                                       {
+                                          "fieldType":"input",
+                                          "placeholder":"Numero di inventario",
+                                          "preview":"Numero di inventario = ",
+                                          "name":"item:9032:inventario",
+                                          "inlineSize":"grow"
+                                       }
+                                    ]
+                                 }
+                              ]
+                           }
+                        ]
+                     },
+                     {
+                        "fieldType":"row",
+                        "fields":[
+                           {
+                              "fieldType":"collapse",
+                              "label":"Scrittura e mani",
+                              "groupLabel":"Scrittura e mani",
+                              "size":12,
+                              "id":7,
+                              "fields":[
+                                 {
+                                    "fieldType":"row",
+                                    "fields":[
+                                       {
+                                          "fieldType":"input",
+                                          "virtualKeyboard":true,
+                                          "name":"item:5001:ScritturaMani",
+                                          "size":12,
+                                          "preview":"Scrittura e mani = ",
+                                          "placeholder":"Scrittura e mani"
+                                       }
+                                    ]
+                                 }
+                              ]
+                           }
+                        ]
+                     },
+                     {
+                        "fieldType":"row",
+                        "fields":[
+                           {
+                              "fieldType":"collapse",
+                              "label":"Elemento di raggruppamento",
+                              "groupLabel":"Elemento di raggruppamento",
+                              "size":12,
+                              "id":7,
+                              "fields":[
+                                 {
+                                    "fieldType":"row",
+                                    "fields":[
+                                       {
+		                                   "fieldType":"row",
+		                                   "fields":[
+		                                       {"fieldType":"select","multiple":false,"name":"raggruppamento_s","size":12,,"preview":"Elemento di raggruppamento: ","placeholder":"Elemento di raggruppamento","allowClear":true,"options":"/o/manus-api/select?param=raggruppamento_s"}
+		                                   ]
+		                               }
+                                    ]
+                                 }
+                              ]
+                           }
+                        ]
+                     },
+                     {
+                        "fieldType":"row",
+                        "fields":[
+                           {
+                              "fieldType":"collapse",
+                              "label":"Lingua",
+                              "groupLabel":"Lingua",
+                              "size":12,
+                              "id":3,
+                              "fields":[
+                                 {
+                                    "fieldType":"row",
+                                    "fields":[
+                                       {
+                                          "fieldType":"select",
+                                          "name":"item:54:Lingua",
+                                          "size":12,
+                                          "placeholder":"Seleziona lingua",
+                                          "preview":"Lingua: ",
+                                          "allowClear":true,
+                                          "multiple":true,
+                                          "options":"/o/manus-api/lingue"
+                                       }
+                                    ]
+                                 }
+                              ]
+                           }
+                        ]
+                     },
+                     {
+                        "fieldType":"row",
+                        "fields":[
+                           {
+                              "fieldType":"collapse",
+                              "label":"Nome e responsabilità",
+                              "groupLabel":"Nome e responsabilità",
+                              "size":12,
+                              "id":4,
+                              "fields":[
+                                 {
+                                    "fieldType":"row",
+                                    "isFirst": true,
+                                    "previewGroup":"[0] = [1] ([2])__last AND tsal__",
+                                    "fields":[
+                                    	{
+                                          "fieldType":"select",
+                                          "name":"fieldop[0]",
+                                          "size":2,
+                                          "hideIfFirst":true,
+                                          "options":[
+                                             	{"value":"AND:@and@","label":"AND"},
+	              								{"value":"OR:@or@","label":"OR"}
+                                          ]
+                                        },
+                                        {
+                                          "fieldType":"select",
+                                          "name":"fieldaccess[0]",
+                                          "size":3,
+                                          "placeholder":"Responsabilità",
+                                          "options":[
+                                          	 {
+                                                "value":"nome_t:1003",
+                                                "label":""
+                                             },
+                                             {
+                                                "value":"nome_altraRelazioneDiDE_t:20001",
+                                                "label":"Altra relazione di DE"
+                                             },
+                                          	 {
+                                                "value":"nome_certificatore_t:20002",
+                                                "label":"Certificatore"
+                                             },
+                                          	 {
+                                                "value":"nome_committente_t:20003",
+                                                "label":"Committente"
+                                             },
+                                          	 {
+                                                "value":"nome_copista_t:20004",
+                                                "label":"Copista"
+                                             },
+                                          	 {
+                                                "value":"nome_illustratore_t:20005",
+                                                "label":"Illustratore"
+                                             },
+                                          	 {
+                                                "value":"nome_legatore_t:20006",
+                                                "label":"Legatore"
+                                             },
+                                          	 {
+                                                "value":"nome_lettore_t:20007",
+                                                "label":"Lettore"
+                                             },
+                                          	 {
+                                                "value":"nome_libraio_t:20008",
+                                                "label":"Libraio"
+                                             },
+                                          	 {
+                                                "value":"nome_notaio_t:20010",
+                                                "label":"Notaio"
+                                             },
+                                          	 {
+                                                "value":"nome_possessore_t:20011",
+                                                "label":"Possessore"
+                                             },
+                                          	 {
+                                                "value":"nome_provenienza_t:20012",
+                                                "label":"Provenienza"
+                                             },
+                                          	 {
+                                                "value":"nome_raccoglitore_t:20013",
+                                                "label":"Raccoglitore"
+                                             },
+                                          	 {
+                                                "value":"nome_restauratore_t:20014",
+                                                "label":"Restauratore"
+                                             },
+                                          	 {
+                                                "value":"nome_altraRelazioneDiDI_t:20015",
+                                                "label":"Altra relazione di DI"
+                                             },
+                                          	 {
+                                                "value":"nome_amministratore_t:20016",
+                                                "label":"Amministratore"
+                                             },
+                                          	 {
+                                                "value":"nome_autore_t:20017",
+                                                "label":"Autore"
+                                             },
+                                          	 {
+                                                "value":"nome_autoreIncerto_t:20018",
+                                                "label":"Autore incerto"
+                                             },
+                                          	 {
+                                                "value":"nome_commentatore_t:20019",
+                                                "label":"Commentatore"
+                                             },
+                                          	 {
+                                                "value":"nome_compositore_t:20020",
+                                                "label":"Compositore"
+                                             },
+                                          	 {
+                                                "value":"nome_dedicatario_t:20021",
+                                                "label":"Dedicatario"
+                                             },
+                                          	 {
+                                                "value":"nome_destinatario_t:20022",
+                                                "label":"Destinatario"
+                                             },
+                                          	 {
+                                                "value":"nome_epitomatore_t:20023",
+                                                "label":"Epitomatore"
+                                             },
+                                          	 {
+                                                "value":"nome_glossatore_t:20024",
+                                                "label":"Glossatore"
+                                             },
+                                          	 {
+                                                "value":"nome_traduttore_t:20025",
+                                                "label":"Traduttore"
+                                             },
+                                          	 {
+                                                "value":"nome_translitteratore_t:20026",
+                                                "label":"Translitteratore"
+                                             },
+                                          	 {
+                                                "value":"nome_volgarizzatore_t:20027",
+                                                "label":"Volgarizzatore"
+                                             },
+                                          	 {
+                                                "value":"nome_altraRelazioneDiDIDiCarteggio_t:20028",
+                                                "label":"Altra relazione di DI di carteggio"
+                                             },
+                                          	 {
+                                                "value":"nome_autoreCitatoDiCarteggio_t:20029",
+                                                "label":"Autore citato di carteggio"
+                                             },
+                                          	 {
+                                                "value":"nome_certificatoreDiCarteggio_t:20030",
+                                                "label":"Certificatore di carteggio"
+                                             },
+                                          	 {
+                                                "value":"nome_copistaDiCarteggio_t:20031",
+                                                "label":"Copista di carteggio"
+                                             },
+                                          	 {
+                                                "value":"nome_destinatarioDiCarteggio_t:20032",
+                                                "label":"Destinatario di carteggio"
+                                             },
+                                          	 {
+                                                "value":"nome_destinatarioIncertoDiCarteggio_t:20033",
+                                                "label":"Destinatario incerto di carteggio"
+                                             },
+                                          	 {
+                                                "value":"nome_mittenteDiCarteggio_t:20034",
+                                                "label":"Mittente di carteggio"
+                                             },
+                                          	 {
+                                                "value":"nome_mittenteIncertoDiCarteggio_t:20035",
+                                                "label":"Mittente incerto di carteggio"
+                                             },
+                                          	 {
+                                                "value":"nome_giudiceAiContratti_t:20036",
+                                                "label":"Giudice ai contratti"
+                                             },
+                                          	 {
+                                                "value":"nome_ufficialeDiCancelleria_t:20037",
+                                                "label":"Ufficiale di cancelleria"
+                                             },
+                                          	 {
+                                                "value":"nome_emittente_t:20038",
+                                                "label":"Emittente"
+                                             },
+                                          	 {
+                                                "value":"nome_testimone_t:20039",
+                                                "label":"Testimone"
+                                             },
+                                          	 {
+                                                "value":"nome_emittenteDiDocumento_t:20040",
+                                                "label":"Emittente del documento"
+                                             },
+                                          	 {
+                                                "value":"nome_testimoneDiDocumento_t:20041",
+                                                "label":"Testimone del documento"
+                                             },
+                                          	 {
+                                                "value":"nome_destinatarioDiDocumento_t:20042",
+                                                "label":"Destinatario del documento"
+                                             },
+                                             {
+                                                "value":"nome_altraRelazioneDiDIDiDocumento_t:20043",
+                                                "label":"Altra relazione di DI di documento"
+                                             },
+                                             {
+                                                "value":"nome_lettoreAnnotatore_t:20050",
+                                                "label":"Lettore/Annotatore"
+                                             }
+                                          ]
+                                       },
+                                       {
+						                  "fieldType":"select",
+						                  "name":"fieldstruct[0]",
+						                  "size":3,
+						                  "placeholder":"frase",
+						                  "options":[
+						                  		{"value":"ricerca.parole_tutte:4=6","label":"Tutte le parole"},
+							              	 	{"value":"ricerca.parole_almeno_una:@or@","label":"Almeno una parola"},
+							              		{"value":"ricerca.frase:4=1","label":"Frase"},
+							              		{"value":"ricerca.frase_esatta:4=7","label":"Frase esatta"}
+						                  ]
+						               },
+                                       {
+                                          "fieldType":"input",
+                                          "virtualKeyboard":true,
+                                          "placeholder":"Nome",
+                                          "name":"fieldvalue[0]",
+                                          "inlineSize":"grow",
+                                          "autocomplete": {
+                    						"url": "/o/manus-api/autocomplete?name=nome&facet=nome_s",
+						                    "name": "query",
+						                    "relateds":[
+		                                    	"[name='fieldaccess[0]']"
+		                                    ],
+						                    "select": {
+						                      "name": "fieldstruct[0]",
+						                      "value": "ricerca.frase_esatta:4=7"
+						                    }
+						                  }
+                                       }
+                                    ]
+                                 },
+                                 {"fieldType":"row","fields":[
+	                                 {"fieldType":"add-row","multiple":"Aggiungi criterio su nome","isFirst": true,
+				              			"fields":[
+				              				
+				              			],
+										"row":{"fieldType":"row","size":12,"previewGroup":"[0] = [1] ([2])__last [3]tsal__","fields":[
+					              				{
+		                                          "fieldType":"select",
+		                                          "name":"fieldop1[0]",
+		                                          "size":2,
+		                                          "hideIfFirst":true,
+		                                          "options":[
+		                                             	{"value":"AND:@and@","label":"AND"},
+			              								{"value":"OR:@or@","label":"OR"}
+		                                          ]
+		                                        },
+		                                        {
+		                                          "fieldType":"select",
+		                                          "name":"fieldaccess1[0]",
+		                                          "size":3,
+		                                          "placeholder":"Responsabilità",
+		                                          "options":[
+		                                             {
+		                                                "value":"nome_altraRelazioneDiDE_t:20001",
+		                                                "label":"Altra relazione di DE"
+		                                             },
+		                                          	 {
+		                                                "value":"nome_certificatore_t:20002",
+		                                                "label":"Certificatore"
+		                                             },
+		                                          	 {
+		                                                "value":"nome_committente_t:20003",
+		                                                "label":"Committente"
+		                                             },
+		                                          	 {
+		                                                "value":"nome_copista_t:20004",
+		                                                "label":"Copista"
+		                                             },
+		                                          	 {
+		                                                "value":"nome_illustratore_t:20005",
+		                                                "label":"Illustratore"
+		                                             },
+		                                          	 {
+		                                                "value":"nome_legatore_t:20006",
+		                                                "label":"Legatore"
+		                                             },
+		                                          	 {
+		                                                "value":"nome_lettore_t:20007",
+		                                                "label":"Lettore"
+		                                             },
+		                                          	 {
+		                                                "value":"nome_libraio_t:20008",
+		                                                "label":"Libraio"
+		                                             },
+		                                          	 {
+		                                                "value":"nome_notaio_t:20010",
+		                                                "label":"Notaio"
+		                                             },
+		                                          	 {
+		                                                "value":"nome_possessore_t:20011",
+		                                                "label":"Possessore"
+		                                             },
+		                                          	 {
+		                                                "value":"nome_provenienza_t:20012",
+		                                                "label":"Provenienza"
+		                                             },
+		                                          	 {
+		                                                "value":"nome_raccoglitore_t:20013",
+		                                                "label":"Raccoglitore"
+		                                             },
+		                                          	 {
+		                                                "value":"nome_restauratore_t:20014",
+		                                                "label":"Restauratore"
+		                                             },
+		                                          	 {
+		                                                "value":"nome_altraRelazioneDiDI_t:20015",
+		                                                "label":"Altra relazione di DI"
+		                                             },
+		                                          	 {
+		                                                "value":"nome_amministratore_t:20016",
+		                                                "label":"Amministratore"
+		                                             },
+		                                          	 {
+		                                                "value":"nome_autore_t:20017",
+		                                                "label":"Autore"
+		                                             },
+		                                          	 {
+		                                                "value":"nome_autoreIncerto_t:20018",
+		                                                "label":"Autore incerto"
+		                                             },
+		                                          	 {
+		                                                "value":"nome_commentatore_t:20019",
+		                                                "label":"Commentatore"
+		                                             },
+		                                          	 {
+		                                                "value":"nome_compositore_t:20020",
+		                                                "label":"Compositore"
+		                                             },
+		                                          	 {
+		                                                "value":"nome_dedicatario_t:20021",
+		                                                "label":"Dedicatario"
+		                                             },
+		                                          	 {
+		                                                "value":"nome_destinatario_t:20022",
+		                                                "label":"Destinatario"
+		                                             },
+		                                          	 {
+		                                                "value":"nome_epitomatore_t:20023",
+		                                                "label":"Epitomatore"
+		                                             },
+		                                          	 {
+		                                                "value":"nome_glossatore_t:20024",
+		                                                "label":"Glossatore"
+		                                             },
+		                                          	 {
+		                                                "value":"nome_traduttore_t:20025",
+		                                                "label":"Traduttore"
+		                                             },
+		                                          	 {
+		                                                "value":"nome_translitteratore_t:20026",
+		                                                "label":"Translitteratore"
+		                                             },
+		                                          	 {
+		                                                "value":"nome_volgarizzatore_t:20027",
+		                                                "label":"Volgarizzatore"
+		                                             },
+		                                          	 {
+		                                                "value":"nome_altraRelazioneDiDIDiCarteggio_t:20028",
+		                                                "label":"Altra relazione di DI di carteggio"
+		                                             },
+		                                          	 {
+		                                                "value":"nome_autoreCitatoDiCarteggio_t:20029",
+		                                                "label":"Autore citato di carteggio"
+		                                             },
+		                                          	 {
+		                                                "value":"nome_certificatoreDiCarteggio_t:20030",
+		                                                "label":"Certificatore di carteggio"
+		                                             },
+		                                          	 {
+		                                                "value":"nome_copistaDiCarteggio_t:20031",
+		                                                "label":"Copista di carteggio"
+		                                             },
+		                                          	 {
+		                                                "value":"nome_destinatarioDiCarteggio_t:20032",
+		                                                "label":"Destinatario di carteggio"
+		                                             },
+		                                          	 {
+		                                                "value":"nome_destinatarioIncertoDiCarteggio_t:20033",
+		                                                "label":"Destinatario incerto di carteggio"
+		                                             },
+		                                          	 {
+		                                                "value":"nome_mittenteDiCarteggio_t:20034",
+		                                                "label":"Mittente di carteggio"
+		                                             },
+		                                          	 {
+		                                                "value":"nome_mittenteIncertoDiCarteggio_t:20035",
+		                                                "label":"Mittente incerto di carteggio"
+		                                             },
+		                                          	 {
+		                                                "value":"nome_giudiceAiContratti_t:20036",
+		                                                "label":"Giudice ai contratti"
+		                                             },
+		                                          	 {
+		                                                "value":"nome_ufficialeDiCancelleria_t:20037",
+		                                                "label":"Ufficiale di cancelleria"
+		                                             },
+		                                          	 {
+		                                                "value":"nome_emittente_t:20038",
+		                                                "label":"Emittente"
+		                                             },
+		                                          	 {
+		                                                "value":"nome_testimone_t:20039",
+		                                                "label":"Testimone"
+		                                             },
+		                                          	 {
+		                                                "value":"nome_emittenteDiDocumento_t:20040",
+		                                                "label":"Emittente del documento"
+		                                             },
+		                                          	 {
+		                                                "value":"nome_testimoneDiDocumento_t:20041",
+		                                                "label":"Testimone del documento"
+		                                             },
+		                                          	 {
+		                                                "value":"nome_destinatarioDiDocumento_t:20042",
+		                                                "label":"Destinatario del documento"
+		                                             },
+		                                             {
+		                                                "value":"nome_altraRelazioneDiDIDiDocumento_t:20043",
+		                                                "label":"Altra relazione di DI di documento"
+		                                             },
+		                                             {
+		                                                "value":"nome_lettoreAnnotatore_t:20050",
+		                                                "label":"Lettore/Annotatore"
+		                                             }
+		                                          ]
+		                                       },
+		                                       {
+								                  "fieldType":"select",
+								                  "name":"fieldstruct1[0]",
+								                  "size":3,
+								                  "placeholder":"frase",
+								                  "options":[
+								                  		{"value":"ricerca.parole_tutte:4=6","label":"Tutte le parole"},
+									              	 	{"value":"ricerca.parole_almeno_una:@or@","label":"Almeno una parola"},
+									              		{"value":"ricerca.frase:4=1","label":"Frase"},
+									              		{"value":"ricerca.frase_esatta:4=7","label":"Frase esatta"}
+								                  ]
+								               },
+		                                       {
+		                                          "fieldType":"input",
+		                                          "virtualKeyboard":true,
+		                                          "placeholder":"Nome",
+		                                          "name":"fieldvalue1[0]",
+		                                          "inlineSize":"grow",
+		                                          "autocomplete": {
+		                    						"url": "/o/manus-api/autocomplete?name=nome&facet=nome_s",
+								                    "name": "query",
+								                    "relateds":[
+				                                    	"[name='fieldaccess1[0]']"
+				                                    ],
+								                    "select": {
+								                      "name": "fieldstruct1[0]",
+								                      "value": "ricerca.frase_esatta:4=7"
+								                    }
+								                  }
+		                                       }
+					              			]
+					              		}
+			              			 }
+              					]},
+                                 {
+                                    "fieldType":"row",
+                                    "size":"inline",
+                                    "fields":[
+                                       {
+                                       	"fieldType":"input",
+                                       	"virtualKeyboard":true,
+                                       	"name":"item:9016:nome.nel.titolo",
+                                        "preview":"Nome nel titolo = ",
+                                       	"size":12,
+                                       	"placeholder":"Nome nel titolo",
+                                        "autocomplete": {
+                    						"url": "/o/manus-api/autocomplete?name=nome&facet=nomeCitatoNelTitolo_t",
+						                    "name": "query"
+						                }
+						              }
+                                    ]
+                                 }
+                              ]
+                           }
+                        ]
+                     },
+                     {
+                        "fieldType":"row",
+                        "fields":[
+                           {
+                              "fieldType":"collapse",
+                              "label":"Titolo, Incipit, Explicit, Camicia",
+                              "groupLabel":"Titolo, Incipit, Explicit, Camicia",
+                              "size":12,
+                              "id":5,
+                              "fields":[
+                              	 {
+                                    "fieldType":"row",
+                                    "size":"inline",
+                                    "previewGroup":"Titolo = [0] ([1])",
+                                    "fields":[
+                                       {
+                                          "fieldType":"input",
+                                          "virtualKeyboard":true,
+                                          "placeholder":"Titolo",
+                                          "name":"item:4:titolo",
+                                          "inlineSize":"grow"
+                                       },
+						               {
+						                  "fieldType":"select",
+						                  "name":"struct:4",
+						                  "options":[
+						                  		{"value":"ricerca.parole_tutte:4=6","label":"Tutte le parole"},
+							              	 	{"value":"ricerca.parole_almeno_una:@or@","label":"Almeno una parola"},
+							              		{"value":"ricerca.frase:4=1","label":"Frase"}
+						                  ]
+						               }
+                                    ]
+                                 },
+                                 {
+                                    "fieldType":"row",
+                                    "size":"inline",
+                                    "previewGroup":"Incipit = [0] ([1])",
+                                    "fields":[
+                                       {
+                                          "fieldType":"input",
+                                          "virtualKeyboard":true,
+                                          "placeholder":"Incipit",
+                                          "name":"item:3041:incipit",
+                                          "inlineSize":"grow"
+                                       },
+						               {
+						                  "fieldType":"select",
+						                  "name":"struct:3041",
+						                  "options":[
+						                  		{"value":"ricerca.parole_tutte:4=6","label":"Tutte le parole"},
+							              	 	{"value":"ricerca.parole_almeno_una:@or@","label":"Almeno una parola"},
+							              		{"value":"ricerca.frase:4=1","label":"Frase"}
+						                  ]
+						               }
+                                    ]
+                                 },
+                                 {
+                                    "fieldType":"row",
+                                    "size":"inline",
+                                    "previewGroup":"Explicit = [0] ([1])",
+                                    "fields":[
+                                       {
+                                          "fieldType":"input",
+                                          "virtualKeyboard":true,
+                                          "placeholder":"Explicit",
+                                          "name":"item:9041:explicit",
+                                          "inlineSize":"grow"
+                                       },
+						               {
+						                  "fieldType":"select",
+						                  "name":"struct:9041",
+						                  "options":[
+						                  		{"value":"ricerca.parole_tutte:4=6","label":"Tutte le parole"},
+							              	 	{"value":"ricerca.parole_almeno_una:@or@","label":"Almeno una parola"},
+							              		{"value":"ricerca.frase:4=1","label":"Frase"}
+						                  ]
+						               }
+                                    ]
+                                 },
+                                 {
+                                    "fieldType":"row",
+                                    "size":"inline",
+                                    "previewGroup":"Analisi filologica = [0] ([1])",
+                                    "fields":[
+                                       {
+                                          "fieldType":"input",
+                                          "virtualKeyboard":true,
+                                          "placeholder":"Analisi filologica",
+                                          "name":"item:7007:analisiFilologica",
+                                          "inlineSize":"grow"
+                                       },
+						               {
+						                  "fieldType":"select",
+						                  "name":"struct:7007",
+						                  "options":[
+						                  		{"value":"ricerca.parole_tutte:4=6","label":"Tutte le parole"},
+							              	 	{"value":"ricerca.parole_almeno_una:@or@","label":"Almeno una parola"},
+							              		{"value":"ricerca.frase:4=1","label":"Frase"}
+						                  ]
+						               }
+                                    ]
+                                 },
+                                 {
+                                    "fieldType":"row",
+                                    "size":"inline",
+                                    "previewGroup":"Camicia = [0] ([1])",
+                                    "fields":[
+                                       {
+                                          "fieldType":"input",
+                                          "virtualKeyboard":true,
+                                          "placeholder":"Camicia",
+                                          "name":"item:5041:camicia",
+                                          "inlineSize":"grow"
+                                       },
+						               {
+						                  "fieldType":"select",
+						                  "name":"struct:5041",
+						                  "options":[
+						                  		{"value":"ricerca.parole_tutte:4=6","label":"Tutte le parole"},
+							              	 	{"value":"ricerca.parole_almeno_una:@or@","label":"Almeno una parola"},
+							              		{"value":"ricerca.frase:4=1","label":"Frase"}
+						                  ]
+						               }
+                                    ]
+                                 }
+                              ]
+                           }
+                        ]
+                     },
+                     {
+                        "fieldType":"row",
+                        "fields":[
+                           {
+                              "fieldType":"collapse",
+                              "label":"Filtri",
+                              "groupLabel":"Filtri",
+                              "size":12,
+                              "id":6,
+                              "fields":[
+                                 {
+                                    "fieldType":"row",
+                                    "fields":[
+                                       {
+                                          "fieldType":"label",
+                                          "label":"Struttura",
+                                          "size":2
+                                       },
+                                       {"fieldType":"select","multiple":true,"name":"composito_s","size":4,"previewLabel":"Struttura","placeholder":"Struttura","allowClear":true,"options":"/o/manus-api/select?param=composito_s"},
+                                       {
+                                          "fieldType":"label",
+                                          "label":"Forma",
+                                          "size":2
+                                       },
+                                       {"fieldType":"select","multiple":true,"name":"forma_s","size":4,"previewLabel":"Forma","placeholder":"Forma","allowClear":true,"options":"/o/manus-api/select?param=forma_s"}
+                                    ]
+                                 },
+                                 {
+                                    "fieldType":"row",
+                                    "fields":[
+                                       {
+                                          "fieldType":"label",
+                                          "label":"Materia",
+                                          "size":2
+                                       },
+                                       {"fieldType":"select","multiple":true,"name":"materia_s","size":4,"previewLabel":"Materia","placeholder":"Materia","allowClear":true,"options":"/o/manus-api/select?param=materia_s"},
+                                       {
+                                          "fieldType":"label",
+                                          "label":"Caratteristiche",
+                                          "size":2
+                                       },
+                                       {"fieldType":"select","multiple":true,"name":"caratteristiche_s","size":4,"previewLabel":"Caratteristiche","placeholder":"Caratteristiche","allowClear":true,"options":"/o/manus-api/select?param=caratteristiche_s"}
+                                    ]
+                                 },
+                                 {
+                                    "fieldType":"row",
+                                    "fields":[
+                                       {
+                                          "fieldType":"label",
+                                          "label":"Stato di conservazione",
+                                          "size":2
+                                       },
+                                       {"fieldType":"select","multiple":true,"name":"stato_conservazione_s","size":4,"previewLabel":"Stato di conservazione","placeholder":"Stato di conservazione","allowClear":true,"options":"/o/manus-api/select?param=stato_conservazione_s"},
+                                       {
+                                          "fieldType":"label",
+                                          "label":"Altri elementi",
+                                          "size":2
+                                       },
+                                       {"fieldType":"select","multiple":true,"name":"altri_elementi_s","size":4,"previewLabel":"Altri elementi","placeholder":"Altri elementi","allowClear":true,"options":"/o/manus-api/select?param=altri_elementi_s"}
+                                    ]
+                                 },
+                                 {
+                                    "fieldType":"row",
+                                    "fields":[
+                                       {
+                                          "fieldType":"label",
+                                          "label":"Luogo",
+                                          "size":2
+                                       },
+                                       {"fieldType":"input","name":"item:7008:nome_luogo_t","size":10,"preview":"Luogo","placeholder":"Luogo","allowClear":true}
+                                    ]
+                                 },
+                                 {
+                                    "fieldType":"row",
+                                    "fields":[
+                                       {
+                                          "fieldType":"label",
+                                          "label":"Luogo presunto",
+                                          "size":2
+                                       },
+                                       {"fieldType":"input","name":"item:7009:nome_luogoPresunto_t","size":10,"preview":"Luogo presunto","placeholder":"Luogo presunto","allowClear":true}
+                                    ]
+                                 },
+                                 {
+                                    "fieldType":"row",
+                                    "fields":[
+                                       {"fieldType":"checkbox-group","name":"risorse_digitali_s","previewLabel":"Risorse digitali","size":12,"options":[
+				              					{"value":"true","label":"Risorse digitali","name":"risorse_digitali_s"}
+				              				]
+				              		   }
+                                    ]
+                                 }
+                              ]
+                           }
+                        ]
+                     },
+                     {
+                        "fieldType":"row",
+                        "fields":[
+                           {
+                              "fieldType":"collapse",
+                              "label":"Carteggi",
+                              "groupLabel":"Carteggi",
+                              "size":12,
+                              "id":9,
+                              "fields":[
+                              	 {
+                                    "fieldType":"row",
+                                    "fields":[
+                                       {
+                                          "fieldType":"label",
+                                          "label":"Tipologia carteggio",
+                                          "size":2
+                                       },
+                                       {"fieldType":"select","multiple":true,"name":"tipologia_carteggio_s","size":10,"previewLabel":"Tipologia carteggio","placeholder":"Tipologia carteggio","allowClear":true,"options":"/o/manus-api/select?param=tipologia_carteggio_s"}
+                                 	]
+                                 },
+                                 {
+                                    "fieldType":"row",
+                                    "fields":[
+                                       {
+                                          "fieldType":"label",
+                                          "label":"Natura carteggio",
+                                          "size":2
+                                       },
+                                       {"fieldType":"select","multiple":true,"name":"natura_carteggio_s","size":10,"previewLabel":"Natura carteggio","placeholder":"Natura carteggio","allowClear":true,"options":"/o/manus-api/select?param=natura_carteggio_s"}
+                                    ]
+                                 },
+                                 {
+                                    "fieldType":"row",
+                                    "fields":[
+                                       {
+                                          "fieldType":"label",
+                                          "label":"Altre info",
+                                          "size":2
+                                       },
+                                       {"fieldType":"select","multiple":true,"name":"altre_info_carteggio_s","size":10,"previewLabel":"Altre info","placeholder":"Altre info","allowClear":true,"options":"/o/manus-api/select?param=altre_info_carteggio_s"}
+                                    ]
+                                 },
+                                 {
+                                    "fieldType":"row",
+                                    "size":"inline",
+                                    "previewGroup":"Luogo di spedizione = [0] ([1])",
+                                    "fields":[
+                                       {
+                                          "fieldType":"input",
+                                          "placeholder":"Luogo di spedizione",
+                                          "name":"item:5005:luogo",
+                                          "inlineSize":"grow",
+                                          "allowClear":true,
+                                          "autocomplete": {
+                    						"url": "/o/manus-api/autocomplete?name=luogo_spedizione_t&facet=luogo_spedizione_s",
+						                    "name": "query"
+						                  }
+                                       },
+						               {
+						                  "fieldType":"select",
+						                  "name":"struct:5005",
+						                  "options":[
+						                  		{"value":"ricerca.parole_tutte:4=6","label":"Tutte le parole"},
+							              	 	{"value":"ricerca.parole_almeno_una:@or@","label":"Almeno una parola"},
+							              		{"value":"ricerca.frase:4=1","label":"Frase"}
+						                  ]
+						               }
+                                    ]
+                                 },
+                                 {
+                                    "fieldType":"row",
+                                    "size":"inline",
+                                    "previewGroup":"Luogo di ricezione = [0] ([1])",
+                                    "fields":[
+                                       {
+                                          "fieldType":"input",
+                                          "placeholder":"Luogo di ricezione",
+                                          "name":"item:5003:luogo",
+                                          "inlineSize":"grow",
+                                          "allowClear":true,
+                                          "autocomplete": {
+                    						"url": "/o/manus-api/autocomplete?name=luogo_ricezione_t&facet=luogo_ricezione_s",
+						                    "name": "query"
+						                  }
+                                       },
+						               {
+						                  "fieldType":"select",
+						                  "name":"struct:5003",
+						                  "options":[
+						                  		{"value":"ricerca.parole_tutte:4=6","label":"Tutte le parole"},
+							              	 	{"value":"ricerca.parole_almeno_una:@or@","label":"Almeno una parola"},
+							              		{"value":"ricerca.frase:4=1","label":"Frase"}
+						                  ]
+						               }
+                                    ]
+                                 },
+                                 {
+                                    "fieldType":"row",
+                                    "size":"inline",
+                                    "previewGroup":"Argomenti = [0] ([1])",
+                                    "fields":[
+                                       {
+                                          "fieldType":"input",
+                                          "virtualKeyboard":true,
+                                          "placeholder":"Argomenti",
+                                          "name":"item:5004:argomenti",
+                                          "inlineSize":"grow",
+                                          "allowClear":true,
+                                          "autocomplete":{"url":"/o/manus-api/autocomplete?name=argomento_t&facet=argomenti_s"}
+                                       },
+						               {
+						                  "fieldType":"select",
+						                  "name":"struct:5004",
+						                  "options":[
+						                  		{"value":"ricerca.parole_tutte:4=6","label":"Tutte le parole"},
+							              	 	{"value":"ricerca.parole_almeno_una:@or@","label":"Almeno una parola"},
+							              		{"value":"ricerca.frase:4=1","label":"Frase"}
+						                  ]
+						               }
+                                    ]
+                                 }
+                              ]
+                           }
+                        ]
+                     },
+                     {
+                        "fieldType":"row",
+                        "fields":[
+                           {
+                              "fieldType":"collapse",
+                              "label":"Documenti",
+                              "groupLabel":"Documenti",
+                              "size":12,
+                              "id":10,
+                              "fields":[
+                                 {
+                                    "fieldType":"row",
+                                    "size":"inline",
+                                    "previewGroup":"Contenuto = [0] ([1])",
+                                    "fields":[
+                                       {"fieldType":"input","name":"item:20044:contenuto_doc_t","size":10,"preview":"Contenuto","placeholder":"Contenuto","allowClear":true},
+						               {
+						                  "fieldType":"select",
+						                  "name":"struct:20044",
+						                  "options":[
+						                  		{"value":"ricerca.parole_tutte:4=6","label":"Tutte le parole"},
+							              	 	{"value":"ricerca.parole_almeno_una:@or@","label":"Almeno una parola"},
+							              		{"value":"ricerca.frase:4=1","label":"Frase"}
+						                  ]
+						               }
+                                    ]
+                                 },
+                                 {
+                                    "fieldType":"row",
+                                    "fields":[
+                                       {
+                                          "fieldType":"label",
+                                          "label":"Tradizione",
+                                          "size":2
+                                       },
+                                       {"fieldType":"select","multiple":true,"name":"tradizione_doc_s","size":4,"previewLabel":"Tradizione","placeholder":"Tradizione","allowClear":true,"options":"/o/manus-api/select?param=tradizione_doc_s"},
+                                       {
+                                          "fieldType":"label",
+                                          "label":"Altre informazioni",
+                                          "size":2
+                                       },
+                                       {"fieldType":"select","multiple":true,"name":"altreInfo_doc_s","size":4,"previewLabel":"Altre informazioni","placeholder":"Altre informazioni","allowClear":true,"options":"/o/manus-api/select?param=altreInfo_doc_s"}
+                                    ]
+                                 },
+                                 {
+                                    "fieldType":"row",
+                                    "size":"inline",
+                                    "fields":[
+                                       {
+                                       	"fieldType":"input",
+                                       	"virtualKeyboard":true,
+                                       	"name":"item:20045:data.topica",
+                                        "preview":"Data topica = ",
+                                       	"size":12,
+                                       	"placeholder":"Data topica",
+                                        "autocomplete": {
+                    						"url": "/o/manus-api/autocomplete?name=datatopica_doc_t&facet=datatopica_doc_s",
+						                    "name": "query"
+						                }
+						              }
+                                    ]
+                                 },
+                                 {
+                                    "fieldType":"row",
+                                    "fields":[
+                                       	{"fieldType":"input","preview":"Data cronica = ","placeholder":"Data cronica (ricerca libera)","name":"filter:20047:DataCronica","size":12}
+                                    ]
+                                 },
+                                 {
+                                    "fieldType":"row",
+                                    "size":"inline",
+                                    "previewGroup":"Regesto = [0] ([1])",
+                                    "fields":[
+                                       {"fieldType":"input","name":"item:20046:regesto_doc_t","size":10,"preview":"Regesto","placeholder":"Regesto","allowClear":true},
+						               {
+						                  "fieldType":"select",
+						                  "name":"struct:20046",
+						                  "options":[
+						                  		{"value":"ricerca.parole_tutte:4=6","label":"Tutte le parole"},
+							              	 	{"value":"ricerca.parole_almeno_una:@or@","label":"Almeno una parola"},
+							              		{"value":"ricerca.frase:4=1","label":"Frase"}
+						                  ]
+						               }
+                                    ]
+                                 }
+                              ]
+                           }
+                        ]
+                     }
+            ]
+         },
+         {
+            "fieldType":"row",
+            "size":"inline",
+            "direction":"end",
+            "fields":[
+               {
+                  "fieldType":"button",
+                  "type":"reset",
+                  "label":"Annulla"
+               },
+               {
+                  "fieldType":"button",
+                  "type":"submit",
+                  "label":"Cerca"
+               }
+            ]
+         }
+      ]
+   },
+   "container":"#form-container",
+   "template":"#search-block-template"
+}

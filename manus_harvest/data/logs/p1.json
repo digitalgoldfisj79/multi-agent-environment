@@ -1,0 +1,488 @@
+
+ 
+	   {
+  "status": "success",
+  "data": {
+  		"params": "filter%3A31%3AAnno_manoscritto%3A2%3A4=1450&filter%3A31%3AAnno_manoscritto%3A4%3A4=1400&",
+  		
+  		"pagination": {
+  		
+          "total":499,
+      	  "current": 1,
+          "max": 4
+        },
+        
+  		"total": 9979,
+  		"query": "%28%28datada_isort%3A%28%5B*+TO+1450%5D%29+AND+datada_isort%3A%28%5B1400++TO+*%5D%29%29+OR+%28dataa_isort%3A%28%5B*+TO+1450%5D%29+AND+dataa_isort%3A%28%5B1400+TO+*%5D%29%29%29",
+  		"results": [
+  
+    {
+      "id": "667626",
+      "index": 1,
+      "href": "/667626",
+      "bid": "667626",
+      
+      "cnmd": "0000040738",
+      
+      "snippet": "Manoscritto composito",
+      "title": {
+        "text": "Milano, Biblioteca Ambrosiana, Manoscritti, & 10 sup.",
+        "info": "fascicoli legati; membranaceo; 1301-1400 "
+      },
+      "infos": [
+       
+       
+        "CNMD\\0000040738"
+      ],
+      "images": [
+      
+      ]
+      
+    },
+    {
+      "id": "1491572",
+      "index": 2,
+      "href": "/1491572",
+      "bid": "1491572",
+      
+      "cnmd": "0000318346",
+      
+      "snippet": "Manoscritto unitario",
+      "title": {
+        "text": "Firenze, Biblioteca nazionale centrale, Nuove Accessioni, 1",
+        "info": "presenza di decorazione;  fascicoli legati; membranaceo, guardie cartacee; 1450-1500 "
+      },
+      "infos": [
+       
+       
+        "CNMD\\0000318346"
+      ],
+      "images": [
+      
+      ]
+      
+    },
+    {
+      "id": "840453",
+      "index": 3,
+      "href": "/840453",
+      "bid": "840453",
+      
+      "cnmd": "0000190442",
+      
+      "snippet": "Manoscritto unitario",
+      "title": {
+        "text": "Bagnone, Biblioteca del Centro studi umanistici Niccolò V, Manoscritti, 1",
+        "info": "presenza di decorazione;  fascicoli legati; cartaceo; 1441-1460 "
+      },
+      "infos": [
+       
+       
+        "CNMD\\0000190442"
+      ],
+      "images": [
+      
+      ]
+      
+    },
+    {
+      "id": "838722",
+      "index": 4,
+      "href": "/838722",
+      "bid": "838722",
+      
+      "cnmd": "0000190240",
+      
+      "snippet": "Manoscritto unitario",
+      "title": {
+        "text": "Pisa, Biblioteca dell'Archivio di Stato di Pisa, Alliata, 1",
+        "info": "presenza di decorazione; cartaceo; 1426-1450 "
+      },
+      "infos": [
+       
+       
+        "CNMD\\0000190240"
+      ],
+      "images": [
+      
+      ]
+      
+    },
+    {
+      "id": "837622",
+      "index": 5,
+      "href": "/837622",
+      "bid": "837622",
+      
+      "cnmd": "0000190081",
+      
+      "snippet": "Manoscritto unitario",
+      "title": {
+        "text": "Massa Marittima, Biblioteca comunale 'Gaetano Badii', Manoscritti, 1",
+        "info": "presenza di decorazione; membranaceo; 1401-1450 "
+      },
+      "infos": [
+       
+       
+        "CNMD\\0000190081"
+      ],
+      "images": [
+      
+      ]
+      
+    },
+    {
+      "id": "572406",
+      "index": 6,
+      "href": "/572406",
+      "bid": "572406",
+      
+      "cnmd": "0000200052",
+      
+      "snippet": "Manoscritto unitario",
+      "title": {
+        "text": "Genova, Biblioteca provinciale dei Cappuccini di Genova, Manoscritti Biblioteca Provinciale dei Cappuccini di Genova, 1MANOSSXX-107",
+        "info": "presenza di decorazione;  fascicoli legati; membranaceo, guardie cartacee; 1450 "
+      },
+      "infos": [
+       
+       
+        "CNMD\\0000200052"
+      ],
+      "images": [
+      
+      ]
+      
+    },
+    {
+      "id": "584352",
+      "index": 7,
+      "href": "/584352",
+      "bid": "584352",
+      
+      "cnmd": "0000203511",
+      
+      "snippet": "Manoscritto unitario",
+      "title": {
+        "text": "Genova, Biblioteca provinciale dei Cappuccini di Genova, Manoscritti Biblioteca Provinciale dei Cappuccini di Genova, 1MANOSSXX-214",
+        "info": "presenza di decorazione;  fascicoli legati; cartaceo, guardie cartacee; 1450 "
+      },
+      "infos": [
+       
+       
+        "CNMD\\0000203511"
+      ],
+      "images": [
+      
+      ]
+      
+    },
+    {
+      "id": "875867",
+      "index": 8,
+      "href": "/875867",
+      "bid": "875867",
+      
+      "cnmd": "0000198273",
+      
+      "snippet": "Manoscritto composito",
+      "title": {
+        "text": "Genova, Biblioteca provinciale dei Cappuccini di Genova, Manoscritti Biblioteca Provinciale dei Cappuccini di Genova, 1MANOSSXX-221",
+        "info": "presenza di decorazione;  fascicoli legati; membranaceo, guardie cartacee; 1425-1475 "
+      },
+      "infos": [
+       
+       
+        "CNMD\\0000198273"
+      ],
+      "images": [
+      
+      ]
+      
+    },
+    {
+      "id": "879975",
+      "index": 9,
+      "href": "/879975",
+      "bid": "879975",
+      
+      "cnmd": "0000199217",
+      
+      "snippet": "Manoscritto unitario",
+      "title": {
+        "text": "Genova, Biblioteca provinciale dei Cappuccini di Genova, Manoscritti Biblioteca Provinciale dei Cappuccini di Genova, 1MANOSSXX-235",
+        "info": "presenza di decorazione;  fascicoli legati; cartaceo, guardie cartacee; 1450 "
+      },
+      "infos": [
+       
+       
+        "CNMD\\0000199217"
+      ],
+      "images": [
+      
+      ]
+      
+    },
+    {
+      "id": "575025",
+      "index": 10,
+      "href": "/575025",
+      "bid": "575025",
+      
+      "cnmd": "0000050537",
+      
+      "snippet": "Manoscritto unitario; carte palinseste",
+      "title": {
+        "text": "Catania, Biblioteca regionale universitaria, Libreria Caruso, 001.U.Ms.C.001",
+        "info": "presenza di decorazione; membranaceo, guardie membranacee; 1350-1410 "
+      },
+      "infos": [
+       
+       
+        "CNMD\\0000050537"
+      ],
+      "images": [
+      {"href":"https://public-api.prod.os01.ocp.cineca.it/api/v1/apipublic/resource/risorsa-digitale/DC03BF6EC1DE42BAB4CF5DA02FAF6923/thumbnail",
+      "title":"cover 575025",
+      "img": {
+           "src":"https://public-api.prod.os01.ocp.cineca.it/api/v1/apipublic/resource/risorsa-digitale/DC03BF6EC1DE42BAB4CF5DA02FAF6923/thumbnail",
+            "alt":"cover  575025"
+       }
+      }
+      
+      ]
+      
+    },
+    {
+      "id": "840461",
+      "index": 11,
+      "href": "/840461",
+      "bid": "840461",
+      
+      "cnmd": "0000190443",
+      
+      "snippet": "Manoscritto unitario",
+      "title": {
+        "text": "Bagnone, Biblioteca del Centro studi umanistici Niccolò V, Manoscritti, 2",
+        "info": "presenza di decorazione;  fascicoli legati; cartaceo; 1426-1450 "
+      },
+      "infos": [
+       
+       
+        "CNMD\\0000190443"
+      ],
+      "images": [
+      
+      ]
+      
+    },
+    {
+      "id": "830408",
+      "index": 12,
+      "href": "/830408",
+      "bid": "830408",
+      
+      "cnmd": "0000294268",
+      
+      "snippet": "Manoscritto unitario",
+      "title": {
+        "text": "Firenze, Biblioteca nazionale centrale, Tordi, 2",
+        "info": "cartaceo; 1401-1500 "
+      },
+      "infos": [
+       
+       
+        "CNMD\\0000294268"
+      ],
+      "images": [
+      
+      ]
+      
+    },
+    {
+      "id": "638213",
+      "index": 13,
+      "href": "/638213",
+      "bid": "638213",
+      
+      "cnmd": "0000014979",
+      
+      "snippet": "Manoscritto unitario",
+      "title": {
+        "text": "Mantova, Biblioteca comunale Teresiana, Manoscritti, 2 (A I. 2)",
+        "info": "presenza di decorazione;  fascicoli legati; misto, guardie miste; 1445-1485 "
+      },
+      "infos": [
+       
+       
+        "CNMD\\0000014979"
+      ],
+      "images": [
+      
+      ]
+      
+    },
+    {
+      "id": "694977",
+      "index": 14,
+      "href": "/694977",
+      "bid": "694977",
+      
+      "cnmd": "0000278467",
+      
+      "snippet": "Manoscritto unitario",
+      "title": {
+        "text": "Sondrio, Archivio parrocchiale, Manoscritti, 2/5/2",
+        "info": "1391-1410 "
+      },
+      "infos": [
+       
+       
+        "CNMD\\0000278467"
+      ],
+      "images": [
+      
+      ]
+      
+    },
+    {
+      "id": "695006",
+      "index": 15,
+      "href": "/695006",
+      "bid": "695006",
+      
+      "cnmd": "0000278472",
+      
+      "snippet": "Manoscritto unitario",
+      "title": {
+        "text": "Sondrio, Archivio parrocchiale, Manoscritti, 2/7/05",
+        "info": "presenza di notazione musicale; 1401-1500 "
+      },
+      "infos": [
+       
+       
+        "CNMD\\0000278472"
+      ],
+      "images": [
+      
+      ]
+      
+    },
+    {
+      "id": "695015",
+      "index": 16,
+      "href": "/695015",
+      "bid": "695015",
+      
+      "cnmd": "0000278473",
+      
+      "snippet": "Manoscritto unitario",
+      "title": {
+        "text": "Sondrio, Archivio parrocchiale, Manoscritti, 2/7/10",
+        "info": "presenza di notazione musicale; 1401-1500 "
+      },
+      "infos": [
+       
+       
+        "CNMD\\0000278473"
+      ],
+      "images": [
+      
+      ]
+      
+    },
+    {
+      "id": "787231",
+      "index": 17,
+      "href": "/787231",
+      "bid": "787231",
+      
+      "cnmd": "0000235876",
+      
+      "snippet": "Manoscritto unitario",
+      "title": {
+        "text": "Assisi, Biblioteca del Sacro Convento di San Francesco in Assisi, Fondo Antico, 2 Assisi Com.404/I",
+        "info": "fascicoli legati; cartaceo; 1401-1500 "
+      },
+      "infos": [
+       
+       
+        "CNMD\\0000235876"
+      ],
+      "images": [
+      
+      ]
+      
+    },
+    {
+      "id": "787241",
+      "index": 18,
+      "href": "/787241",
+      "bid": "787241",
+      
+      "cnmd": "0000235877",
+      
+      "snippet": "Manoscritto unitario",
+      "title": {
+        "text": "Assisi, Biblioteca del Sacro Convento di San Francesco in Assisi, Fondo Antico, 2 Assisi Com.404/II",
+        "info": "membranaceo; 1301-1400 "
+      },
+      "infos": [
+       
+       
+        "CNMD\\0000235877"
+      ],
+      "images": [
+      
+      ]
+      
+    },
+    {
+      "id": "787260",
+      "index": 19,
+      "href": "/787260",
+      "bid": "787260",
+      
+      "cnmd": "0000235879",
+      
+      "snippet": "Manoscritto unitario",
+      "title": {
+        "text": "Assisi, Biblioteca del Sacro Convento di San Francesco in Assisi, Fondo Antico, 2 Assisi Com.591/II",
+        "info": "misto; 1301-1400 "
+      },
+      "infos": [
+       
+       
+        "CNMD\\0000235879"
+      ],
+      "images": [
+      
+      ]
+      
+    },
+    {
+      "id": "1755459",
+      "index": 20,
+      "href": "/1755459",
+      "bid": "1755459",
+      
+      "cnmd": "0000426190",
+      
+      "snippet": "Frammento",
+      "title": {
+        "text": "Trento, Biblioteca Diocesana Vigilianum, Seminario maggiore, 2 Y 77.3, frammento",
+        "info": "presenza di decorazione; membranaceo; 1301-1400 "
+      },
+      "infos": [
+       
+       
+        "CNMD\\0000426190"
+      ],
+      "images": [
+      
+      ]
+      
+    }		
+		]}}
+		
+	

@@ -1,0 +1,831 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="https://tei-c.org/release/xml/tei/custom/schema/relaxng/tei_ms.rng"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.tei-c.org/ns/1.0 http://www.tei-c.org/release/xml/tei/custom/schema/xsd/tei_all.xsd">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title><![CDATA[CNMD0000040738 - CNMS0000018461]]></title>
+        <principal xml:id="infoambrosiana.it"><![CDATA[Biblioteca Ambrosiana]]></principal>
+        <respStmt>
+          <resp ref="#editing"><![CDATA[Creatore della scheda]]></resp>
+          <name xml:id="biblioteca-ambrosiana"><![CDATA[Biblioteca Ambrosiana]]></name>
+          <note><![CDATA[ha modificato parte della scheda]]></note>
+        </respStmt>
+      </titleStmt>
+      <editionStmt>
+                <edition n="tei-mol-1.0-2022">
+                    <name>MOL-TEI profile</name>
+                    <idno type="versione">tei-mol-1.0-2022</idno>
+                    <date>2022</date>
+                </edition>
+                <respStmt>
+                    <resp ref="#editing">modifiche della scheda</resp>
+                    <name>Alberto Raggioli</name>
+                </respStmt>
+            </editionStmt>
+      <publicationStmt>
+			<distributor>ICCU</distributor>
+                <availability status="restricted">
+                    <p>Scheda soggetta a limitazioni</p>
+                </availability>
+                <idno type="CNMD">0000040738</idno>
+                <idno type="CNMS">0000018461</idno>
+			</publicationStmt>
+      <notesStmt>
+                <noteGrp>
+                    <note>
+                        Il file è stato generato automaticamente dalla piattaforma MOL 2.0 il 
+                        <date when="2026-11-30">30 novembre 2026</date>
+                    </note>
+                    <note/>
+                </noteGrp>
+            </notesStmt>
+      <sourceDesc>
+        <msDesc xml:id="CNMD0000040738" n="CNMD\0000040738" status="Pubblicata" type="composito">
+          <msIdentifier>
+            <country type="nazione" key="IT"><![CDATA[ITALIA]]></country>
+            <region type="regione"><![CDATA[LOMBARDIA]]></region>
+            <settlement type="comune"><![CDATA[Milano]]></settlement>
+            <institution key="IT-MI0133"><![CDATA[Biblioteca Ambrosiana]]></institution>
+            <repository key="IT-MI0133"><![CDATA[Biblioteca Ambrosiana]]></repository>
+            <collection key="CNMF0000000112"><![CDATA[Manoscritti]]></collection>
+            <idno type="segnatura"><![CDATA[& 10 sup.]]></idno>
+            <altIdentifier type="CNMS">
+              <idno><![CDATA[0000018461]]></idno>
+            </altIdentifier>
+          </msIdentifier>
+          <msContents>
+            <summary>
+              <desc type="composito"/>
+              <desc type="unita-codicologiche"><![CDATA[descrizione delle singole unità codicologiche]]></desc>
+            </summary>
+          </msContents>
+          <physDesc>
+            <objectDesc form="composite_manuscript">
+              <supportDesc>
+                <support>
+                  <objectType n="1" ref="#fascicoli-legati">
+                    <term type="composizione-materiale"><![CDATA[fascicoli-legati]]></term>
+                  </objectType>
+                  <objectType ref="#palinsesto"/>
+                  <material type="corpo" function="support" ref="#membranaceo">
+                    <term><![CDATA[Membranaceo]]></term>
+                    <state type="descrizione">
+                      <label><![CDATA[descrizione]]></label>
+                      <desc/>
+                    </state>
+                  </material>
+                  <objectType ref="#guardie">
+                    <term><![CDATA[guardie]]></term>
+                    <material function="support">
+                      <term/>
+                      <state type="descrizione">
+                        <label><![CDATA[descrizione]]></label>
+                        <desc/>
+                      </state>
+                    </material>
+                  </objectType>
+                  <watermark>
+                    <state type="descrizione">
+                      <label><![CDATA[descrizione]]></label>
+                      <desc rend="HTML"><![CDATA[]]></desc>
+                    </state>
+                  </watermark>
+                  <noteGrp>
+                    <note type="sezione" subtype="2" n="composizione materiale"/>
+                    <note type="sezione" subtype="3" n="palinsesto"/>
+                    <note type="sezione" subtype="6" n="materia"/>
+                  </noteGrp>
+                </support>
+                <extent>
+                  <measureGrp type="composizione">
+                    <measure type="elementi" unit="numeric" quantity="0"><![CDATA[0]]></measure>
+                    <measure type="volumi" unit="numeric" quantity="0"><![CDATA[0]]></measure>
+                  </measureGrp>
+                  <measureGrp type="consistenza" subtype="numero-carte">
+                    <measure type="guardie-iniziali" unit="carte" quantity="0"><![CDATA[0]]></measure>
+                    <measure type="corpo" unit="carte" quantity="166"><![CDATA[166]]></measure>
+                    <measure type="guardie-finali" unit="carte" quantity="0"><![CDATA[0]]></measure>
+                  </measureGrp>
+                  <measureGrp type="dimensioni" n="1">
+                    <measure type="altezza" unit="mm" quantity="170"><![CDATA[170]]></measure>
+                    <measure type="base" unit="mm" quantity="120"><![CDATA[120]]></measure>
+                    <measure type="carte">
+                      <locus type="carte"><![CDATA[c. n.d.]]></locus>
+                    </measure>
+                  </measureGrp>
+                  <noteGrp>
+                    <note type="sezione" subtype="8" n="consistenza"/>
+                    <note type="sezione" subtype="9" n="dimensioni"/>
+                  </noteGrp>
+                </extent>
+                <collation>
+                  <formula rend="HTML"><![CDATA[]]></formula>
+                  <signatures n="segnature"/>
+                  <catchwords/>
+                  <signatures n="pecia">
+                    <locus type="posizione"/>
+                    <desc type="pecia"/>
+                  </signatures>
+                  <note type="sezione" subtype="pecia"/>
+                </collation>
+                <condition>
+                  <state type="consistenza">
+                    <label><![CDATA[mancanze]]></label>
+                    <desc/>
+                  </state>
+                  <state type="restauro">
+                    <label><![CDATA[restauro]]></label>
+                    <desc/>
+                  </state>
+                  <state type="conservazione">
+                    <label><![CDATA[stato di conservazione]]></label>
+                    <desc/>
+                  </state>
+                  <desc type="conservazione"/>
+                </condition>
+              </supportDesc>
+              <layoutDesc>
+                <summary>
+                  <desc type="paleografico-codicologico" subtype="foratura"/>
+                  <desc type="paleografico-codicologico" subtype="rigatura"/>
+                </summary>
+                <layout>
+                  <desc type="paleografico-codicologico" subtype="specchio-scrittura"/>
+                  <desc type="paleografico-codicologico" subtype="righe"/>
+                  <desc type="paleografico-codicologico" subtype="disposizione-testo"/>
+                </layout>
+              </layoutDesc>
+            </objectDesc>
+            <handDesc>
+              <summary>
+                <state type="paleografico-codicologico">
+                  <label><![CDATA[Tags]]></label>
+                  <desc/>
+                </state>
+                <desc type="paleografico-codicologico" subtype="scrittura-mani"/>
+              </summary>
+              <handNote>
+                <state type="paleografico-codicologico">
+                  <label><![CDATA[inchiostro]]></label>
+                  <desc/>
+                </state>
+              </handNote>
+            </handDesc>
+            <typeDesc>
+              <summary>
+                <desc>
+                  <locus type="carte"/>
+                </desc>
+              </summary>
+              <typeNote>
+                <desc/>
+                <state type="sbn">
+                  <label><![CDATA[BID]]></label>
+                  <desc>
+                    <idno type="SBN"/>
+                  </desc>
+                </state>
+                <state type="sbn">
+                  <label><![CDATA[URL]]></label>
+                  <desc>
+                    <idno type="url"/>
+                  </desc>
+                </state>
+                <state type="consistenza">
+                  <label><![CDATA[parti a stampa]]></label>
+                  <desc/>
+                </state>
+              </typeNote>
+            </typeDesc>
+            <musicNotation>
+              <locus type="posizione"/>
+              <state type="tipologia">
+                <label><![CDATA[Tipologia]]></label>
+                <desc/>
+              </state>
+              <note type="sezione" subtype="20" n=""/>
+            </musicNotation>
+            <sealDesc>
+              <decoNote>
+                <desc type="paleografico-codicologico" subtype="sigilli-timbri"/>
+              </decoNote>
+            </sealDesc>
+            <accMat>
+              <state type="consistenza">
+                <label><![CDATA[frammenti in situ]]></label>
+                <desc>
+                  <locus type="posizione"/>
+                  <term/>
+                </desc>
+              </state>
+              <desc type="paleografico-codicologico" subtype="frammenti"/>
+            </accMat>
+          </physDesc>
+          <history>
+            <summary>
+              <list type="nomi-DE">
+                <head><![CDATA[Nomi Legati alla Descrizione Esterna]]></head>
+                <item n="1">
+                  <roleName type="responsabilita" ref="#possessore"><![CDATA[possessore]]></roleName>
+                  <name role="possessore" ref="#p149491"/>
+                  <locus type="carte"/>
+                  <note/>
+                </item>
+                <item n="2">
+                  <roleName type="responsabilita" ref="#altra-relazione-di-d.e."><![CDATA[altra relazione di D.E.]]></roleName>
+                  <name role="altra relazione di D.E." ref="#o149493"/>
+                  <locus type="carte"/>
+                  <note/>
+                </item>
+                <item n="3">
+                  <roleName type="responsabilita" ref="#possessore"><![CDATA[possessore]]></roleName>
+                  <name role="possessore" ref="#o178408"/>
+                  <locus type="carte"/>
+                  <note/>
+                </item>
+                <item n="4">
+                  <roleName type="responsabilita" ref="#possessore"><![CDATA[possessore]]></roleName>
+                  <name role="possessore" ref="#p183269"/>
+                  <locus type="carte"/>
+                  <note/>
+                </item>
+                <item n="5">
+                  <roleName type="responsabilita" ref="#possessore"><![CDATA[possessore]]></roleName>
+                  <name role="possessore" ref="#o191015"/>
+                  <locus type="carte"/>
+                  <note/>
+                </item>
+              </list>
+            </summary>
+            <origin>
+              <origDate evidence="conjecture" type="Stimata" from="1301" to="1400">
+                <origDate type="anno"><![CDATA[1301]]></origDate>
+                <origDate type="anno"><![CDATA[1400]]></origDate>
+              </origDate>
+              <desc type="formulazione-datazione"/>
+              <locus type="carta"/>
+              <note type="sezione" subtype="4" n="datazione"/>
+            </origin>
+            <provenance type="elementi-storici">
+              <desc><![CDATA[Presente all'interno della Biblioteca Ambrosiana nel 1830]]></desc>
+            </provenance>
+            <acquisition>
+              <date/>
+            </acquisition>
+          </history>
+          <additional>
+            <adminInfo>
+              <recordHist>
+                <source>
+                  <state type="identificazione-manoscritto" ref="#recupero">
+                    <label><![CDATA[Natura della descrizione]]></label>
+                    <desc>
+                      <term><![CDATA[Recupero]]></term>
+                    </desc>
+                  </state>
+                </source>
+                <change type="ultima-modifica" status="modificato" when="2020-12-09" who="Alberto Raggioli"/>
+                <change type="creazione" status="creato" when="2008-07-28" who="Biblioteca Ambrosiana"/>
+              </recordHist>
+              <availability>
+                <ab>
+                  <idno type="collocazione-fisica"/>
+                </ab>
+              </availability>
+              <custodialHist>
+                <custEvent type="restauro">
+                  <desc/>
+                </custEvent>
+                <custEvent type="restauro">
+                  <label><![CDATA[nuovo intervento di restauro]]></label>
+                  <desc/>
+                </custEvent>
+              </custodialHist>
+              <noteGrp>
+                <note type="sezione" subtype="1" n=""/>
+                <note type="osservazioni"/>
+                <note type="osservazioni" subtype="bibliografia"/>
+              </noteGrp>
+            </adminInfo>
+            <listBibl>
+              <listBibl type="non-stampa">
+                <bibl n="1" rend="HTML"><![CDATA[ANTONIO CERUTI [1830-1918], Inventari dei manoscritti della Biblioteca Ambrosiana, 33 [ms. Ambrosiano K 33 suss.]]]></bibl>
+              </listBibl>
+            </listBibl>
+          </additional>
+          <msPart n="1" xml:id="CNMD0000040738-UC1">
+            <msIdentifier>
+              <idno type="segnatura"><![CDATA[& 10 sup./1]]></idno>
+            </msIdentifier>
+            <msContents>
+              <summary>
+                <locus type="posizione"/>
+              </summary>
+              <msItem xml:id="di914896" n="1">
+                <locus type="carte"><![CDATA[cc. 1r-1bisv]]></locus>
+                <title n="1" type="elaborato"><![CDATA[Bifolio palinsesto recante il titolo in capitale rossa 'Fructus autumnales sive stimulus virtutis in dies, conciones in dominicis et sanctorum festis']]></title>
+              </msItem>
+              <msItem xml:id="di926308" n="2">
+                <locus type="carte"><![CDATA[c. n.d.]]></locus>
+                <title n="1" type="elaborato"><![CDATA[Fragmentum missalis]]></title>
+                <respStmt>
+                  <resp><![CDATA[Nomi Titoli]]></resp>
+                  <name xml:id="nt01-926308"><![CDATA[Messale. Rito romano]]></name>
+                </respStmt>
+              </msItem>
+              <msItem xml:id="di930460" n="3">
+                <locus type="carte"><![CDATA[c. n.d.]]></locus>
+                <title n="1" type="elaborato"><![CDATA[Frammento palinsesto da codice universitario]]></title>
+              </msItem>
+            </msContents>
+            <physDesc>
+              <objectDesc form="unitary_manuscript">
+                <supportDesc>
+                  <support>
+                    <objectType ref="#palinsesto"/>
+                    <material type="corpo" function="support">
+                      <term/>
+                      <state type="descrizione">
+                        <label><![CDATA[descrizione]]></label>
+                        <desc/>
+                      </state>
+                    </material>
+                    <objectType ref="#guardie">
+                      <term><![CDATA[guardie]]></term>
+                      <material function="support">
+                        <term/>
+                        <state type="descrizione">
+                          <label><![CDATA[descrizione]]></label>
+                          <desc/>
+                        </state>
+                      </material>
+                    </objectType>
+                    <watermark>
+                      <state type="descrizione">
+                        <label><![CDATA[descrizione]]></label>
+                        <desc rend="HTML"><![CDATA[]]></desc>
+                      </state>
+                    </watermark>
+                    <noteGrp>
+                      <note type="sezione" subtype="2" n="composizione materiale"/>
+                      <note type="sezione" subtype="3" n="palinsesto"/>
+                      <note type="sezione" subtype="6" n="materia"/>
+                    </noteGrp>
+                  </support>
+                  <extent>
+                    <measureGrp type="composizione"/>
+                    <measureGrp type="consistenza" subtype="numero-carte">
+                      <measure type="guardie-iniziali" unit="carte" quantity="0"><![CDATA[0]]></measure>
+                      <measure type="corpo" unit="carte" quantity="0"><![CDATA[0]]></measure>
+                      <measure type="guardie-finali" unit="carte" quantity="0"><![CDATA[0]]></measure>
+                    </measureGrp>
+                    <noteGrp>
+                      <note type="sezione" subtype="8" n="consistenza"/>
+                      <note type="sezione" subtype="9" n="dimensioni"/>
+                    </noteGrp>
+                  </extent>
+                  <collation>
+                    <formula rend="HTML"><![CDATA[]]></formula>
+                    <signatures n="segnature"/>
+                    <catchwords/>
+                    <signatures n="pecia">
+                      <locus type="carte"/>
+                      <desc type="pecia"/>
+                    </signatures>
+                    <note type="sezione" subtype="pecia"/>
+                  </collation>
+                  <condition>
+                    <state type="consistenza">
+                      <label><![CDATA[mancanze]]></label>
+                      <desc/>
+                    </state>
+                    <state type="restauro">
+                      <label><![CDATA[restauro]]></label>
+                      <desc/>
+                    </state>
+                  </condition>
+                </supportDesc>
+                <layoutDesc>
+                  <summary>
+                    <desc type="paleografico-codicologico" subtype="foratura"/>
+                    <desc type="paleografico-codicologico" subtype="rigatura"/>
+                  </summary>
+                  <layout>
+                    <desc type="paleografico-codicologico" subtype="specchio-scrittura"/>
+                    <desc type="paleografico-codicologico" subtype="righe"/>
+                    <desc type="paleografico-codicologico" subtype="disposizione-testo"/>
+                  </layout>
+                </layoutDesc>
+              </objectDesc>
+              <handDesc>
+                <summary>
+                  <state type="paleografico-codicologico">
+                    <label><![CDATA[Tags]]></label>
+                    <desc/>
+                  </state>
+                  <desc type="paleografico-codicologico" subtype="scrittura-mani"/>
+                </summary>
+                <handNote>
+                  <state type="paleografico-codicologico">
+                    <label><![CDATA[inchiostro]]></label>
+                    <desc/>
+                  </state>
+                </handNote>
+              </handDesc>
+              <typeDesc>
+                <summary>
+                  <desc>
+                    <locus type="carte"/>
+                  </desc>
+                </summary>
+                <typeNote>
+                  <desc/>
+                  <state type="sbn">
+                    <label><![CDATA[BID]]></label>
+                    <desc>
+                      <idno type="SBN"/>
+                    </desc>
+                  </state>
+                  <state type="sbn">
+                    <label><![CDATA[URL]]></label>
+                    <desc>
+                      <idno type="url"/>
+                    </desc>
+                  </state>
+                  <state type="consistenza">
+                    <label><![CDATA[parti a stampa]]></label>
+                    <desc/>
+                  </state>
+                </typeNote>
+              </typeDesc>
+              <musicNotation>
+                <locus type="posizione"/>
+                <state type="tipologia">
+                  <label><![CDATA[Tipologia]]></label>
+                  <desc/>
+                </state>
+                <note type="sezione" subtype="20" n=""/>
+              </musicNotation>
+              <sealDesc>
+                <decoNote>
+                  <desc type="paleografico-codicologico" subtype="sigilli-timbri"/>
+                </decoNote>
+              </sealDesc>
+              <accMat>
+                <desc type="paleografico-codicologico" subtype="frammenti"/>
+              </accMat>
+            </physDesc>
+            <history>
+              <origin>
+                <origDate/>
+                <desc type="formulazione-datazione"/>
+                <locus type="carte"/>
+                <note type="sezione" subtype="4" n="datazione"/>
+              </origin>
+              <provenance type="elementi-storici">
+                <desc/>
+              </provenance>
+              <acquisition>
+                <date type="datazione"/>
+              </acquisition>
+            </history>
+            <additional>
+              <adminInfo>
+                <custodialHist>
+                  <custEvent type="restauro">
+                    <desc/>
+                  </custEvent>
+                  <custEvent type="restauro">
+                    <label><![CDATA[nuovo intervento di restauro]]></label>
+                    <desc/>
+                  </custEvent>
+                </custodialHist>
+                <noteGrp>
+                  <note type="sezione" subtype="1" n=""/>
+                  <note type="osservazioni"/>
+                  <note type="osservazioni" subtype="bibliografia"/>
+                </noteGrp>
+              </adminInfo>
+              <listBibl>
+                <listBibl type="non-stampa">
+                  <bibl n="1" rend="HTML"><![CDATA[ANTONIO CERUTI [1830-1918], Inventari dei manoscritti della Biblioteca Ambrosiana, 33 [ms. Ambrosiano K 33 suss.]]]></bibl>
+                </listBibl>
+              </listBibl>
+            </additional>
+          </msPart>
+          <msPart n="2" xml:id="CNMD0000040738-UC2">
+            <msIdentifier>
+              <idno type="segnatura"><![CDATA[& 10 sup./2]]></idno>
+            </msIdentifier>
+            <msContents>
+              <summary>
+                <locus type="posizione"/>
+              </summary>
+              <msItem xml:id="di914900" n="1">
+                <locus type="carte"><![CDATA[cc. 2r-166v]]></locus>
+                <title n="1" type="elaborato"><![CDATA[Sermones]]></title>
+                <respStmt>
+                  <resp><![CDATA[Nomi Titoli]]></resp>
+                  <name xml:id="nt01-914900"><![CDATA[Omeliario]]></name>
+                </respStmt>
+              </msItem>
+            </msContents>
+            <physDesc>
+              <objectDesc form="unitary_manuscript">
+                <supportDesc>
+                  <support>
+                    <objectType ref="#palinsesto"/>
+                    <material type="corpo" function="support">
+                      <term/>
+                      <state type="descrizione">
+                        <label><![CDATA[descrizione]]></label>
+                        <desc/>
+                      </state>
+                    </material>
+                    <objectType ref="#guardie">
+                      <term><![CDATA[guardie]]></term>
+                      <material function="support">
+                        <term/>
+                        <state type="descrizione">
+                          <label><![CDATA[descrizione]]></label>
+                          <desc/>
+                        </state>
+                      </material>
+                    </objectType>
+                    <watermark>
+                      <state type="descrizione">
+                        <label><![CDATA[descrizione]]></label>
+                        <desc rend="HTML"><![CDATA[]]></desc>
+                      </state>
+                    </watermark>
+                    <noteGrp>
+                      <note type="sezione" subtype="2" n="composizione materiale"/>
+                      <note type="sezione" subtype="3" n="palinsesto"/>
+                      <note type="sezione" subtype="6" n="materia"/>
+                    </noteGrp>
+                  </support>
+                  <extent>
+                    <measureGrp type="composizione"/>
+                    <measureGrp type="consistenza" subtype="numero-carte">
+                      <measure type="guardie-iniziali" unit="carte" quantity="0"><![CDATA[0]]></measure>
+                      <measure type="corpo" unit="carte" quantity="0"><![CDATA[0]]></measure>
+                      <measure type="guardie-finali" unit="carte" quantity="0"><![CDATA[0]]></measure>
+                    </measureGrp>
+                    <noteGrp>
+                      <note type="sezione" subtype="8" n="consistenza"/>
+                      <note type="sezione" subtype="9" n="dimensioni"/>
+                    </noteGrp>
+                  </extent>
+                  <collation>
+                    <formula rend="HTML"><![CDATA[]]></formula>
+                    <signatures n="segnature"/>
+                    <catchwords/>
+                    <signatures n="pecia">
+                      <locus type="carte"/>
+                      <desc type="pecia"/>
+                    </signatures>
+                    <note type="sezione" subtype="pecia"/>
+                  </collation>
+                  <condition>
+                    <state type="consistenza">
+                      <label><![CDATA[mancanze]]></label>
+                      <desc/>
+                    </state>
+                    <state type="restauro">
+                      <label><![CDATA[restauro]]></label>
+                      <desc/>
+                    </state>
+                  </condition>
+                </supportDesc>
+                <layoutDesc>
+                  <summary>
+                    <desc type="paleografico-codicologico" subtype="foratura"/>
+                    <desc type="paleografico-codicologico" subtype="rigatura"/>
+                  </summary>
+                  <layout>
+                    <desc type="paleografico-codicologico" subtype="specchio-scrittura"/>
+                    <desc type="paleografico-codicologico" subtype="righe"/>
+                    <desc type="paleografico-codicologico" subtype="disposizione-testo"/>
+                  </layout>
+                </layoutDesc>
+              </objectDesc>
+              <handDesc>
+                <summary>
+                  <state type="paleografico-codicologico">
+                    <label><![CDATA[Tags]]></label>
+                    <desc/>
+                  </state>
+                  <desc type="paleografico-codicologico" subtype="scrittura-mani"/>
+                </summary>
+                <handNote>
+                  <state type="paleografico-codicologico">
+                    <label><![CDATA[inchiostro]]></label>
+                    <desc/>
+                  </state>
+                </handNote>
+              </handDesc>
+              <typeDesc>
+                <summary>
+                  <desc>
+                    <locus type="carte"/>
+                  </desc>
+                </summary>
+                <typeNote>
+                  <desc/>
+                  <state type="sbn">
+                    <label><![CDATA[BID]]></label>
+                    <desc>
+                      <idno type="SBN"/>
+                    </desc>
+                  </state>
+                  <state type="sbn">
+                    <label><![CDATA[URL]]></label>
+                    <desc>
+                      <idno type="url"/>
+                    </desc>
+                  </state>
+                  <state type="consistenza">
+                    <label><![CDATA[parti a stampa]]></label>
+                    <desc/>
+                  </state>
+                </typeNote>
+              </typeDesc>
+              <musicNotation>
+                <locus type="posizione"/>
+                <state type="tipologia">
+                  <label><![CDATA[Tipologia]]></label>
+                  <desc/>
+                </state>
+                <note type="sezione" subtype="20" n=""/>
+              </musicNotation>
+              <sealDesc>
+                <decoNote>
+                  <desc type="paleografico-codicologico" subtype="sigilli-timbri"/>
+                </decoNote>
+              </sealDesc>
+              <accMat>
+                <desc type="paleografico-codicologico" subtype="frammenti"/>
+              </accMat>
+            </physDesc>
+            <history>
+              <origin>
+                <origDate/>
+                <desc type="formulazione-datazione"/>
+                <locus type="carte"/>
+                <note type="sezione" subtype="4" n="datazione"/>
+              </origin>
+              <provenance type="elementi-storici">
+                <desc/>
+              </provenance>
+              <acquisition>
+                <date type="datazione"/>
+              </acquisition>
+            </history>
+            <additional>
+              <adminInfo>
+                <custodialHist>
+                  <custEvent type="restauro">
+                    <desc/>
+                  </custEvent>
+                  <custEvent type="restauro">
+                    <label><![CDATA[nuovo intervento di restauro]]></label>
+                    <desc/>
+                  </custEvent>
+                </custodialHist>
+                <noteGrp>
+                  <note type="sezione" subtype="1" n=""/>
+                  <note type="osservazioni"/>
+                  <note type="osservazioni" subtype="bibliografia"/>
+                </noteGrp>
+              </adminInfo>
+              <listBibl>
+                <listBibl type="non-stampa">
+                  <bibl n="1" rend="HTML"><![CDATA[ANTONIO CERUTI [1830-1918], Inventari dei manoscritti della Biblioteca Ambrosiana, 33 [ms. Ambrosiano K 33 suss.]]]></bibl>
+                </listBibl>
+              </listBibl>
+            </additional>
+          </msPart>
+        </msDesc>
+      </sourceDesc>
+    </fileDesc>
+    <profileDesc>
+      <textClass> 
+                <keywords>
+                    <term type="raggruppamento" subtype="segnatura">raggruppamento-segnatura</term>
+                </keywords>
+            </textClass>
+    </profileDesc>
+    <revisionDesc status="Pubblicata">
+      <change when="2026-11-30"><![CDATA[La scheda è stata generata dal sistema]]></change>
+    </revisionDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <div>
+        <note><![CDATA[il documento non ha una trascrizione]]></note>
+      </div>
+    </body>
+  </text>
+  <standOff>
+    <list type="authority">
+      <head><![CDATA[nomi legati al manoscritto]]></head>
+      <label><![CDATA[nomi di persona nel manoscritto]]></label>
+      <item n="persone">
+        <listPerson>
+          <person xml:id="p149491" n="1">
+            <persName key="CNMN\0000037810" type="authority">
+              <name type="A" n="Forma accettata e identificata"><![CDATA[Ferrari, Francesco Bernardino]]></name>
+              <roleName type="qualifica"><![CDATA[1744-1821]]></roleName>
+            </persName>
+            <state type="SBN">
+              <label><![CDATA[Tipo Nome SBN]]></label>
+              <desc>
+                <idno><![CDATA[C]]></idno>
+              </desc>
+            </state>
+            <state type="SBN">
+              <label><![CDATA[VID SBN]]></label>
+              <desc>
+                <idno><![CDATA[SBLV043074]]></idno>
+              </desc>
+            </state>
+          </person>
+          <person xml:id="p183269" n="2">
+            <persName key="CNMN\0000087538" type="authority">
+              <name type="A" n="Forma accettata e identificata"><![CDATA[Petrarca, Francesco]]></name>
+            </persName>
+            <floruit n="datazione"><![CDATA[1304-1374]]></floruit>
+            <state type="SBN">
+              <label><![CDATA[Tipo Nome SBN]]></label>
+              <desc>
+                <idno><![CDATA[C]]></idno>
+              </desc>
+            </state>
+            <state type="SBN">
+              <label><![CDATA[VID SBN]]></label>
+              <desc>
+                <idno><![CDATA[CFIV017574]]></idno>
+              </desc>
+            </state>
+          </person>
+        </listPerson>
+      </item>
+      <label><![CDATA[nomi di organizzazioni nel manoscritto]]></label>
+      <item n="organizzazioni">
+        <listOrg>
+          <org xml:id="o149493" n="1">
+            <orgName key="CNMN\0000037811" type="authority">
+              <name type="A" n="Forma accettata e identificata"><![CDATA[*Linterno]]></name>
+            </orgName>
+            <state type="SBN">
+              <label><![CDATA[Tipo Nome SBN]]></label>
+              <desc>
+                <idno><![CDATA[E]]></idno>
+              </desc>
+            </state>
+            <state type="SBN">
+              <label><![CDATA[VID SBN]]></label>
+              <desc>
+                <idno><![CDATA[CNMV000557]]></idno>
+              </desc>
+            </state>
+          </org>
+          <org xml:id="o178408" n="2">
+            <orgName key="CNMN\0000081595" type="authority">
+              <name type="A" n="Forma accettata e identificata"><![CDATA[*Convento di *Sant'*Agostino]]></name>
+              <roleName type="qualifica"><![CDATA[Cremona]]></roleName>
+            </orgName>
+            <state type="SBN">
+              <label><![CDATA[Tipo Nome SBN]]></label>
+              <desc>
+                <idno><![CDATA[E]]></idno>
+              </desc>
+            </state>
+            <noteGrp>
+              <note type="biografica"><![CDATA[1326-1786 A.Q. ; convento ; ]]></note>
+            </noteGrp>
+          </org>
+          <org xml:id="o191015" n="3">
+            <orgName key="CNMN\0000100530" type="authority">
+              <name type="A" n="Forma accettata e identificata"><![CDATA[*Certosa di *Garegnano]]></name>
+              <roleName type="qualifica"><![CDATA[Milano]]></roleName>
+            </orgName>
+            <state type="datazione">
+              <label><![CDATA[datazione AF]]></label>
+              <desc>
+                <date><![CDATA[1349-1782]]></date>
+              </desc>
+            </state>
+            <state type="SBN">
+              <label><![CDATA[Tipo Nome SBN]]></label>
+              <desc>
+                <idno><![CDATA[E]]></idno>
+              </desc>
+            </state>
+          </org>
+        </listOrg>
+      </item>
+    </list>
+  </standOff>
+</TEI>

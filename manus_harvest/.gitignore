@@ -1,0 +1,9 @@
+data/raw/
+data/checkpoints/
+data/out/corpus_complete.json
+data/out/corpus_decorated.json
+data/out/pigmentation_matches.csv
+data/out/pigmentation_pigment_only_T4.csv
+data/out/target_ids_main_prelim.json
+*.tmp
+__pycache__/

@@ -1,0 +1,31 @@
+tier,term,n_matches
+T1_face_red_proximity,bocca,1
+T1_face_red_proximity,incarnato,2
+T1_face_red_proximity,labbra,8
+T1_face_red_proximity,volto/viso,41
+T2_face_term,Lippen,29
+T2_face_term,bocca,266
+T2_face_term,faces,23
+T2_face_term,guance,1
+T2_face_term,incarnato,22
+T2_face_term,labbra,126
+T2_face_term,pomelli,2
+T2_face_term,visage,4
+T2_face_term,volto/viso,288
+T3_red_dabs_phrase,arrossate,2
+T3_red_dabs_phrase,macchie rosse,15
+T3_red_dabs_phrase,pennellate rosse,2
+T3_red_dabs_phrase,punti rossi,5
+T3_red_dabs_phrase,tocchi di rosso,74
+T4_pigment_only,acquerello,127
+T4_pigment_only,carminio/lacca,40
+T4_pigment_only,cinabro,90
+T4_pigment_only,colore/coloritura,8173
+T4_pigment_only,coloritura_explicit,38
+T4_pigment_only,lumeggiature,5
+T4_pigment_only,minio,49
+T4_pigment_only,vermiglio,109
+T4_pigment_only,__records_with_tier__,3213
+T2_face_term,__records_with_tier__,439
+T1_face_red_proximity,__records_with_tier__,38
+T3_red_dabs_phrase,__records_with_tier__,60

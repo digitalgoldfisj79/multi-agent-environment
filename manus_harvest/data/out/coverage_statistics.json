@@ -1,0 +1,83 @@
+{
+ "list_main": {
+  "reported_total": 9979,
+  "n_pages": 200,
+  "pages_ok": 200,
+  "failed_pages": [],
+  "rows": 9980,
+  "unique_ids": 9980,
+  "solr_query": "%28%28datada_isort%3A%28%5B*+TO+1450%5D%29+AND+datada_isort%3A%28%5B1400++TO+*%5D%29%29+OR+%28dataa_isort%3A%28%5B*+TO+1450%5D%29+AND+dataa_isort%3A%28%5B1400+TO+*%5D%29%29%29"
+ },
+ "list_deco": {
+  "reported_total": 5583,
+  "n_pages": 112,
+  "pages_ok": 112,
+  "failed_pages": [],
+  "rows": 5583,
+  "unique_ids": 5583,
+  "solr_query": "caratteristiche_s%3A%22decorato%22+AND+%28%28datada_isort%3A%28%5B*+TO+1450%5D%29+AND+datada_isort%3A%28%5B1400++TO+*%5D%29%29+OR+%28dataa_isort%3A%28%5B*+TO+1450%5D%29+AND+dataa_isort%3A%28%5B1400+TO+*%5D%29%29%29"
+ },
+ "list_le1450": {
+  "reported_total": 15934,
+  "n_pages": 319,
+  "pages_ok": 319,
+  "failed_pages": [],
+  "rows": 15934,
+  "unique_ids": 15934,
+  "solr_query": "%28%28datada_isort%3A%28%5B*+TO+1450%5D%29+OR+datada_isort%3A%28%5B*+TO+1450%5D%29%29+OR+%28dataa_isort%3A%28%5B*+TO+1450%5D%29+OR+dataa_isort%3A%28%5B*+TO+1450%5D%29%29%29"
+ },
+ "targets": {
+  "n_total": 10588,
+  "n_main": 9980,
+  "n_deco": 5583,
+  "n_envelope_added": 608,
+  "deco_not_in_main": []
+ },
+ "envelope_screen": {
+  "ids": 608,
+  "screened": 5954,
+  "no_tei": 0,
+  "no_parseable_dates": 0,
+  "outside_window": 5346,
+  "ranges": 608
+ },
+ "details": {
+  "json_status": {
+   "ok": 10564,
+   "cached": 24
+  },
+  "tei_status": {
+   "ok": 9956,
+   "cached": 632
+  },
+  "json_on_disk": 10588,
+  "tei_on_disk": 10588,
+  "missing_json_ids": [],
+  "missing_tei_ids": []
+ },
+ "field_presence": {
+  "title_shelfmark": "10588/10588",
+  "dates": "10588/10588",
+  "places": "352/10588",
+  "materials": "9936/10588",
+  "materials_support": "9918/10588",
+  "decoration_text": "5882/10588",
+  "digital_image_links": "2416/10588",
+  "digital_links": "3046/10588",
+  "permalink": "10588/10588",
+  "institution": "10588/10588",
+  "segnatura": "10588/10588"
+ },
+ "decorated": {
+  "facet_decorato": 5583,
+  "has_decoration_flag(facet OR JSON 'Decorato' OR TEI decoNote text)": 5880
+ },
+ "materials": {
+  "Membranaceo": 5558,
+  "Cartaceo": 3963,
+  "(none)": 670,
+  "Misto": 578
+ },
+ "failed_requests_logged": 0,
+ "failed_requests_by_step": {}
+}
