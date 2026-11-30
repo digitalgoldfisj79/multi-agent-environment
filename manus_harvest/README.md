@@ -8,6 +8,13 @@ cheeks, coloured lips). Executed 2026-11-30.
 See `RESULTS_RUNNING.md` for results, pre-registration, coverage and caveats, and
 `API_SPECIFICATION.md` for the reverse-engineered API.
 
+## Getting the data (Git LFS)
+`MANUS_ONLINE_1400_1450_COMPLETE.zip` (228.5 MB) and everything under `data/raw/` (27,521 files, 1.4 GB)
+are stored with Git LFS. Install git-lfs before cloning, or run `git lfs pull` after cloning.
+Use `git lfs pull --include="manus_harvest/MANUS_ONLINE_1400_1450_COMPLETE.zip"` to fetch only the zip.
+Pickle checkpoints and the large derived outputs (`corpus_complete.json`, `corpus_decorated.json`,
+`pigmentation_matches.csv`, `pigmentation_pigment_only_T4.csv`) are not in git. They are inside the zip.
+
 ## Layout
 ```
 API_SPECIFICATION.md            recovered endpoints, payloads, date semantics
