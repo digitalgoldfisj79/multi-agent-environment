@@ -1,1 +1,2 @@
 manus_harvest/MANUS_ONLINE_1400_1450_COMPLETE.zip filter=lfs diff=lfs merge=lfs -text
+manus_harvest/data/raw/** filter=lfs diff=lfs merge=lfs -text

@@ -1,4 +1,3 @@
-data/raw/
 data/checkpoints/
 data/out/corpus_complete.json
 data/out/corpus_decorated.json
