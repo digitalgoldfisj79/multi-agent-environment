@@ -1,0 +1,28 @@
+{
+ "url": "https://bvmm.irht.cnrs.fr/",
+ "final_url": "https://arca.irht.cnrs.fr",
+ "status": 200,
+ "headers": {
+  "Date": "Tue, 01 Dec 2026 18:43:57 GMT",
+  "Server": "IRHT-Web",
+  "X-Frame-Options": "SAMEORIGIN",
+  "X-Content-Type-Options": "nosniff",
+  "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "POST, GET, OPTIONS, DELETE, PUT",
+  "Access-Control-Allow-Headers": "x-requested-with, Content-Type, origin, authorization, accept, client-security-token, If-Modified-Since",
+  "Cache-Control": "max-age=0, must-revalidate, private",
+  "Expires": "Tue, 01 Dec 2026 18:43:57 GMT",
+  "Vary": "Accept-Encoding",
+  "Content-Encoding": "gzip",
+  "Content-Type": "text/html; charset=UTF-8",
+  "Set-Cookie": "PHPSESSID=fgfulmqrobkbd26mlh41i1qa2v; path=/; httponly; samesite=lax",
+  "Keep-Alive": "timeout=2, max=100",
+  "Connection": "Keep-Alive",
+  "Transfer-Encoding": "chunked"
+ },
+ "retrieved": "2026-12-01T18:43:58+00:00",
+ "sha256": "0d5c1aa5c9880e065945bbf7fe62e1d7fbd48ed6886633948bd26175490e98a1",
+ "bytes": 37539
+}

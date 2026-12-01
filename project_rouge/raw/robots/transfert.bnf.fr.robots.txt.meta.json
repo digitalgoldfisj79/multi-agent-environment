@@ -1,0 +1,23 @@
+{
+ "url": "https://transfert.bnf.fr/robots.txt",
+ "final_url": "https://transfert.bnf.fr/robots.txt",
+ "status": 404,
+ "headers": {
+  "Set-Cookie": "JSESSIONID=35B94287BE895390FE8120A033665F4B; Path=/; Secure; HttpOnly, oam.Flash.RENDERMAP.TOKEN=yup6e8olb; Path=/; Secure; HttpOnly",
+  "X-UA-Compatible": "IE=edge",
+  "Cache-Control": "no-cache, no-store, must-revalidate",
+  "Pragma": "no-cache",
+  "Expires": "Thu, 01 Jan 1970 00:00:00 GMT",
+  "X-FRAME-OPTIONS": "SAMEORIGIN",
+  "X-XSS-Protection": "1; mode=block",
+  "X-Content-Type-Options": "nosniff",
+  "Content-Type": "text/html;charset=UTF-8",
+  "Transfer-Encoding": "chunked",
+  "Date": "Tue, 01 Dec 2026 18:59:44 GMT",
+  "Keep-Alive": "timeout=1200",
+  "Connection": "keep-alive"
+ },
+ "retrieved": "2026-12-01T18:59:44+00:00",
+ "sha256": "39058deea522d0412d39905715dff0713909f8b3351732e73b9d51435a42c2a4",
+ "bytes": 9337
+}

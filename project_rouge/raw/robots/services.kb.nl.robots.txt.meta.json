@@ -1,0 +1,17 @@
+{
+ "url": "https://services.kb.nl/robots.txt",
+ "final_url": "https://services.kb.nl/robots.txt",
+ "status": 200,
+ "headers": {
+  "Last-Modified": "Tue, 29 Sep 2026 06:27:37 GMT",
+  "Accept-Ranges": "bytes",
+  "Content-Type": "text/plain",
+  "Content-Length": "26",
+  "Date": "Tue, 01 Dec 2026 18:59:53 GMT",
+  "Keep-Alive": "timeout=60",
+  "Connection": "keep-alive"
+ },
+ "retrieved": "2026-12-01T18:59:53+00:00",
+ "sha256": "331ea9090db0c9f6f597bd9840fd5b171830f6e0b3ba1cb24dfa91f0c95aedc1",
+ "bytes": 26
+}

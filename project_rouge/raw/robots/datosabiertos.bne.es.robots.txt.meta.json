@@ -1,0 +1,18 @@
+{
+ "url": "https://datosabiertos.bne.es/robots.txt",
+ "final_url": "https://datosabiertos.bne.es/robots.txt",
+ "status": 200,
+ "headers": {
+  "Server": "nginx",
+  "Date": "Tue, 01 Dec 2026 19:00:45 GMT",
+  "Content-Type": "text/plain, text/plain",
+  "Content-Length": "631",
+  "Last-Modified": "Mon, 02 Dec 2024 09:59:42 GMT",
+  "Connection": "keep-alive",
+  "ETag": "\"674d850e-277\"",
+  "Accept-Ranges": "bytes"
+ },
+ "retrieved": "2026-12-01T19:00:46+00:00",
+ "sha256": "64c9fd591ac2ddc5a236b984279a92bfc8090e533f74f749dff568176d444d86",
+ "bytes": 631
+}

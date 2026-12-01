@@ -1,0 +1,22 @@
+{
+ "url": "https://gallica.bnf.fr/iiif/ark:/12148/btv1b8451636s/manifest.json",
+ "final_url": "https://gallica.bnf.fr/iiif/ark:/12148/btv1b8451636s/manifest.json",
+ "status": 403,
+ "headers": {
+  "Date": "Tue, 01 Dec 2026 18:43:50 GMT",
+  "Content-Type": "text/html; charset=UTF-8",
+  "Transfer-Encoding": "chunked",
+  "Connection": "keep-alive",
+  "Cache-Control": "private, max-age=0, no-store, no-cache, must-revalidate, post-check=0, pre-check=0",
+  "Expires": "Thu, 01 Jan 1970 00:00:01 GMT",
+  "Referrer-Policy": "same-origin",
+  "X-Frame-Options": "SAMEORIGIN",
+  "set-cookie": "__cf_bm=jAQ.1ck_cn7tX3q4SrUtOcwl34dsancB38wn8SxfaIo-1796150630.3792408-1.0.1.1-pfXP2BzpcKYHPKXrgPQmTQ2_XNdvKV1XvKioSFkz0Y.wcrObS5mwJ7vT1BbKJWauxF.rdP4pYgNaPA2hzgMOXmueCXD8Gu4tre3O_Q9qx2eVOirIUMedV5P_YAEW7JAl; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=gallica.bnf.fr; Expires=Tue, 01 Dec 2026 19:13:50 GMT",
+  "Content-Encoding": "gzip",
+  "Server": "cloudflare",
+  "CF-RAY": "a6343d5fdc9a34ab-ORD"
+ },
+ "retrieved": "2026-12-01T18:43:50+00:00",
+ "sha256": "747f76fbd07d4b64df2019d3342fa9b5ab08a44b905b64622173f8df492f4332",
+ "bytes": 5664
+}

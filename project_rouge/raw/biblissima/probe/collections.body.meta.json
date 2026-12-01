@@ -1,0 +1,22 @@
+{
+ "url": "https://iiif.biblissima.fr/collections/",
+ "final_url": "https://iiif.biblissima.fr/collections/",
+ "status": 200,
+ "headers": {
+  "Server": "nginx",
+  "Date": "Tue, 01 Dec 2026 18:44:04 GMT",
+  "Content-Type": "text/html; charset=UTF-8",
+  "Transfer-Encoding": "chunked",
+  "Connection": "keep-alive",
+  "Strict-Transport-Security": "max-age=31536000, max-age=31536000; includeSubDomains; preload",
+  "Cache-Control": "private, must-revalidate",
+  "pragma": "no-cache",
+  "expires": "-1",
+  "Set-Cookie": "XSRF-TOKEN=eyJpdiI6IndFem1UcVJrd2txYlRHQkk1VG81N1E9PSIsInZhbHVlIjoiOVR0ZS9Gd1UyR203WGVjU2daVm4xTnRadktydnJXbFltanJsU1BHZktkT3cvN1dUQ3RzYmxlU1hFZHVMVnZXN3kwZ0xKcjd4aElsWTJBcCswWWxkQUl6YUFISjRBMFVuUXByUjZsanR1TVN3TUFSVStCU2JVaUhrRFdGdHFrSW4iLCJtYWMiOiIyNWVhMDVjODVkNzlkOGMxYWM1ZGE5NjA2ZmYyMTQ0NDYzOTFlNjUxYzc3MmQwMzJhOTk0OGJhMmJlN2JiOWIwIiwidGFnIjoiIn0%3D; expires=Tue, 01 Dec 2026 20:44:03 GMT; Max-Age=7200; path=/, iiif_collections_of_manuscripts_and_rare_books_session=eyJpdiI6InVXOEZlK1lLc0EwZzlmOTlmYUNiSEE9PSIsInZhbHVlIjoiRXBibTE5dmtkZ09oYlJic2FRQk1GYnJUOStSZ2lzL2h2cWY1aHptTWF6VGtuem42T1dlZFU5aitla0pXWHNPcm4zOUh0cGRaT2tVU25URVFZTUd3c1FLMW9sa2tBT2h5Y0UzclRtU2VCZW1NcWNaM3N4WmFsTG9RZ0x5TFA2V0MiLCJtYWMiOiIzOTkwYjcwZjI3N2JlZTA5MmQ0NjcyODU4NmMwOGJhYzg1MDdmMWFkZGFjNmY2ZWYzY2Q0MWYzNzZlM2U0YmZlIiwidGFnIjoiIn0%3D; expires=Tue, 01 Dec 2026 20:44:03 GMT; Max-Age=7200; path=/; httponly",
+  "Vary": "Accept-Encoding",
+  "Content-Encoding": "gzip"
+ },
+ "retrieved": "2026-12-01T18:44:04+00:00",
+ "sha256": "ab6997af1ac347605ec3040de145ae7beea1f45674a804b86fb9a91aeeb98df3",
+ "bytes": 71223
+}

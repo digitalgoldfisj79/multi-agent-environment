@@ -1,0 +1,19 @@
+{
+ "url": "https://www.e-codices.unifr.ch/metadata/iiif/collection.json",
+ "final_url": "https://www.e-codices.unifr.ch/metadata/iiif/collection.json",
+ "status": 200,
+ "headers": {
+  "Server": "nginx/1.18.0 (Ubuntu)",
+  "Date": "Tue, 01 Dec 2026 18:44:13 GMT",
+  "Content-Type": "application/json",
+  "Transfer-Encoding": "chunked",
+  "Connection": "keep-alive",
+  "X-Powered-By": "PHP/8.3.37",
+  "Cache-Control": "no-cache, private",
+  "Access-Control-Allow-Origin": "*",
+  "Set-Cookie": "XSRF-TOKEN=eyJpdiI6IkRkOGV2VTJYeE5hTE83UHFnNGpFbkE9PSIsInZhbHVlIjoiMVRmV2x2WGpFWVZIekJydXhRMDNqZEhmYXNIRHhJTXQ5MWVyNjVSMGNBaDJ0bS9TbEIwbVJCa2RhWDRpZ3pSRlhmWDZrUm44dXFyM1RuSDhyaDR6YWtselBBRW5EUEdaQzdxYlZLNDF0bVlJSGNCZlRjeDVxeVhWYjZOamViVXkiLCJtYWMiOiI0ZmY1NGNlMGNkMWI3ZDNmY2Y1MDhiNGNmNGVhNWZjOTMwNjJjYjNmM2U4YjVlYzU1N2MwYTk1NjIwNWU3MGFlIiwidGFnIjoiIn0%3D; expires=Tue, 01 Dec 2026 20:44:13 GMT; Max-Age=7200; path=/; secure; samesite=lax, laravel-session=eyJpdiI6InBMalg0N2Vmbzl0WW01N3NjZjhnZHc9PSIsInZhbHVlIjoidVdJWkVaYVMwNHd1VElrYklHS2lhRGRHRmNSalFRU25MZFVROTUwRWtBMXo4SmpydTdVWFZucDFlVkhMdjhLWTQxSVlRN2ppNzg0aEtXWmJRV1ZBUlBHTmRqMHVpSVpMelRZNkZLVVRJMDkzUTljN2xURTBma0FUTkFaSXozc1kiLCJtYWMiOiJiMzQxOTcxNDM4YTZjODVlYzk0YTllNjg1NTdlMDJjOWUyNWM0OGU2YmY3MGFlNTI4Y2IwNGI1NzkxYmYwYzg5IiwidGFnIjoiIn0%3D; expires=Tue, 01 Dec 2026 20:44:13 GMT; Max-Age=7200; path=/; secure; httponly; samesite=lax"
+ },
+ "retrieved": "2026-12-01T18:44:14+00:00",
+ "sha256": "e241c289df51a6509122b7091a5616864d78b0f38e3e78ae6cc72e7177a29f7a",
+ "bytes": 15494
+}

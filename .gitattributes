@@ -1,2 +1,10 @@
 manus_harvest/MANUS_ONLINE_1400_1450_COMPLETE.zip filter=lfs diff=lfs merge=lfs -text
 manus_harvest/data/raw/** filter=lfs diff=lfs merge=lfs -text
+project_rouge/raw/bnf_mandragore/files/** filter=lfs diff=lfs merge=lfs -text
+project_rouge/raw/bnf_segmented/** filter=lfs diff=lfs merge=lfs -text
+project_rouge/out/*.csv filter=lfs diff=lfs merge=lfs -text
+project_rouge/register/** filter=lfs diff=lfs merge=lfs -text
+project_rouge/checkpoints/** filter=lfs diff=lfs merge=lfs -text
+project_rouge/raw/manus_1201_1500/** filter=lfs diff=lfs merge=lfs -text
+project_rouge/raw/hsp/** filter=lfs diff=lfs merge=lfs -text
+project_rouge/raw/kb_byvanck/** filter=lfs diff=lfs merge=lfs -text

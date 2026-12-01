@@ -1,0 +1,24 @@
+{
+ "url": "https://online-service.nuernberg.de/robots.txt",
+ "final_url": "https://online-service.nuernberg.de/robots.txt",
+ "status": 404,
+ "headers": {
+  "Date": "Tue, 01 Dec 2026 19:49:58 GMT",
+  "Server": "Apache",
+  "Referrer-Policy": "no-referrer",
+  "Content-Security-Policy": "default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+  "X-Frame-Options": "DENY",
+  "X-Content-Type-Options": "nosniff",
+  "Last-Modified": "Tue, 01 Dec 2026 09:56:25 GMT",
+  "ETag": "\"3a4-6618f8a16e291\"",
+  "Accept-Ranges": "bytes",
+  "Content-Length": "932",
+  "Keep-Alive": "timeout=5, max=71",
+  "Connection": "Keep-Alive",
+  "Content-Type": "text/html; charset=UTF-8",
+  "Strict-Transport-Security": "max-age=31536000; includeSubDomains"
+ },
+ "retrieved": "2026-12-01T19:49:58+00:00",
+ "sha256": "5287f39f667941b38d92511224f48803bfd03e609f2c60cdb6f6a85cbf6a65e3",
+ "bytes": 932
+}

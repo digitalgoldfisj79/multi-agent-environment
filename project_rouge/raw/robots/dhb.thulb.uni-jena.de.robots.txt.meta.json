@@ -1,0 +1,16 @@
+{
+ "url": "https://dhb.thulb.uni-jena.de/robots.txt",
+ "final_url": "https://dhb.thulb.uni-jena.de/rep-pow-challenge?redirect_uri=%2frobots.txt",
+ "status": 200,
+ "headers": {
+  "Date": "Tue, 01 Dec 2026 19:35:13 GMT",
+  "Server": "Apache",
+  "Keep-Alive": "timeout=3, max=499",
+  "Connection": "Keep-Alive",
+  "Transfer-Encoding": "chunked",
+  "Content-Type": "text/html; charset=UTF-8"
+ },
+ "retrieved": "2026-12-01T19:35:13+00:00",
+ "sha256": "707814d2d08935dc98d82fc628765ddcb0b0d291d911f6c67858bc7e22ab709f",
+ "bytes": 22645
+}

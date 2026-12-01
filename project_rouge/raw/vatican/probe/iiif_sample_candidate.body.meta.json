@@ -1,0 +1,24 @@
+{
+ "url": "https://digi.vatlib.it/iiif/MSS_Pal.lat.1370/manifest.json",
+ "final_url": "https://digi.vatlib.it/iiif/MSS_Pal.lat.1370/manifest.json",
+ "status": 200,
+ "headers": {
+  "Date": "Tue, 01 Dec 2026 18:46:55 GMT",
+  "Server": "Apache/2.4.62 (Red Hat Enterprise Linux) OpenSSL/3.5.8",
+  "X-Frame-Options": "SAMEORIGIN",
+  "Expires": "Thu, 01 Dec 1994 16:00:00 GMT",
+  "Pragma": "no-cache",
+  "Cache-control": "no-cache, no-store, must-revalidate",
+  "Access-Control-Allow-Origin": "*",
+  "Content-Encoding": "gzip",
+  "Vary": "Accept-Encoding",
+  "Content-Type": "application/ld+json;charset=UTF-8",
+  "Content-Language": "en",
+  "Keep-Alive": "timeout=5, max=98",
+  "Connection": "Keep-Alive",
+  "Transfer-Encoding": "chunked"
+ },
+ "retrieved": "2026-12-01T18:46:55+00:00",
+ "sha256": "e1e9e0a7fd8daa3fbaeb9e610ef517a0e94832a7db695db40da48fd2cf1fde41",
+ "bytes": 520357
+}

@@ -1,0 +1,2363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>e-codices – Virtual Manuscript Library of Switzerland</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="The goal of e-codices is to provide free access to all medieval and a selection of modern manuscripts of Switzerland by means of a virtual library. On the e-codices site, complete digital reproductions of the manuscripts are linked with corresponding scholarly descriptions.">
+    <meta name="keywords" content="e-codices, CESG, Codices Electronici Sangallenses, digitization, digitalisation, manuscript, medieval manuscripts, Codex, Codices, Cod. Sang., Codex Sangallenses, Stiftsbibliothek, Abbey Library, Swiss Libraries, St. Gallen, Universität Freiburg, Fribourg, Codicology, Medieval Studies, Paleography, Manuscript descriptions, Metadata, TEI, Medieval Institute, SharedCanvas">
+    <link rel="preload" as="style" href="https://www.e-codices.ch/build/assets/app-DrMmeGAQ.css" /><link rel="preload" as="style" href="https://www.e-codices.ch/build/assets/vendor-BTBaxLwB.css" /><link rel="preload" as="style" href="https://www.e-codices.ch/build/assets/app-BXMv_LiD.css" /><link rel="modulepreload" as="script" href="https://www.e-codices.ch/build/assets/app-BcJ9tfVB.js" /><link rel="modulepreload" as="script" href="https://www.e-codices.ch/build/assets/vendor-vue-CMbAzGaF.js" /><link rel="modulepreload" as="script" href="https://www.e-codices.ch/build/assets/vendor-DSQERJok.js" /><link rel="modulepreload" as="script" href="https://www.e-codices.ch/build/assets/vendor-axios-ngrFHoWO.js" /><link rel="modulepreload" as="script" href="https://www.e-codices.ch/build/assets/vendor-osd-CVhh1LPT.js" /><link rel="stylesheet" href="https://www.e-codices.ch/build/assets/app-DrMmeGAQ.css" /><link rel="stylesheet" href="https://www.e-codices.ch/build/assets/vendor-BTBaxLwB.css" /><link rel="stylesheet" href="https://www.e-codices.ch/build/assets/app-BXMv_LiD.css" /><script type="module" src="https://www.e-codices.ch/build/assets/app-BcJ9tfVB.js"></script>    </head>
+<body class="bg-slate-50 ">
+
+<div id="app">
+    <header x-data="{ mobileMenuOpen: false }" class="bg-[#2c2c2c] border-b border-[#444] sticky top-0 z-50 h-[45px]">
+    <div class="container mx-auto px-0 flex items-center justify-between h-full">
+        
+        <div class="flex items-center h-full">
+            <a href="https://www.e-codices.ch/en" class="pl-0 flex items-center gap-1">
+                <img src="/img/frontend/logo-nav.png" alt="Logo" class="h-[32px] w-auto">
+            </a>
+        </div>
+
+        
+        <nav id="main-nav" class="hidden md:flex items-center h-full ml-4">
+            <ul class="flex h-full items-center">
+                                                            
+                        <li class="h-full flex items-center px-4 hover:bg-[#1a252f] transition-colors ">
+                            <a href="https://www.e-codices.ch/en/person_index" class="!text-[#ccc] !text-[12px] !font-bold px-4 h-full flex items-center">
+                                Person Index
+                            </a>
+                        </li>
+                                                                                
+                        <li class="h-full flex items-center px-4 hover:bg-[#1a252f] transition-colors ">
+                            <a href="https://www.e-codices.ch/en/annotations" class="!text-[#ccc] !text-[12px] !font-bold px-4 h-full flex items-center">
+                                Annotations
+                            </a>
+                        </li>
+                                                                                
+                        
+                        <li class="h-full flex items-center !px-2 hover:bg-[#1a252f] relative group cursor-default ">
+                            <span class="!text-[#ccc] !text-[11px] font-bold px-4 h-full flex items-center">
+                                About <i class="fa fa-caret-down ml-1 text-white/50"></i>
+                            </span>
+
+                            <div class="absolute top-[45px] left-0 hidden group-hover:grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3 bg-[#1a1a1a] p-8 shadow-2xl min-w-[850px] z-50 gap-x-12 gap-y-5 border border-slate-800">
+                                                                    
+                                                                            
+                                        <div class="flex flex-col min-w-[180px] !mb-0 !pb-0">
+                                            <h5 class="text-slate-500 !text-[12px] font-bold uppercase tracking-[0.15em] mb-3 border-b border-slate-800 pb-1.5">
+                                                History
+                                            </h5>
+                                                                                                                <a href="https://www.e-codices.ch/en/about/history" class="!text-[12px] !leading-tight text-slate-300 hover:text-blue-400 transition-colors py-1 block whitespace-normal !font-normal">
+                                        Brief History
+                                    </a>
+                                                                    
+                                                                        <a href="https://www.e-codices.ch/en/about/subprojects" class="!text-[12px] !leading-tight text-slate-300 hover:text-blue-400 transition-colors py-1 block whitespace-normal !font-normal">
+                                        Current Sub-projects
+                                    </a>
+                                                                    
+                                                                        <a href="https://www.e-codices.ch/en/about/completed" class="!text-[12px] !leading-tight text-slate-300 hover:text-blue-400 transition-colors py-1 block whitespace-normal !font-normal">
+                                        Completed Sub-projects
+                                    </a>
+                                                                    
+                                                                        <a href="https://www.e-codices.ch/en/about/supporters" class="!text-[12px] !leading-tight text-slate-300 hover:text-blue-400 transition-colors py-1 block whitespace-normal !font-normal">
+                                        Supporting Institutions
+                                    </a>
+                                                                    
+                                                                        <a href="https://www.e-codices.ch/en/about/facts" class="!text-[12px] !leading-tight text-slate-300 hover:text-blue-400 transition-colors py-1 block whitespace-normal !font-normal">
+                                        Facts and Figures
+                                    </a>
+                                                                    
+                                                                        <a href="https://www.e-codices.ch/en/about/expo2020" class="!text-[12px] !leading-tight text-slate-300 hover:text-blue-400 transition-colors py-1 block whitespace-normal !font-normal">
+                                        Exhibition 2020
+                                    </a>
+                                                                    
+                                                                                                                        </div>
+                                        
+                                        <div class="flex flex-col min-w-[180px] !mb-0 !pb-0">
+                                            <h5 class="text-slate-500 !text-[12px] font-bold uppercase tracking-[0.15em] mb-3 border-b border-slate-800 pb-1.5">
+                                                Content
+                                            </h5>
+                                                                                                                <a href="https://www.e-codices.ch/en/about/metadata" class="!text-[12px] !leading-tight text-slate-300 hover:text-blue-400 transition-colors py-1 block whitespace-normal !font-normal">
+                                        Metadata Encoding
+                                    </a>
+                                                                    
+                                                                        <a href="https://www.e-codices.ch/en/about/descriptions" class="!text-[12px] !leading-tight text-slate-300 hover:text-blue-400 transition-colors py-1 block whitespace-normal !font-normal">
+                                        Scholarly Manuscript Descriptions
+                                    </a>
+                                                                    
+                                                                        <a href="https://www.e-codices.ch/en/about/summaries" class="!text-[12px] !leading-tight text-slate-300 hover:text-blue-400 transition-colors py-1 block whitespace-normal !font-normal">
+                                        Manuscript Summaries
+                                    </a>
+                                                                    
+                                                                        <a href="https://www.e-codices.ch/en/about/annotation_tool" class="!text-[12px] !leading-tight text-slate-300 hover:text-blue-400 transition-colors py-1 block whitespace-normal !font-normal">
+                                        Annotation Tool
+                                    </a>
+                                                                    
+                                                                                                                        </div>
+                                        
+                                        <div class="flex flex-col min-w-[180px] !mb-0 !pb-0">
+                                            <h5 class="text-slate-500 !text-[12px] font-bold uppercase tracking-[0.15em] mb-3 border-b border-slate-800 pb-1.5">
+                                                Web Application
+                                            </h5>
+                                                                                                                <a href="https://www.e-codices.ch/en/about/webapplication" class="!text-[12px] !leading-tight text-slate-300 hover:text-blue-400 transition-colors py-1 block whitespace-normal !font-normal">
+                                        e-codices Web Application v2.0
+                                    </a>
+                                                                    
+                                                                                                                        </div>
+                                        
+                                        <div class="flex flex-col min-w-[180px] !mb-0 !pb-0">
+                                            <h5 class="text-slate-500 !text-[12px] font-bold uppercase tracking-[0.15em] mb-3 border-b border-slate-800 pb-1.5">
+                                                Guidelines
+                                            </h5>
+                                                                                                                <a href="https://www.e-codices.ch/en/about/key_aspects" class="!text-[12px] !leading-tight text-slate-300 hover:text-blue-400 transition-colors py-1 block whitespace-normal !font-normal">
+                                        Guiding Principles
+                                    </a>
+                                                                    
+                                                                        <a href="https://www.e-codices.ch/en/about/selection" class="!text-[12px] !leading-tight text-slate-300 hover:text-blue-400 transition-colors py-1 block whitespace-normal !font-normal">
+                                        Selection Criteria
+                                    </a>
+                                                                    
+                                                                        <a href="https://www.e-codices.ch/en/about/imaging" class="!text-[12px] !leading-tight text-slate-300 hover:text-blue-400 transition-colors py-1 block whitespace-normal !font-normal">
+                                        Reproduction Guidelines
+                                    </a>
+                                                                    
+                                                                        <a href="https://www.e-codices.ch/en/about/conservation" class="!text-[12px] !leading-tight text-slate-300 hover:text-blue-400 transition-colors py-1 block whitespace-normal !font-normal">
+                                        Conservation Guidelines
+                                    </a>
+                                                                    
+                                                                        <a href="https://www.e-codices.ch/en/about/security" class="!text-[12px] !leading-tight text-slate-300 hover:text-blue-400 transition-colors py-1 block whitespace-normal !font-normal">
+                                        Data Security
+                                    </a>
+                                                                    
+                                                                        <a href="https://www.e-codices.ch/en/about/multiling" class="!text-[12px] !leading-tight text-slate-300 hover:text-blue-400 transition-colors py-1 block whitespace-normal !font-normal">
+                                        Multilingualism
+                                    </a>
+                                                                    
+                                                                                                                        </div>
+                                        
+                                        <div class="flex flex-col min-w-[180px] !mb-0 !pb-0">
+                                            <h5 class="text-slate-500 !text-[12px] font-bold uppercase tracking-[0.15em] mb-3 border-b border-slate-800 pb-1.5">
+                                                Institutions
+                                            </h5>
+                                                                                                                <a href="https://www.e-codices.ch/en/about/cech" class="!text-[12px] !leading-tight text-slate-300 hover:text-blue-400 transition-colors py-1 block whitespace-normal !font-normal">
+                                        Curatorium CeCH
+                                    </a>
+                                                                    
+                                                                                                                        </div>
+                                        
+                                        <div class="flex flex-col min-w-[180px] !mb-0 !pb-0">
+                                            <h5 class="text-slate-500 !text-[12px] font-bold uppercase tracking-[0.15em] mb-3 border-b border-slate-800 pb-1.5">
+                                                Partners
+                                            </h5>
+                                                                                                                <a href="https://www.e-codices.ch/en/about/cooperation" class="!text-[12px] !leading-tight text-slate-300 hover:text-blue-400 transition-colors py-1 block whitespace-normal !font-normal">
+                                        Scholarly Cooperations
+                                    </a>
+                                                                    
+                                                                        <a href="https://www.e-codices.ch/en/about/mss_portals" class="!text-[12px] !leading-tight text-slate-300 hover:text-blue-400 transition-colors py-1 block whitespace-normal !font-normal">
+                                        Manuscript Portals
+                                    </a>
+                                                                    
+                                                                        <a href="https://www.e-codices.ch/en/about/collections-info" class="!text-[12px] !leading-tight text-slate-300 hover:text-blue-400 transition-colors py-1 block whitespace-normal !font-normal">
+                                        Swiss Manuscript Collections
+                                    </a>
+                                                                    
+                                                                                                                        </div>
+                                        
+                                        <div class="flex flex-col min-w-[180px] !mb-0 !pb-0">
+                                            <h5 class="text-slate-500 !text-[12px] font-bold uppercase tracking-[0.15em] mb-3 border-b border-slate-800 pb-1.5">
+                                                Service Provider
+                                            </h5>
+                                                                                                                <a href="https://www.e-codices.ch/en/about/textandbytes" class="!text-[12px] !leading-tight text-slate-300 hover:text-blue-400 transition-colors py-1 block whitespace-normal !font-normal">
+                                        text & bytes LLC
+                                    </a>
+                                                                    
+                                                                                                                        </div>
+                                        
+                                        <div class="flex flex-col min-w-[180px] !mb-0 !pb-0">
+                                            <h5 class="text-slate-500 !text-[12px] font-bold uppercase tracking-[0.15em] mb-3 border-b border-slate-800 pb-1.5">
+                                                Rights
+                                            </h5>
+                                                                                                                <a href="https://www.e-codices.ch/en/about/terms" class="!text-[12px] !leading-tight text-slate-300 hover:text-blue-400 transition-colors py-1 block whitespace-normal !font-normal">
+                                        Terms of Use
+                                    </a>
+                                                                    
+                                                                        <a href="https://www.e-codices.ch/en/about/privacy" class="!text-[12px] !leading-tight text-slate-300 hover:text-blue-400 transition-colors py-1 block whitespace-normal !font-normal">
+                                        Privacy Policy
+                                    </a>
+                                                                    
+                                                                                                                        </div>
+                                        
+                                        <div class="flex flex-col min-w-[180px] !mb-0 !pb-0">
+                                            <h5 class="text-slate-500 !text-[12px] font-bold uppercase tracking-[0.15em] mb-3 border-b border-slate-800 pb-1.5">
+                                                Communication
+                                            </h5>
+                                                                                                                <a href="https://www.e-codices.ch/en/about/press" class="!text-[12px] !leading-tight text-slate-300 hover:text-blue-400 transition-colors py-1 block whitespace-normal !font-normal">
+                                        Selected Press Coverage
+                                    </a>
+                                                                    
+                                                                        <a href="https://www.e-codices.ch/en/about/social" class="!text-[12px] !leading-tight text-slate-300 hover:text-blue-400 transition-colors py-1 block whitespace-normal !font-normal">
+                                        Social Networking
+                                    </a>
+                                                                    
+                                                                        <a href="https://www.e-codices.ch/en/about/Newsletter" class="!text-[12px] !leading-tight text-slate-300 hover:text-blue-400 transition-colors py-1 block whitespace-normal !font-normal">
+                                        Newsletter
+                                    </a>
+                                                                    
+                                                                                                                        </div>
+                                        
+                                        <div class="flex flex-col min-w-[180px] !mb-0 !pb-0">
+                                            <h5 class="text-slate-500 !text-[12px] font-bold uppercase tracking-[0.15em] mb-3 border-b border-slate-800 pb-1.5">
+                                                Contacts
+                                            </h5>
+                                                                                                                <a href="https://www.e-codices.ch/en/about/contact" class="!text-[12px] !leading-tight text-slate-300 hover:text-blue-400 transition-colors py-1 block whitespace-normal !font-normal">
+                                        Contact – e-codices
+                                    </a>
+                                                                    
+                                                                        <a href="https://www.e-codices.ch/en/about/collections" class="!text-[12px] !leading-tight text-slate-300 hover:text-blue-400 transition-colors py-1 block whitespace-normal !font-normal">
+                                        Contact – Libraries & Collections
+                                    </a>
+                                                                                                    </div>
+                                                            </div>
+                        </li>
+                                                    <li class="h-full flex items-center !px-2 hover:bg-[#1a252f] transition-colors ">
+                    <a href="https://www.e-codices.ch/en/search?aSelectedFacets=&amp;sQueryString=&amp;sSearchField=fullText&amp;iResultsPerPage=20&amp;sSortField=score"
+                       class="!text-[#ccc] !text-[11px] !font-semibold whitespace-nowrap__">
+                        Browse &amp; Search
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        
+        <div class="hidden md:flex items-center ml-auto h-full pr-0">
+            
+            <div class="relative mr-4 hidden lg:block">
+                <form action="https://www.e-codices.ch/en/search/all" method="GET">
+                            <span class="absolute inset-y-0 left-3 flex items-center pointer-events-none">
+                                <i class="fa fa-search text-gray-400 text-sm"></i>
+                            </span>
+                    <input type="text" name="sQueryString"
+                           placeholder="Search Manuscript Metadata"
+                           class="bg-[#555] text-white text-[12px] rounded-full py-1.5 pl-9 pr-4 w-40 xl:w-55 focus:w-56 focus:xl:w-58 transition-all duration-300 outline-none border-none placeholder:text-gray-300">
+                </form>
+            </div>
+
+            
+            <ul class="flex items-center gap-0 text-[11px] font-bold uppercase text-white/60">
+                                                        <li class="h-full">
+                        <a href="https://www.e-codices.ch/de"
+                           class="px-2.5 h-[45px] flex items-center !text-[11px] font-bold uppercase transition-all
+                                    !text-gray-400 hover:text-white hover:bg-[#444]">
+                            de
+                        </a>
+                    </li>
+                                                        <li class="h-full">
+                        <a href="https://www.e-codices.ch/en"
+                           class="px-2.5 h-[45px] flex items-center !text-[11px] font-bold uppercase transition-all
+                                    bg-[#2471a3] !text-white">
+                            en
+                        </a>
+                    </li>
+                                                        <li class="h-full">
+                        <a href="https://www.e-codices.ch/fr"
+                           class="px-2.5 h-[45px] flex items-center !text-[11px] font-bold uppercase transition-all
+                                    !text-gray-400 hover:text-white hover:bg-[#444]">
+                            fr
+                        </a>
+                    </li>
+                                                        <li class="h-full">
+                        <a href="https://www.e-codices.ch/it"
+                           class="px-2.5 h-[45px] flex items-center !text-[11px] font-bold uppercase transition-all
+                                    !text-gray-400 hover:text-white hover:bg-[#444]">
+                            it
+                        </a>
+                    </li>
+                            </ul>
+        </div>
+
+        
+        <button @click="mobileMenuOpen = !mobileMenuOpen" class="md:hidden px-4 text-white">
+            <i class="fa fa-2x" :class="mobileMenuOpen ? 'fa-times' : 'fa-bars'"></i>
+        </button>
+    </div>
+
+    
+    <div x-show="mobileMenuOpen"
+         x-cloak
+         x-transition:enter="transition ease-out duration-200"
+         x-transition:enter-start="opacity-0 -translate-y-2"
+         x-transition:enter-end="opacity-100 translate-y-0"
+         class="md:hidden absolute top-[45px] left-0 w-full bg-[#1a1a1a] shadow-2xl z-[100] border-t border-slate-700 max-h-[calc(100vh-50px)] overflow-y-auto">
+
+        <nav class="flex flex-col">
+                                                
+                    <a href="https://www.e-codices.ch/en/person_index"
+                       class="block px-6 py-4 !text-white !text-[14px] font-bold hover:bg-white/5 border-b border-white/5 transition-colors">
+                        Person Index
+                    </a>
+                                                                
+                    <a href="https://www.e-codices.ch/en/annotations"
+                       class="block px-6 py-4 !text-white !text-[14px] font-bold hover:bg-white/5 border-b border-white/5 transition-colors">
+                        Annotations
+                    </a>
+                                                                
+                                        <div x-data="{ open: false }" class="border-b border-white/5">
+                        <button @click="open = !open"
+                                class="w-full flex justify-between items-center px-6 py-4 bg-[#333] text-white text-[15px] font-bold transition-colors">
+                            About
+                            <i class="fa" :class="open ? 'fa-caret-up' : 'fa-caret-down'"></i>
+                        </button>
+
+                        <div x-show="open" class="flex flex-col">
+                                                            
+                                
+                                                                    <div class="px-6 pt-6 pb-2 text-slate-500 !text-[13px] font-bold uppercase tracking-wider border-t border-dotted border-white/20 first:border-t-0 mt-2 first:mt-0">
+                                        History
+                                    </div>
+                                                                    
+                                
+                                <a href="https://www.e-codices.ch/en/about/history"
+                                   class="px-6 py-2.5 !text-white !text-[13px] font-bold hover:text-blue-400 transition-colors">
+                                    Brief History
+                                </a>
+                                                            
+                                
+                                
+                                
+                                <a href="https://www.e-codices.ch/en/about/subprojects"
+                                   class="px-6 py-2.5 !text-white !text-[13px] font-bold hover:text-blue-400 transition-colors">
+                                    Current Sub-projects
+                                </a>
+                                                            
+                                
+                                
+                                
+                                <a href="https://www.e-codices.ch/en/about/completed"
+                                   class="px-6 py-2.5 !text-white !text-[13px] font-bold hover:text-blue-400 transition-colors">
+                                    Completed Sub-projects
+                                </a>
+                                                            
+                                
+                                
+                                
+                                <a href="https://www.e-codices.ch/en/about/supporters"
+                                   class="px-6 py-2.5 !text-white !text-[13px] font-bold hover:text-blue-400 transition-colors">
+                                    Supporting Institutions
+                                </a>
+                                                            
+                                
+                                
+                                
+                                <a href="https://www.e-codices.ch/en/about/facts"
+                                   class="px-6 py-2.5 !text-white !text-[13px] font-bold hover:text-blue-400 transition-colors">
+                                    Facts and Figures
+                                </a>
+                                                            
+                                
+                                
+                                
+                                <a href="https://www.e-codices.ch/en/about/expo2020"
+                                   class="px-6 py-2.5 !text-white !text-[13px] font-bold hover:text-blue-400 transition-colors">
+                                    Exhibition 2020
+                                </a>
+                                                            
+                                
+                                                                    <div class="px-6 pt-6 pb-2 text-slate-500 !text-[13px] font-bold uppercase tracking-wider border-t border-dotted border-white/20 first:border-t-0 mt-2 first:mt-0">
+                                        Content
+                                    </div>
+                                                                    
+                                
+                                <a href="https://www.e-codices.ch/en/about/metadata"
+                                   class="px-6 py-2.5 !text-white !text-[13px] font-bold hover:text-blue-400 transition-colors">
+                                    Metadata Encoding
+                                </a>
+                                                            
+                                
+                                
+                                
+                                <a href="https://www.e-codices.ch/en/about/descriptions"
+                                   class="px-6 py-2.5 !text-white !text-[13px] font-bold hover:text-blue-400 transition-colors">
+                                    Scholarly Manuscript Descriptions
+                                </a>
+                                                            
+                                
+                                
+                                
+                                <a href="https://www.e-codices.ch/en/about/summaries"
+                                   class="px-6 py-2.5 !text-white !text-[13px] font-bold hover:text-blue-400 transition-colors">
+                                    Manuscript Summaries
+                                </a>
+                                                            
+                                
+                                
+                                
+                                <a href="https://www.e-codices.ch/en/about/annotation_tool"
+                                   class="px-6 py-2.5 !text-white !text-[13px] font-bold hover:text-blue-400 transition-colors">
+                                    Annotation Tool
+                                </a>
+                                                            
+                                
+                                                                    <div class="px-6 pt-6 pb-2 text-slate-500 !text-[13px] font-bold uppercase tracking-wider border-t border-dotted border-white/20 first:border-t-0 mt-2 first:mt-0">
+                                        Web Application
+                                    </div>
+                                                                    
+                                
+                                <a href="https://www.e-codices.ch/en/about/webapplication"
+                                   class="px-6 py-2.5 !text-white !text-[13px] font-bold hover:text-blue-400 transition-colors">
+                                    e-codices Web Application v2.0
+                                </a>
+                                                            
+                                
+                                                                    <div class="px-6 pt-6 pb-2 text-slate-500 !text-[13px] font-bold uppercase tracking-wider border-t border-dotted border-white/20 first:border-t-0 mt-2 first:mt-0">
+                                        Guidelines
+                                    </div>
+                                                                    
+                                
+                                <a href="https://www.e-codices.ch/en/about/key_aspects"
+                                   class="px-6 py-2.5 !text-white !text-[13px] font-bold hover:text-blue-400 transition-colors">
+                                    Guiding Principles
+                                </a>
+                                                            
+                                
+                                
+                                
+                                <a href="https://www.e-codices.ch/en/about/selection"
+                                   class="px-6 py-2.5 !text-white !text-[13px] font-bold hover:text-blue-400 transition-colors">
+                                    Selection Criteria
+                                </a>
+                                                            
+                                
+                                
+                                
+                                <a href="https://www.e-codices.ch/en/about/imaging"
+                                   class="px-6 py-2.5 !text-white !text-[13px] font-bold hover:text-blue-400 transition-colors">
+                                    Reproduction Guidelines
+                                </a>
+                                                            
+                                
+                                
+                                
+                                <a href="https://www.e-codices.ch/en/about/conservation"
+                                   class="px-6 py-2.5 !text-white !text-[13px] font-bold hover:text-blue-400 transition-colors">
+                                    Conservation Guidelines
+                                </a>
+                                                            
+                                
+                                
+                                
+                                <a href="https://www.e-codices.ch/en/about/security"
+                                   class="px-6 py-2.5 !text-white !text-[13px] font-bold hover:text-blue-400 transition-colors">
+                                    Data Security
+                                </a>
+                                                            
+                                
+                                
+                                
+                                <a href="https://www.e-codices.ch/en/about/multiling"
+                                   class="px-6 py-2.5 !text-white !text-[13px] font-bold hover:text-blue-400 transition-colors">
+                                    Multilingualism
+                                </a>
+                                                            
+                                
+                                                                    <div class="px-6 pt-6 pb-2 text-slate-500 !text-[13px] font-bold uppercase tracking-wider border-t border-dotted border-white/20 first:border-t-0 mt-2 first:mt-0">
+                                        Institutions
+                                    </div>
+                                                                    
+                                
+                                <a href="https://www.e-codices.ch/en/about/cech"
+                                   class="px-6 py-2.5 !text-white !text-[13px] font-bold hover:text-blue-400 transition-colors">
+                                    Curatorium CeCH
+                                </a>
+                                                            
+                                
+                                                                    <div class="px-6 pt-6 pb-2 text-slate-500 !text-[13px] font-bold uppercase tracking-wider border-t border-dotted border-white/20 first:border-t-0 mt-2 first:mt-0">
+                                        Partners
+                                    </div>
+                                                                    
+                                
+                                <a href="https://www.e-codices.ch/en/about/cooperation"
+                                   class="px-6 py-2.5 !text-white !text-[13px] font-bold hover:text-blue-400 transition-colors">
+                                    Scholarly Cooperations
+                                </a>
+                                                            
+                                
+                                
+                                
+                                <a href="https://www.e-codices.ch/en/about/mss_portals"
+                                   class="px-6 py-2.5 !text-white !text-[13px] font-bold hover:text-blue-400 transition-colors">
+                                    Manuscript Portals
+                                </a>
+                                                            
+                                
+                                
+                                
+                                <a href="https://www.e-codices.ch/en/about/collections-info"
+                                   class="px-6 py-2.5 !text-white !text-[13px] font-bold hover:text-blue-400 transition-colors">
+                                    Swiss Manuscript Collections
+                                </a>
+                                                            
+                                
+                                                                    <div class="px-6 pt-6 pb-2 text-slate-500 !text-[13px] font-bold uppercase tracking-wider border-t border-dotted border-white/20 first:border-t-0 mt-2 first:mt-0">
+                                        Service Provider
+                                    </div>
+                                                                    
+                                
+                                <a href="https://www.e-codices.ch/en/about/textandbytes"
+                                   class="px-6 py-2.5 !text-white !text-[13px] font-bold hover:text-blue-400 transition-colors">
+                                    text &amp; bytes LLC
+                                </a>
+                                                            
+                                
+                                                                    <div class="px-6 pt-6 pb-2 text-slate-500 !text-[13px] font-bold uppercase tracking-wider border-t border-dotted border-white/20 first:border-t-0 mt-2 first:mt-0">
+                                        Rights
+                                    </div>
+                                                                    
+                                
+                                <a href="https://www.e-codices.ch/en/about/terms"
+                                   class="px-6 py-2.5 !text-white !text-[13px] font-bold hover:text-blue-400 transition-colors">
+                                    Terms of Use
+                                </a>
+                                                            
+                                
+                                
+                                
+                                <a href="https://www.e-codices.ch/en/about/privacy"
+                                   class="px-6 py-2.5 !text-white !text-[13px] font-bold hover:text-blue-400 transition-colors">
+                                    Privacy Policy
+                                </a>
+                                                            
+                                
+                                                                    <div class="px-6 pt-6 pb-2 text-slate-500 !text-[13px] font-bold uppercase tracking-wider border-t border-dotted border-white/20 first:border-t-0 mt-2 first:mt-0">
+                                        Communication
+                                    </div>
+                                                                    
+                                
+                                <a href="https://www.e-codices.ch/en/about/press"
+                                   class="px-6 py-2.5 !text-white !text-[13px] font-bold hover:text-blue-400 transition-colors">
+                                    Selected Press Coverage
+                                </a>
+                                                            
+                                
+                                
+                                
+                                <a href="https://www.e-codices.ch/en/about/social"
+                                   class="px-6 py-2.5 !text-white !text-[13px] font-bold hover:text-blue-400 transition-colors">
+                                    Social Networking
+                                </a>
+                                                            
+                                
+                                
+                                
+                                <a href="https://www.e-codices.ch/en/about/Newsletter"
+                                   class="px-6 py-2.5 !text-white !text-[13px] font-bold hover:text-blue-400 transition-colors">
+                                    Newsletter
+                                </a>
+                                                            
+                                
+                                                                    <div class="px-6 pt-6 pb-2 text-slate-500 !text-[13px] font-bold uppercase tracking-wider border-t border-dotted border-white/20 first:border-t-0 mt-2 first:mt-0">
+                                        Contacts
+                                    </div>
+                                                                    
+                                
+                                <a href="https://www.e-codices.ch/en/about/contact"
+                                   class="px-6 py-2.5 !text-white !text-[13px] font-bold hover:text-blue-400 transition-colors">
+                                    Contact – e-codices
+                                </a>
+                                                            
+                                
+                                
+                                
+                                <a href="https://www.e-codices.ch/en/about/collections"
+                                   class="px-6 py-2.5 !text-white !text-[13px] font-bold hover:text-blue-400 transition-colors">
+                                    Contact – Libraries &amp; Collections
+                                </a>
+                                                    </div>
+                    </div>
+                            
+            <a href="https://www.e-codices.ch/en/search?aSelectedFacets=&amp;sQueryString=&amp;sSearchField=fullText&amp;iResultsPerPage=20&amp;sSortField=score"
+               class="block px-6 py-4 !text-white !text-[14px] font-bold hover:bg-white/5 border-b border-white/5 transition-colors ">
+                <i class="fa fa-search mr-2 opacity-70"></i> Browse &amp; Search
+            </a>
+
+            <div class="flex items-center justify-around py-6 bg-black/20 mt-2">
+                                                        <a href="https://www.e-codices.ch/de"
+                       class="uppercase text-[12px] font-bold tracking-widest p-2 transition-all
+                            !text-slate-500 hover:text-white">
+                        de
+                    </a>
+                                                        <a href="https://www.e-codices.ch/en"
+                       class="uppercase text-[12px] font-bold tracking-widest p-2 transition-all
+                            !text-white border-b-2 border-[#2471a3]">
+                        en
+                    </a>
+                                                        <a href="https://www.e-codices.ch/fr"
+                       class="uppercase text-[12px] font-bold tracking-widest p-2 transition-all
+                            !text-slate-500 hover:text-white">
+                        fr
+                    </a>
+                                                        <a href="https://www.e-codices.ch/it"
+                       class="uppercase text-[12px] font-bold tracking-widest p-2 transition-all
+                            !text-slate-500 hover:text-white">
+                        it
+                    </a>
+                            </div>
+        </nav>
+    </div>
+</header>        <div id="content" class="bg-transparent clearfix !py-0 bg-slate-50">
+        <div class="container mx-auto px-4 lg:px-0 max-w-6xl">
+
+            
+            <div class="relative w-full overflow-hidden bg-white mb-5 shadow-xl"
+     x-data="{
+        activeSlide: 0,
+        slides: [0, 1, 2, 3],
+        autoScroll() {
+            setInterval(() => {
+                this.activeSlide = this.activeSlide === this.slides.length - 1 ? 0 : this.activeSlide + 1;
+            }, 7000);
+        }
+     }"
+     x-init="autoScroll()">
+
+    <div class="relative h-[260px] md:h-[350px]">
+
+        <div x-show="activeSlide === 0"
+             x-transition:enter="transition ease-out duration-700"
+             x-transition:enter-start="opacity-0 transform scale-105"
+             x-transition:enter-end="opacity-100 transform scale-100"
+             class="absolute inset-0">
+            <img
+                src="https://media.e-codices.ch/iip/csg/csg-0023/csg-0023_237.jp2/90,1580,2600,800/pct:45/0/default.jpg"
+                alt=""
+                class="w-full h-full object-cover opacity-100"
+            >
+
+            <div class="absolute inset-0 flex items-center justify-center bg-black/20">
+                <div class="px-2 max-w-3xl">
+                    <div class="flex flex-col justify-center items-start text-left px-2 max-w-5xl py-0 text-slate-200">
+                       <h3 class="text-white mb-2 !text-[24px] md:!text-[32px] font-normal leading-tight">e-codices - Virtual Manuscript Library of Switzerland</h3>
+                                 <p class="project-goal text-[12px] leading-[1.5] md:!text-[18px] mb-3">The goal of e-codices is to provide free access to all medieval and a selection of modern manuscripts of Switzerland by means of a virtual library.</p>
+                                 <p class="text-[12px] leading-[1.5] md:!text-[18px]">At the moment, the virtual library contains <a href = "https://www.e-codices.ch/en/search" class="!text-[#DDD] underline"><strong>3107</strong> manuscripts</a> from <strong>100</strong> different collections. The virtual library will be continuously updated and extended.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div x-show="activeSlide === 1" x-cloak class="absolute inset-0">
+            <img
+                    src="https://media.e-codices.ch/iip/fmb/fmb-cb-0127/fmb-cb-0127_244r.jp2/700,3800,2340,720/pct:50/0/default.jpg"
+                    alt=""
+                    class="w-full h-full object-cover opacity-100"
+            >
+            <div class="absolute inset-0 flex flex-col justify-center px-12 md:px-24 bg-gradient-to-r from-black/60 to-transparent">
+                <p class="text-blue-200 font-bold uppercase tracking-widest text-xs mb-2">Exhibition</p>
+                <h3 class="!text-white !text-2xl md:!text-4xl max-[740px]:!text-[16px] font-normal mb-2 drop-shadow-lg">Switzerland’s illuminated treasures - Sacred and profane manuscripts</h3>
+                <div class="!text-slate-200 max-w-2xl max-[740px]:!text-[10px] text-sm md:text-base mb-6"><p>To celebrate the fifteenth anniversary of the e-codices project, the exhibitions of the Abbey Library of St. Gall and the Fondation Martin Bodmer in Cologny are showcasing many of the highlights of book illumination from more than 15 Swiss libraries. The visitor is transported to the secret world of a medieval book painter and gains an insight into the workshops of the period.</p></div>
+                <a href="https://www.e-codices.ch/en/about/expo2020"
+                   class="inline-block w-fit px-3 py-1 md:px-6 md:py-2 bg-[#2c3e50] hover:bg-blue-500 !text-white font-bold text-[10px] md:text-sm transition-colors border border-white/20 shadow-lg">
+                    + Show more
+                </a>
+            </div>
+        </div>
+
+        <div x-show="activeSlide === 2" x-cloak class="absolute inset-0">
+            <img
+                    src="https://media.e-codices.ch/iip/csg/csg-0402/csg-0402_024.jp2/250,1650,2340,720/pct:50/0/default.jpg"
+                    alt=""
+                    class="w-full h-full object-cover opacity-100"
+            >
+            <div class="absolute inset-0 flex flex-col justify-center px-12 md:px-24 bg-gradient-to-r from-black/60 to-transparent">
+                <p class="text-blue-200 font-bold uppercase tracking-widest text-xs mb-2">Abbey Library of St Gall</p>
+                <h3 class="!text-white !text-2xl md:!text-4xl max-[740px]:!text-[16px] font-normal mb-2 drop-shadow-lg">Switzerland’s illuminated treasures - Sacred manuscripts</h3>
+                <div class="!text-slate-200 max-w-2xl max-[740px]:!text-[10px] text-sm md:text-base mb-6"><p>10 March to 8 November 2020</p><p>The Abbey Library of St. Gall opens for you Switzerland’s most beautiful pages. Illuminated manuscripts make their texts shine and also shed light in a metaphorical sense as images explain the world. They make texts clearer and encourage reflection and contemplation. Decorated manuscripts serve to praise God and display the wealth of their patrons.</p></div>
+                <a href="https://www.e-codices.ch/en/about/expo2020"
+                   class="nline-block w-fit px-3 py-1 md:px-6 md:py-2 bg-[#2c3e50] hover:bg-blue-500 !text-white font-bold text-[10px] md:text-sm transition-colors border border-white/20 shadow-lg">
+                    + Show more
+                </a>
+            </div>
+        </div>
+
+        <div x-show="activeSlide === 3" x-cloak class="absolute inset-0">
+            <img
+                    src="https://media.e-codices.ch/iip/fmb/fmb-cb-0144/fmb-cb-0144_003v.jp2/1250,1770,3900,1200/pct:30/!0/default.jpg"
+                    alt=""
+                    class="w-full h-full object-cover opacity-100"
+            >
+            <div class="absolute inset-0 flex flex-col justify-center px-12 md:px-24 bg-gradient-to-r from-black/60 to-transparent">
+                <p class="text-blue-200 font-bold uppercase tracking-widest text-xs mb-2">Fondation Martin Bodmer</p>
+                <h3 class="!text-white !text-2xl md:!text-4xl max-[740px]:!text-[16px] font-normal mb-2 drop-shadow-lg">Switzerland’s illuminated treasures - Profane manuscripts</h3>
+                <div class="!text-slate-200 max-w-2xl max-[740px]:!text-[10px] text-sm md:text-base mb-6"><p>3 March - 9 July 2023</p><p>A proverb from the Middle Ages said about the work of copyists: "Tres digiti scribunt, sed totum corpus laborat", three fingers write, but the whole body works. For centuries, calligraphers and illuminators worked in monastic or urban workshops throughout Europe, tirelessly copying and illustrating parchment leaves for books, some of which still exist today.</p></div>
+                <a href="https://www.e-codices.ch/en/about/expo2020"
+                   class="inline-block w-fit px-3 py-1 md:px-6 md:py-2 bg-[#2c3e50] hover:bg-blue-500 !text-white font-bold text-[10px] md:text-sm transition-colors border border-white/20 shadow-lg">
+                    + Show more
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex space-x-3 z-20">
+        <template x-for="(slide, index) in slides" :key="index">
+            <button @click="activeSlide = index"
+                    :class="activeSlide === index ? 'bg-white w-8' : 'bg-white/40 w-2 hover:bg-white/60'"
+                    class="h-2 rounded-full transition-all duration-300 focus:outline-none"></button>
+        </template>
+    </div>
+
+    <button @click="activeSlide = activeSlide === 0 ? slides.length - 1 : activeSlide - 1"
+            class="absolute left-4 top-1/2 -translate-y-1/2 p-2 bg-black/20 hover:bg-black/40 text-white rounded-full transition-colors z-20">
+        <i class="fa fa-chevron-left"></i>
+    </button>
+    <button @click="activeSlide = activeSlide === slides.length - 1 ? 0 : activeSlide + 1"
+            class="absolute right-4 top-1/2 -translate-y-1/2 p-2 bg-black/20 hover:bg-black/40 text-white rounded-full transition-colors z-20">
+        <i class="fa fa-chevron-right"></i>
+    </button>
+</div>            
+
+            <div class="flex flex-wrap -mx-4">
+                
+                <div class="w-full lg:w-2/3 px-4">
+                    <div id="collection-info-box" class="mb-8 shadow-sm border border-slate-200">
+                        <h2 class="bg-transparent !text-black px-4 py-2 text-lg !font-bold tracking-wider">
+                            Collections
+                        </h2>
+
+                        <div class="py-3 px-4 overflow-x-auto md:overflow-visible">
+                            
+                                                            <h4 class="!text-[#666] !text-[13px] !font-bold border-b border-dotted border-[#ccc] pb-1 mb-2 mt-8 first:mt-0 uppercase tracking-wider">
+                                    Swiss Collections
+                                </h4>
+                                <table class="w-full !text-[13px] mb-6 collections_table">
+                                    <thead class="text-left bg-transparent border-b-2 border-[#c6c5c2]">
+                                    <tr>
+                                        <th class="p-2 font-bold">Location, Library / Collection</th>
+                                        <th class="p-2 text-right font-bold">Documents</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-100">
+                                    
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors border-b border-[#c6c5c2]">
+                                            <td class="p-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score" class="text-blue-700 hover:underline font-bold">
+                                                    All Libraries and Collections
+                                                </a>
+                                            </td>
+                                            <td class="p-2 text-right font-bold">3107</td>
+                                        </tr>
+                                    
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Aarau%2C+Aargauer+Kantonsbibliothek" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Aarau, Aargauer Kantonsbibliothek
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                55
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Aarau%2C+Staatsarchiv+Aargau" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Aarau, Staatsarchiv Aargau
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                16
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Appenzell%2C+Landesarchiv+Appenzell+Innerrhoden" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Appenzell, Landesarchiv Appenzell Innerrhoden
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                36
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Basel%2C+Pharmaziemuseum+der+Universit%C3%A4t+Basel" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Basel, Pharmaziemuseum der Universität Basel
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                10
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Basel%2C+Staatsarchiv+Basel-Stadt" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Basel, Staatsarchiv Basel-Stadt
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                2
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Basel%2C+Universit%C3%A4tsbibliothek" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Basel, Universitätsbibliothek
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                323
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Bern%2C+Burgerbibliothek" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Bern, Burgerbibliothek
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                236
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Berom%C3%BCnster%2C+Stiftskirche+St.+Michael" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Beromünster, Stiftskirche St. Michael
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                4
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Bever%2C+Dorfarchiv+Bever" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Bever, Dorfarchiv Bever
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                2
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Bremgarten%2C+Stadtarchiv+Bremgarten" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Bremgarten, Stadtarchiv Bremgarten
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                1
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Bulle%2C+Mus%C3%A9e+gru%C3%A9rien" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Bulle, Musée gruérien
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                5
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Burgdorf%2C+Stadtbibliothek+Burgdorf" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Burgdorf, Stadtbibliothek Burgdorf
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                1
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Castro%2C+Archivio+parrocchiale" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Castro, Archivio parrocchiale
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                1
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Chavannes-pr%C3%A8s-Renens%2C+Archives+cantonales+vaudoises" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Chavannes-près-Renens, Archives cantonales vaudoises
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                2
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Chironico%2C+Archivio+parrocchiale" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Chironico, Archivio parrocchiale
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                1
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Chur%2C+Staatsarchiv+Graub%C3%BCnden" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Chur, Staatsarchiv Graubünden
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                3
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Claro%2C+Archivio+parrocchiale" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Claro, Archivio parrocchiale
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                1
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Cologny%2C+Fondation+Martin+Bodmer" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Cologny, Fondation Martin Bodmer
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                214
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Dalpe%2C+Archivio+parrocchiale" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Dalpe, Archivio parrocchiale
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                1
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Del%C3%A9mont%2C+Mus%C3%A9e+Jurassien+d%27Art+et+d%27Histoire" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Delémont, Musée Jurassien d&#039;Art et d&#039;Histoire
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                1
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Disentis%2C+Romanische+Bibliothek+des+Klosters+Disentis" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Disentis, Romanische Bibliothek des Klosters Disentis
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                3
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Einsiedeln%2C+Stiftsbibliothek" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Einsiedeln, Stiftsbibliothek
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                79
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Engelberg%2C+Stiftsbibliothek" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Engelberg, Stiftsbibliothek
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                61
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Estavayer-le-Lac%2C+Paroisse+catholique+Saint-Laurent" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Estavayer-le-Lac, Paroisse catholique Saint-Laurent
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                4
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Faido%2C+Archivio+parrocchiale" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Faido, Archivio parrocchiale
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                1
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Flawil%2C+Gemeinde+Flawil" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Flawil, Gemeinde Flawil
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                2
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Frauenfeld%2C+Historisches+Museum+Thurgau" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Frauenfeld, Historisches Museum Thurgau
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                4
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Frauenfeld%2C+Kantonsbibliothek+Thurgau" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Frauenfeld, Kantonsbibliothek Thurgau
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                53
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Frauenfeld%2C+Katholisches+Pfarrarchiv+Frauenfeld" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Frauenfeld, Katholisches Pfarrarchiv Frauenfeld
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                1
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Fribourg%2FFreiburg%2C+Archives+de+l%27%C3%89tat+de+Fribourg%2FStaatsarchiv+Freiburg" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Fribourg/Freiburg, Archives de l&#039;État de Fribourg/Staatsarchiv Freiburg
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                16
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Fribourg%2FFreiburg%2C+Biblioth%C3%A8que+cantonale+et+universitaire+%2F+Kantons-+und+Universit%C3%A4tsbibliothek" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Fribourg/Freiburg, Bibliothèque cantonale et universitaire / Kantons- und Universitätsbibliothek
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                34
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Fribourg%2FFreiburg%2C+Couvent+des+Cordeliers%2FFranziskanerkloster" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Fribourg/Freiburg, Couvent des Cordeliers/Franziskanerkloster
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                33
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Gen%C3%A8ve%2C+Biblioth%C3%A8que+de+Gen%C3%A8ve" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Genève, Bibliothèque de Genève
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                110
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Gen%C3%A8ve%2C+Conservatoire+et+Jardin+botaniques+de+la+Ville+de+Gen%C3%A8ve" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Genève, Conservatoire et Jardin botaniques de la Ville de Genève
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                13
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Gen%C3%A8ve%2C+Fondation+Barbier-Mueller+pour+l%27%C3%A9tude+de+la+po%C3%A9sie+italienne+de+la+Renaissance" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Genève, Fondation Barbier-Mueller pour l&#039;étude de la poésie italienne de la Renaissance
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                2
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Gen%C3%A8ve%2C+La+Biblioth%C3%A8que+juive+%C2%AB+G%C3%A9rard+Nordmann+%C2%BB" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Genève, La Bibliothèque juive « Gérard Nordmann »
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                1
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Hermetschwil%2C+Benediktinerinnenkloster" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Hermetschwil, Benediktinerinnenkloster
+                                                </a>
+
+                                                                                                    <span x-data="{ open: false }"
+                                                          @click.outside="open = false"
+                                                          @keydown.escape.window="open = false"
+                                                          class="relative inline-flex items-center">
+
+        
+        <button type="button"
+                @click.stop="open = !open"
+                class="cursor-pointer text-[#333] hover:text-blue-600 focus:outline-none transition-colors"
+                aria-label="Collection info">
+            <i class="fa fa-question-circle"></i>
+        </button>
+
+        
+        <div x-show="open"
+             x-transition.opacity.duration.150ms
+             style="display: none; width: 280px; min-width: 280px; max-width: calc(100vw - 60px); border-radius: 8px; border: 1px solid #ccc; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);"
+             class="absolute left-full top-1/2 -translate-y-1/2 ml-2.5 z-[9999] bg-white text-left font-normal whitespace-normal">
+
+            
+            <span style="position: absolute; top: 50%; left: -8px; transform: translateY(-50%); width: 0; height: 0; border-top: 8px solid transparent; border-bottom: 8px solid transparent; border-right: 8px solid #ccc;"></span>
+            
+            <span style="position: absolute; top: 50%; left: -7px; transform: translateY(-50%); width: 0; height: 0; border-top: 7px solid transparent; border-bottom: 7px solid transparent; border-right: 7px solid #ffffff;"></span>
+
+            
+            <div style="background-color: #f7f7f7; padding: 10px 16px; border-bottom: 1px solid #e5e7eb; border-radius: 7px 7px 0 0; font-size: 14px; color: #333; line-height: 1.35;">
+                Hermetschwil, Benediktinerinnenkloster
+            </div>
+
+            
+            <div style="background-color: #ffffff; padding: 12px 16px; border-radius: 0 0 7px 7px; font-size: 13.5px; color: #333; line-height: 1.5;">
+                Documents formerly in Sarnen, Benediktinerkollegium.
+            </div>
+        </div>
+    </span>
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                56
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Lausanne%2C+Biblioth%C3%A8que+cantonale+et+universitaire+-+Lausanne" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Lausanne, Bibliothèque cantonale et universitaire - Lausanne
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                15
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Luzern%2C+Korporation+Luzern" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Luzern, Korporation Luzern
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                1
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Luzern%2C+Provinzarchiv+Schweizer+Kapuziner+Luzern" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Luzern, Provinzarchiv Schweizer Kapuziner Luzern
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                1
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Luzern%2C+Staatsarchiv" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Luzern, Staatsarchiv
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                17
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Luzern%2C+Zentral-+und+Hochschulbibliothek" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Luzern, Zentral- und Hochschulbibliothek
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                19
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Mairengo%2C+Archivio+parrocchiale" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Mairengo, Archivio parrocchiale
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                1
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Mariastein%2C+Benediktinerkloster" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Mariastein, Benediktinerkloster
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                6
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Montreux%2C+Bibliotheca+Sefarad" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Montreux, Bibliotheca Sefarad
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                2
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=M%C3%BCstair%2C+Benediktinerinnenkloster+St.+Johann" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Müstair, Benediktinerinnenkloster St. Johann
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                16
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Neuch%C3%A2tel%2C+Biblioth%C3%A8que+publique+et+universitaire+de+Neuch%C3%A2tel" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Neuchâtel, Bibliothèque publique et universitaire de Neuchâtel
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                20
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Orselina%2C+Convento+della+Madonna+del+Sasso" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Orselina, Convento della Madonna del Sasso
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                4
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Porrentruy%2C+Archives+cantonales+jurassiennes" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Porrentruy, Archives cantonales jurassiennes
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                1
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Porrentruy%2C+Biblioth%C3%A8que+cantonale+jurassienne" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Porrentruy, Bibliothèque cantonale jurassienne
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                121
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Quinto%2C+Archivio+parrocchiale" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Quinto, Archivio parrocchiale
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                1
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Romont%2C+Abbaye+de+la+Fille-Dieu+Romont" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Romont, Abbaye de la Fille-Dieu Romont
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                4
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Saint-Imier%2C+M%C3%A9moires+d%27Ici" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Saint-Imier, Mémoires d&#039;Ici
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                2
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Saint-Maurice%2C+Abbaye+de+Saint-Maurice" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Saint-Maurice, Abbaye de Saint-Maurice
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                1
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Samedan%2C+Chesa+Planta+Samedan" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Samedan, Chesa Planta Samedan
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                4
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Sarnen%2C+Benediktinerkollegium" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Sarnen, Benediktinerkollegium
+                                                </a>
+
+                                                                                                    <span x-data="{ open: false }"
+                                                          @click.outside="open = false"
+                                                          @keydown.escape.window="open = false"
+                                                          class="relative inline-flex items-center">
+
+        
+        <button type="button"
+                @click.stop="open = !open"
+                class="cursor-pointer text-[#333] hover:text-blue-600 focus:outline-none transition-colors"
+                aria-label="Collection info">
+            <i class="fa fa-question-circle"></i>
+        </button>
+
+        
+        <div x-show="open"
+             x-transition.opacity.duration.150ms
+             style="display: none; width: 280px; min-width: 280px; max-width: calc(100vw - 60px); border-radius: 8px; border: 1px solid #ccc; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);"
+             class="absolute left-full top-1/2 -translate-y-1/2 ml-2.5 z-[9999] bg-white text-left font-normal whitespace-normal">
+
+            
+            <span style="position: absolute; top: 50%; left: -8px; transform: translateY(-50%); width: 0; height: 0; border-top: 8px solid transparent; border-bottom: 8px solid transparent; border-right: 8px solid #ccc;"></span>
+            
+            <span style="position: absolute; top: 50%; left: -7px; transform: translateY(-50%); width: 0; height: 0; border-top: 7px solid transparent; border-bottom: 7px solid transparent; border-right: 7px solid #ffffff;"></span>
+
+            
+            <div style="background-color: #f7f7f7; padding: 10px 16px; border-bottom: 1px solid #e5e7eb; border-radius: 7px 7px 0 0; font-size: 14px; color: #333; line-height: 1.35;">
+                Sarnen, Benediktinerkollegium
+            </div>
+
+            
+            <div style="background-color: #ffffff; padding: 12px 16px; border-radius: 0 0 7px 7px; font-size: 13.5px; color: #333; line-height: 1.5;">
+                Codd. chart. 124, 208, membr. 6, 19, 20, 35 formerly in Benediktinerkollegium Sarnen, currently in Hermetschwil, Benediktinerinnenkloster.
+            </div>
+        </div>
+    </span>
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                10
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Sarnen%2C+Staatsarchiv+Obwalden" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Sarnen, Staatsarchiv Obwalden
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                1
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Schaffhausen%2C+Konzernarchiv+Georg+Fischer+AG" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Schaffhausen, Konzernarchiv Georg Fischer AG
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                5
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Schaffhausen%2C+Staatsarchiv" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Schaffhausen, Staatsarchiv
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                5
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Schaffhausen%2C+Stadtbibliothek" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Schaffhausen, Stadtbibliothek
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                64
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Schlatt%2C+Eisenbibliothek" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Schlatt, Eisenbibliothek
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                14
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Sils+%2F+Segl+Maria%2C+Dorfarchiv+Sils+i.E.+%2F+Segl" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Sils / Segl Maria, Dorfarchiv Sils i.E. / Segl
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                1
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Sion%2FSitten%2C+Archives+de+l%27Etat+du+Valais%2FStaatsarchiv+Wallis" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Sion/Sitten, Archives de l&#039;Etat du Valais/Staatsarchiv Wallis
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                10
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Sion%2FSitten%2C+Archives+du+Chapitre%2FKapitelsarchiv" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Sion/Sitten, Archives du Chapitre/Kapitelsarchiv
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                8
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Sion%2FSitten%2C+M%C3%A9diath%C3%A8que+Valais" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Sion/Sitten, Médiathèque Valais
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                19
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Solothurn%2C+Bisch%C3%B6fliches+Archiv+des+Bistums+Basel" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Solothurn, Bischöfliches Archiv des Bistums Basel
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                5
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Solothurn%2C+Domschatz+der+St.-Ursen-Kathedrale" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Solothurn, Domschatz der St.-Ursen-Kathedrale
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                3
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Solothurn%2C+Staatsarchiv" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Solothurn, Staatsarchiv
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                18
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Solothurn%2C+Zentralbibliothek" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Solothurn, Zentralbibliothek
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                29
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Sonvico%2C+Archivio+parrocchiale" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Sonvico, Archivio parrocchiale
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                1
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=St.+Gallen%2C+Kantonsbibliothek%2C+Vadianische+Sammlung" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    St. Gallen, Kantonsbibliothek, Vadianische Sammlung
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                30
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=St.+Gallen%2C+Stadtarchiv+der+Ortsb%C3%BCrgergemeinde+St.+Gallen" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    St. Gallen, Stadtarchiv der Ortsbürgergemeinde St. Gallen
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                1
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=St.+Gallen%2C+Stiftsarchiv+%28Abtei+Pf%C3%A4fers%29" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    St. Gallen, Stiftsarchiv (Abtei Pfäfers)
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                18
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=St.+Gallen%2C+Stiftsbibliothek" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    St. Gallen, Stiftsbibliothek
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                959
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Steinhausen%2C+Archiv+der+Waldgenossenschaft+Steinhausen" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Steinhausen, Archiv der Waldgenossenschaft Steinhausen
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                1
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Tesserete%2C+Archivio+parrocchiale" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Tesserete, Archivio parrocchiale
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                1
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Torre%2C+Archivio+parrocchiale" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Torre, Archivio parrocchiale
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                2
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Trogen%2C+Kantonsbibliothek+Appenzell+Ausserrhoden" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Trogen, Kantonsbibliothek Appenzell Ausserrhoden
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                16
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Urn%C3%A4sch%2C+Gemeindearchiv+Urn%C3%A4sch" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Urnäsch, Gemeindearchiv Urnäsch
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                1
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Utopia%2C+armarium+codicum+bibliophilorum" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Utopia, armarium codicum bibliophilorum
+                                                </a>
+
+                                                                                                    <span x-data="{ open: false }"
+                                                          @click.outside="open = false"
+                                                          @keydown.escape.window="open = false"
+                                                          class="relative inline-flex items-center">
+
+        
+        <button type="button"
+                @click.stop="open = !open"
+                class="cursor-pointer text-[#333] hover:text-blue-600 focus:outline-none transition-colors"
+                aria-label="Collection info">
+            <i class="fa fa-question-circle"></i>
+        </button>
+
+        
+        <div x-show="open"
+             x-transition.opacity.duration.150ms
+             style="display: none; width: 280px; min-width: 280px; max-width: calc(100vw - 60px); border-radius: 8px; border: 1px solid #ccc; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);"
+             class="absolute left-full top-1/2 -translate-y-1/2 ml-2.5 z-[9999] bg-white text-left font-normal whitespace-normal">
+
+            
+            <span style="position: absolute; top: 50%; left: -8px; transform: translateY(-50%); width: 0; height: 0; border-top: 8px solid transparent; border-bottom: 8px solid transparent; border-right: 8px solid #ccc;"></span>
+            
+            <span style="position: absolute; top: 50%; left: -7px; transform: translateY(-50%); width: 0; height: 0; border-top: 7px solid transparent; border-bottom: 7px solid transparent; border-right: 7px solid #ffffff;"></span>
+
+            
+            <div style="background-color: #f7f7f7; padding: 10px 16px; border-bottom: 1px solid #e5e7eb; border-radius: 7px 7px 0 0; font-size: 14px; color: #333; line-height: 1.35;">
+                Utopia, armarium codicum bibliophilorum
+            </div>
+
+            
+            <div style="background-color: #ffffff; padding: 12px 16px; border-radius: 0 0 7px 7px; font-size: 13.5px; color: #333; line-height: 1.5;">
+                This library contains manuscripts from a variety of private collections that have chosen to publish selections from their most treasured books on e-codices. These manuscripts can be used and cited in the same way as others on the site (please see the <a href="http://www.e-codices.unifr.ch/en/info/terms">Terms of Use</a>), although information about their physical locations is not available to the user. Requests for commercial use of these facsimile images should be made to e-codices.
+            </div>
+        </div>
+    </span>
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                21
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Vevey%2C+Mus%C3%A9e+historique+de+Vevey" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Vevey, Musée historique de Vevey
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                2
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=W%C3%A4denswil%2C+Dokumentationsstelle+Oberer+Z%C3%BCrichsee" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Wädenswil, Dokumentationsstelle Oberer Zürichsee
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                1
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Wattwil%2C+Kloster+Maria+der+Engel+Wattwil" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Wattwil, Kloster Maria der Engel Wattwil
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                4
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Wil%2C+Dominikanerinnenkloster+St.+Katharina" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Wil, Dominikanerinnenkloster St. Katharina
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                17
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Zofingen%2C+Stadtbibliothek" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Zofingen, Stadtbibliothek
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                2
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Z%C3%BCrich%2C+Braginsky+Collection" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Zürich, Braginsky Collection
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                107
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Z%C3%BCrich%2C+Schweizerisches+Nationalmuseum" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Zürich, Schweizerisches Nationalmuseum
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                24
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Z%C3%BCrich%2C+Zentralbibliothek" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Zürich, Zentralbibliothek
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                62
+                                            </td>
+                                        </tr>
+                                                                        </tbody>
+                                </table>
+                                                            <h4 class="!text-[#666] !text-[13px] !font-bold border-b border-dotted border-[#ccc] pb-1 mb-2 mt-8 first:mt-0 uppercase tracking-wider">
+                                    Swiss Manuscripts Abroad
+                                </h4>
+                                <table class="w-full !text-[13px] mb-6 collections_table">
+                                    <thead class="text-left bg-transparent border-b-2 border-[#c6c5c2]">
+                                    <tr>
+                                        <th class="p-2 font-bold">Location, Library / Collection</th>
+                                        <th class="p-2 text-right font-bold">Documents</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-100">
+                                    
+                                    
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Krakow%2C+Jagiellonian+Library" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Krakow, Jagiellonian Library
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                2
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Mulhouse%2C+Biblioth%C3%A8que+municipale" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Mulhouse, Bibliothèque municipale
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                1
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Pennsylvania%2C+University+Libraries%2C+Rare+Book+%26+Manuscript+Library" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Pennsylvania, University Libraries, Rare Book &amp; Manuscript Library
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                3
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=St.+Paul+in+K%C3%A4rnten%2C+Stiftsbibliothek+St.+Paul+im+Lavanttal" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    St. Paul in Kärnten, Stiftsbibliothek St. Paul im Lavanttal
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                1
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=%C3%9Cberlingen%2C+Leopold-Sophien-Bibliothek" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Überlingen, Leopold-Sophien-Bibliothek
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                2
+                                            </td>
+                                        </tr>
+                                                                        </tbody>
+                                </table>
+                                                            <h4 class="!text-[#666] !text-[13px] !font-bold border-b border-dotted border-[#ccc] pb-1 mb-2 mt-8 first:mt-0 uppercase tracking-wider">
+                                    Virtual Manuscripts
+                                </h4>
+                                <table class="w-full !text-[13px] mb-6 collections_table">
+                                    <thead class="text-left bg-transparent border-b-2 border-[#c6c5c2]">
+                                    <tr>
+                                        <th class="p-2 font-bold">Location, Library / Collection</th>
+                                        <th class="p-2 text-right font-bold">Documents</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-100">
+                                    
+                                    
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=%5Bsine+loco%5D%2C+codices+restituti" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    [sine loco], codices restituti
+                                                </a>
+
+                                                                                                    <span x-data="{ open: false }"
+                                                          @click.outside="open = false"
+                                                          @keydown.escape.window="open = false"
+                                                          class="relative inline-flex items-center">
+
+        
+        <button type="button"
+                @click.stop="open = !open"
+                class="cursor-pointer text-[#333] hover:text-blue-600 focus:outline-none transition-colors"
+                aria-label="Collection info">
+            <i class="fa fa-question-circle"></i>
+        </button>
+
+        
+        <div x-show="open"
+             x-transition.opacity.duration.150ms
+             style="display: none; width: 280px; min-width: 280px; max-width: calc(100vw - 60px); border-radius: 8px; border: 1px solid #ccc; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);"
+             class="absolute left-full top-1/2 -translate-y-1/2 ml-2.5 z-[9999] bg-white text-left font-normal whitespace-normal">
+
+            
+            <span style="position: absolute; top: 50%; left: -8px; transform: translateY(-50%); width: 0; height: 0; border-top: 8px solid transparent; border-bottom: 8px solid transparent; border-right: 8px solid #ccc;"></span>
+            
+            <span style="position: absolute; top: 50%; left: -7px; transform: translateY(-50%); width: 0; height: 0; border-top: 7px solid transparent; border-bottom: 7px solid transparent; border-right: 7px solid #ffffff;"></span>
+
+            
+            <div style="background-color: #f7f7f7; padding: 10px 16px; border-bottom: 1px solid #e5e7eb; border-radius: 7px 7px 0 0; font-size: 14px; color: #333; line-height: 1.35;">
+                [sine loco], codices restituti
+            </div>
+
+            
+            <div style="background-color: #ffffff; padding: 12px 16px; border-radius: 0 0 7px 7px; font-size: 13.5px; color: #333; line-height: 1.5;">
+                This virtual library contains digital manuscripts that have been virtually re-assembled from fragments held in various places. This enables us to recreate, as much as possible, the manuscript’s original state.
+            </div>
+        </div>
+    </span>
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                6
+                                            </td>
+                                        </tr>
+                                                                        </tbody>
+                                </table>
+                                                            <h4 class="!text-[#666] !text-[13px] !font-bold border-b border-dotted border-[#ccc] pb-1 mb-2 mt-8 first:mt-0 uppercase tracking-wider">
+                                    Dispersed Manuscript Parts Abroad
+                                </h4>
+                                <table class="w-full !text-[13px] mb-6 collections_table">
+                                    <thead class="text-left bg-transparent border-b-2 border-[#c6c5c2]">
+                                    <tr>
+                                        <th class="p-2 font-bold">Location, Library / Collection</th>
+                                        <th class="p-2 text-right font-bold">Documents</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-100">
+                                    
+                                    
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Chicago%2C+The+Newberry+Library" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Chicago, The Newberry Library
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                1
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Cleveland%2C+The+Cleveland+Museum+of+Art" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Cleveland, The Cleveland Museum of Art
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                1
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=N%C3%BCrnberg%2C+Germanisches+Nationalmuseum%2C+Kupferstichkabinett%2C+Graphische+Sammlung" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Nürnberg, Germanisches Nationalmuseum, Kupferstichkabinett, Graphische Sammlung
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                1
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Paris%2C+Biblioth%C3%A8que+nationale+de+France" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Paris, Bibliothèque nationale de France
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                1
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=St.+Petersburg%2C+National+Library+of+Russia" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    St. Petersburg, National Library of Russia
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                1
+                                            </td>
+                                        </tr>
+                                                                            <tr class="hover:bg-[#E9E9E7] transition-colors group border-b border-[#c6c5c2]">
+                                            <td class="p-2 flex items-center gap-2">
+                                                <a href="https://www.e-codices.ch/en/search?iCurrentPage=1&amp;sQueryString=&amp;sSearchField=fullText&amp;sSortField=score&amp;aSelectedFacets[collection_facet][]=Stuttgart%2C+W%C3%BCrttembergische+Landesbibliothek" class="text-blue-800 group-hover:text-blue-600 transition-colors">
+                                                    Stuttgart, Württembergische Landesbibliothek
+                                                </a>
+
+                                                
+
+                                            </td>
+                                            <td class="p-2 text-right font-mono text-slate-600">
+                                                1
+                                            </td>
+                                        </tr>
+                                                                        </tbody>
+                                </table>
+                                                    </div>
+                    </div>
+                </div>
+
+                
+                <div class="w-full lg:w-1/3 px-4 space-y-8">
+
+                    
+                    <div class="news-info-box shadow-sm border border-slate-200">
+                        <h2 class="bg-transparent px-4 py-2 text-md font-bold tracking-wider">News</h2>
+                        <div class="px-6 py-0">
+                            <div class="past-newsletters-info space-y-4">
+                                <div class="mb-2">
+                                    <h3 class="font-bold !text-[#333] mb-1">Latest Manuscripts:</h3>
+                                    <a href="https://www.e-codices.ch/en/list/all/LastUpdate" class="">
+                                        27.08.2026
+                                    </a>
+                                </div>
+
+                                <div>
+                                    <h3 class="font-bold !text-[#333] !mt-1">Past Newsletters:</h3>
+                                    <ul class="text-[13px] space-y-1.5 list-disc list-inside text-slate-600">
+                                        <li>
+                                            <a href="https://www.e-codices.ch/newsletter/archive/issue-56.html">
+                                                Issue 56
+                                            </a>,
+                                            01/05/2024
+                                        </li>
+                                        <li>
+                                            <a href="https://www.e-codices.ch/newsletter/archive/issue-55.html">
+                                                Issue 55
+                                            </a>,
+                                            09/12/2023
+                                        </li>
+                                        <li>
+                                            <a href="https://www.e-codices.ch/newsletter/archive/issue-54.html">
+                                                Issue 54
+                                            </a>,
+                                            05/01/2023
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="mt-3 pt-2 border-t border-slate-100">
+                                <a href="https://www.e-codices.ch/en/news/newsletter" class="tracking-wider !hover:text-blue-600">
+                                    View all newsletters &rarr;
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    
+                    <div class="news-info-box border border-[#ccc] shadow-sm mb-8">
+                        
+                        <h2 class="tracking-wider border-b border-[#ccc] text-[#000] px-4 py-2 text-[16px] font-bold text-left">
+                            Support
+                        </h2>
+
+                        <div class="p-6 flex flex-col items-start gap-6 grayscale opacity-80 hover:grayscale-0 hover:opacity-100 transition-all duration-500">
+                            
+                            <img src="https://www.e-codices.ch/img/frontend/UniFr_logo.png"
+                                 alt="University of Fribourg"
+                                 class="h-auto max-w-[180px]">
+
+                            
+                            <img src="https://www.e-codices.ch/img/frontend/swissuniversities_logo.png"
+                                 alt="swissuniversities Logo"
+                                 class="h-auto max-w-[200px]">
+
+                            
+                            <img src="https://www.e-codices.ch/img/frontend/sagw_logo.png"
+                                 alt="SAGW Logo"
+                                 class="h-10 w-auto">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<footer class="relative -top-[30px] bg-[#2c2c2c] border-t border-[#444] h-[50px] flex items-center d-print-none text-[#ddd]">
+    <div class="container mx-auto px-4 flex justify-between items-center h-full">
+
+        <div class="hidden md:flex items-center text-[12px] font-normal opacity-80">
+            <span class="mr-3">mandated by</span>
+            <a href="http://www.swissuniversities.ch/isci" target="_blank" class="hover:opacity-100 transition-opacity">
+                <img src="/img/frontend/swissuniversities_logo_footer.png" alt="swissuniversities Logo" class="h-[18px] w-auto brightness-0 invert opacity-90">
+            </a>
+        </div>
+
+        <ul class="flex items-center !text-[12px] font-semibold">
+                            <li class="flex items-center">
+                    <a href="https://www.e-codices.ch/en/about/terms"
+                       class="!text-[#aaa] !hover:text-white !font-normal transition-colors">
+                        Terms of Use
+                    </a>
+                                            <span class="mx-2 text-[#555] font-light">|</span>
+                                    </li>
+                            <li class="flex items-center">
+                    <a href="https://www.e-codices.ch/en/about/privacy"
+                       class="!text-[#aaa] !hover:text-white !font-normal transition-colors">
+                        Privacy Policy
+                    </a>
+                                            <span class="mx-2 text-[#555] font-light">|</span>
+                                    </li>
+                            <li class="flex items-center">
+                    <a href="https://www.e-codices.ch/en/about/contact"
+                       class="!text-[#aaa] !hover:text-white !font-normal transition-colors">
+                        Contact – e-codices
+                    </a>
+                                    </li>
+                    </ul>
+
+        <ul class="hidden md:flex items-center gap-4 !text-[#aaa]">
+            <li>
+                <a href="https://www.e-codices.ch/rss/all/latest" title="RSS Feed" class="!text-[#aaa] !hover:text-white transition-colors">
+                    <i class="fa fa-rss" style="font-size: 16px;"></i>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.e-codices.ch/en/news/newsletter" class="!text-[#aaa] !hover:text-white transition-colors">
+                    <i class="fa fa-envelope" style="font-size: 16px;"></i>
+                </a>
+            </li>
+        </ul>
+    </div>
+</footer></body>
+</html>

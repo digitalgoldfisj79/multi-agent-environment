@@ -1,0 +1,1024 @@
+<!doctype html>
+<html lang="fr" id="sentinel-guard-page">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>IRHT — Service temporairement indisponible</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#f5f1eb;
+  --surface:#faf8f5;
+  --text:#1a1714;
+  --text-secondary:#6b635a;
+  --text-tertiary:#9c958c;
+  --accent:#c4553a;
+  --accent-soft:rgba(196,85,58,.08);
+  --border:rgba(26,23,20,.08);
+  --border-strong:rgba(26,23,20,.14);
+  --shadow:0 1px 3px rgba(26,23,20,.06);
+  --shadow-md:0 4px 16px rgba(26,23,20,.08);
+  --font-display:'Newsreader',Georgia,'Times New Roman',serif;
+  --font-body:'DM Sans',system-ui,-apple-system,sans-serif;
+  --ease:cubic-bezier(.25,.46,.45,.94);
+  --r:10px
+}
+
+html{height:100%}
+
+body{
+  font-family:var(--font-body);
+  min-height:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:32px 24px;
+  color:var(--text);
+  background:var(--bg);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale
+}
+
+/* ── Layout ── */
+.page{
+  width:100%;
+  max-width:540px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  flex:1;
+  justify-content:center
+}
+
+/* ── Logo ── */
+.logo{margin-bottom:40px}
+.logo img{
+  height:64px;
+  width:auto;
+  opacity:.92
+}
+
+/* ── Badge ── */
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:6px 14px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:.3px;
+  color:#fff;
+  margin-bottom:28px;
+  text-transform:uppercase;
+  opacity:0;animation:fadeUp .5s var(--ease) .1s forwards
+}
+.badge .dot{
+  width:7px;height:7px;border-radius:50%;
+  background:currentColor;opacity:.85;flex:0 0 auto
+}
+.badge.wait .dot{animation:pulse 2.5s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.85;transform:scale(1)}50%{opacity:.3;transform:scale(.6)}}
+/* v9.1: feedback visuel pendant un cycle de check */
+.badge.checking .dot{animation:pulseCheck .9s ease-in-out infinite}
+@keyframes pulseCheck{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.5)}}
+/* v9.1: badge grisé quand polling stoppé (cap MAX_TRIES) */
+.badge.stopped{opacity:.55;filter:grayscale(.4)}
+.badge.stopped .dot{animation:none}
+
+.badge.g-503{background:#6b635a}.badge.g-502{background:#6b635a}
+.badge.g-500{background:#9e4a3a}.badge.g-504{background:#7a6e42}
+.badge.g-403{background:#8a5a3e}.badge.g-404{background:#5a6b7a}
+.badge.g-maint{background:#4a6b5a}
+.badge.g-900{background:#3a5a7a}
+.badge.g-910{background:#b35c1e} /* orange brule, contraste 4,7:1 avec le blanc (AA) */
+.description a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+
+/* ── Typography ── */
+h1{
+  font-family:var(--font-display);
+  font-size:clamp(28px,5vw,38px);
+  font-weight:600;
+  line-height:1.2;
+  color:var(--text);
+  margin-bottom:16px;
+  letter-spacing:-.02em;
+  opacity:0;animation:fadeUp .5s var(--ease) .15s forwards
+}
+
+.description{
+  font-size:15px;
+  line-height:1.7;
+  color:var(--text-secondary);
+  max-width:420px;
+  margin:0 auto 32px;
+  opacity:0;animation:fadeUp .5s var(--ease) .2s forwards
+}
+
+/* ── Actions ── */
+.actions{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:12px;
+  opacity:0;animation:fadeUp .5s var(--ease) .25s forwards
+}
+
+.btn-retry{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:10px 24px;
+  border-radius:var(--r);
+  border:1px solid var(--border-strong);
+  background:var(--surface);
+  color:var(--text);
+  font-family:var(--font-body);
+  font-size:14px;
+  font-weight:500;
+  cursor:pointer;
+  transition:all .2s var(--ease);
+  box-shadow:var(--shadow);
+  text-decoration:none;
+  min-width:140px
+}
+.btn-retry:hover{
+  background:#fff;
+  border-color:rgba(26,23,20,.22);
+  box-shadow:var(--shadow-md);
+  transform:translateY(-1px)
+}
+
+.btn-back{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:8px 16px;
+  border-radius:var(--r);
+  border:none;
+  background:transparent;
+  color:var(--text-secondary);
+  font-family:var(--font-body);
+  font-size:13px;
+  font-weight:500;
+  cursor:pointer;
+  transition:color .2s var(--ease);
+  text-decoration:none
+}
+.btn-back:hover{color:var(--text)}
+.btn-back svg{width:14px;height:14px;opacity:.5}
+
+/* ── Alert (contact support) ── */
+.alert{
+  display:none;
+  margin-top:28px;
+  padding:16px 20px;
+  border-radius:var(--r);
+  background:var(--accent-soft);
+  border:1px solid rgba(196,85,58,.12);
+  max-width:420px;
+  text-align:center;
+  font-size:13px;
+  line-height:1.65;
+  color:var(--text-secondary)
+}
+.alert.show{display:block;animation:fadeUp .4s var(--ease)}
+.alert a{color:var(--accent);text-decoration:none;font-weight:600}
+.alert a:hover{text-decoration:underline}
+.alert .ref{
+  display:inline-block;margin-top:8px;
+  padding:3px 10px;border-radius:5px;
+  background:rgba(26,23,20,.04);
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:10px;color:var(--text-tertiary);letter-spacing:.4px;
+  user-select:all
+}
+
+/* ── Maintenance info ── */
+.maint-info{
+  display:none;
+  margin-top:20px;
+  padding:14px 18px;
+  border-radius:var(--r);
+  background:rgba(74,107,90,.06);
+  border:1px solid rgba(74,107,90,.12);
+  max-width:420px;
+  text-align:center;
+  font-size:13px;
+  line-height:1.65;
+  color:var(--text-secondary)
+}
+.maint-info.show{display:block;animation:fadeUp .4s var(--ease)}
+
+/* ── Error section (403/404) ── */
+.err-links{
+  display:none;
+  margin-top:24px;
+  text-align:center;
+  max-width:320px;
+  width:100%
+}
+.err-links.show{display:block;animation:fadeUp .4s var(--ease) .3s forwards;opacity:0}
+.err-links h3{
+  font-family:var(--font-display);
+  font-size:14px;font-weight:500;
+  color:var(--text-tertiary);
+  margin-bottom:10px;
+  text-transform:uppercase;
+  letter-spacing:.5px
+}
+.err-links ul{list-style:none;padding:0}
+.err-links li{margin:0}
+.err-links li a{
+  display:block;
+  padding:8px 0;
+  color:var(--text-secondary);
+  text-decoration:none;
+  font-size:14px;
+  font-weight:500;
+  border-bottom:1px solid var(--border);
+  transition:color .15s var(--ease)
+}
+.err-links li a:hover{color:var(--accent)}
+.err-links li:last-child a{border-bottom:none}
+
+/* ── Footer ── */
+.footer{
+  margin-top:auto;
+  padding-top:48px;
+  text-align:center;
+  opacity:0;animation:fadeUp .5s var(--ease) .35s forwards
+}
+.footer-text{
+  font-family:var(--font-body);
+  font-size:12px;
+  font-weight:600;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  color:var(--text-tertiary)
+}
+
+/* ── Animations ── */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(6px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* ── Responsive ── */
+@media(max-width:480px){
+  body{padding:24px 20px}
+  .logo img{height:52px}
+  h1{font-size:26px}
+}
+
+/* ── Reduced motion safe ── */
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important}
+  .badge,.description,.actions,.footer,.err-links.show,h1{opacity:1!important;transform:none!important}
+}
+
+.hi{display:none!important}
+</style>
+</head>
+<body>
+
+<div class="page">
+  <div class="logo">
+    <img src="/sentinel-guard/IRHT_LOGO_SENTINEL_APP.png" alt="IRHT – CNRS" onerror="this.parentElement.innerHTML='<div style=&quot;font-family:var(--font-display);font-size:24px;font-weight:600;color:var(--text)&quot;>IRHT &middot; CNRS</div>'">
+  </div>
+
+  <span class="badge g-503 wait" id="bE"><span class="dot"></span><span id="bT"></span></span>
+
+  <h1 id="tT"></h1>
+
+  <p class="description" id="sT"></p>
+
+  <!-- Wait mode: retry button -->
+  <div class="actions" id="wA">
+    <button class="btn-retry" type="button" id="retryBtn"></button>
+  </div>
+
+  <!-- Client error mode: back + home -->
+  <div class="actions hi" id="eA">
+    <button class="btn-retry" type="button" onclick="history.back()" id="backBtn"></button>
+    <a class="btn-back" href="/" id="homeBtn">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M6 12L2 8l4-4M2 8h12"/></svg>
+      <span id="homeTxt"></span>
+    </a>
+  </div>
+
+  <!-- Maintenance info -->
+  <div class="maint-info" id="mI"></div>
+
+  <!-- Contact alert (after 15min) -->
+  <div class="alert" id="pA"></div>
+
+  <!-- Error links (403/404) -->
+  <div class="err-links" id="eL">
+    <h3 id="eLt"></h3>
+    <ul>
+      <li><a href="https://arca.irht.cnrs.fr" id="lnA"></a></li>
+      <li><a href="https://initiale.irht.cnrs.fr" id="lnI"></a></li>
+      <li><a href="https://bvmm.irht.cnrs.fr" id="lnB"></a></li>
+      <li><a href="https://www.irht.cnrs.fr" id="lnR"></a></li>
+    </ul>
+  </div>
+</div>
+
+<div class="footer">
+  <div class="footer-text">IRHT &middot; CNRS</div>
+</div>
+
+<script>
+(function(){"use strict";
+/* ═══ SENTINEL GUARD v9.1 — IRHT-CNRS ═══
+   Refonte v9.0 (06/05/26) suite incident Sigilla /213657.
+   v9.1 (07/05/26) : corrections UX et robustesse identifiées en sandbox testing.
+
+   Changements v9.1 vs v9.0 :
+   - Feedback visuel pendant les checks (classe 'checking' qui anime le badge,
+     bouton temporairement inactif). L'utilisateur voit que ça travaille.
+   - Flag 'cycling' empêche les cycles en parallèle si l'utilisateur clique
+     Réessayer pendant qu'un check est déjà en cours.
+   - clearTimeout systématique au début de doChk pour éviter les timers fantômes.
+   - schCk vérifie aussi md==='client' pour ne pas relancer en mode 403/404.
+   - goMaint() reset urlbugMode avant de basculer (transition propre).
+   - alertTm cleared dans beforeunload (fuite mémoire évitée).
+   - beacon() utilise navigator.sendBeacon() en priorité (pas de 404 visibles
+     en console si /sentinel-guard/ping n'est pas configuré côté serveur).
+   - Hook window.SENTINEL_TEST_OVERRIDE pour les tests sandbox (override de C).
+*/
+var C={
+  /* Timeout des fetch probe (ms). Court car URLs légères (/ + bu) */
+  TO_FAST:5000,
+  TO_SLOW:8000,
+  /* Backoff exponentiel entre tentatives (ms). Valeurs au-delà du dernier index sont clampées. */
+  BACKOFF:[30000,60000,120000,240000,480000,600000],
+  /* Nombre max de tentatives avant arrêt du polling (l'utilisateur doit cliquer Réessayer) */
+  MAX_TRIES:8,
+  /* Si origin OK mais bu KO N fois consécutives, on bascule en mode "URL-bug" */
+  URLBUG_AFTER:3,
+  /* Délai (s) avant d'afficher le bloc contact support */
+  CONTACT_S:900,
+  /* Intervalle de vérification du timer contact (ms). Pas un polling backend. */
+  ALERT_TICK:30000,
+  MAIL:"irht-informatique@services.cnrs.fr"
+};
+/* Test override : permet d'injecter des constantes plus courtes pour la sandbox.
+   En prod, aucun effet (window.SENTINEL_TEST_OVERRIDE n'est jamais défini). */
+if(typeof window!=="undefined"&&window.SENTINEL_TEST_OVERRIDE){
+  for(var k in window.SENTINEL_TEST_OVERRIDE){
+    if(Object.prototype.hasOwnProperty.call(window.SENTINEL_TEST_OVERRIDE,k))C[k]=window.SENTINEL_TEST_OVERRIDE[k];
+  }
+}
+var $=function(id){return document.getElementById(id)};
+
+/* ── Maintenance signatures ── */
+var MSIGS=["maintenance mode","maintenance mode is enabled","this instance is currently in maintenance mode",
+"this nextcloud instance is currently in maintenance mode","briefly unavailable for scheduled maintenance",
+"wp-maintenance-mode","mode maintenance","ce site est en maintenance","operating in maintenance mode",
+"drupal is running its maintenance","site under maintenance","site en cours de maintenance",
+"site is down for maintenance","this site is currently undergoing","this site is undergoing maintenance",
+"moodle is being upgraded","matomo is undergoing maintenance","gitea is in maintenance",
+"gitlab is taking too long","gitlab maintenance","maintenance in progress","scheduled maintenance",
+"planned maintenance","en cours de maintenance","maintenance planifi\u00e9e","op\u00e9ration de maintenance",
+"under maintenance","undergoing maintenance","down for maintenance","mise \u00e0 jour en cours",
+"update in progress","currently updating","temporarily offline for maintenance",
+"we are performing maintenance","maintenance window","service is being updated"];
+
+var MHDRS=[{h:"x-maintenance-mode",v:["1","true","yes","on","enabled"]},
+{h:"x-maintenance",v:["1","true","yes","on"]},
+{h:"x-application-status",v:["maintenance"]}];
+
+var REFS={"500":"INTERNAL","502":"GATEWAY","503":"QUEUE","504":"TIMEOUT","403":"AUTH","404":"NOTFOUND","900":"SECURITY","910":"MODERN"};
+
+/* 26/11/2026 (IRHT, H. El Hassouni) : code 910, ressource en cours de modernisation
+   (sites a longue fermeture, texte valide par la direction le 18/11/2026).
+   Un e=900 vu sur un nom de LONGUE_FERMETURE s'affiche en 910. Retirer un nom
+   des qu'un site est fige, migre ou rouvert. */
+/* 27/11/2026 : bibale et initiale ajoutes a la demande du directeur (pas de date de remise en ligne). */
+var CONTACT_URL="https://www.irht.cnrs.fr/fr/contactez-nous";
+var LONGUE_FERMETURE=[
+"bibale.irht.cnrs.fr",
+"initiale.irht.cnrs.fr",
+"binah.irht.cnrs.fr",
+"bmf.irht.cnrs.fr",
+"bvmm-interne.irht.cnrs.fr",
+"cald.irht.cnrs.fr",
+"cavet.irht.cnrs.fr",
+"cmdf.irht.cnrs.fr",
+"codicologia.irht.cnrs.fr",
+"coenotur-chirographes.irht.cnrs.fr",
+"coenotur-dignitaires.irht.cnrs.fr",
+"coenotur-mss.irht.cnrs.fr",
+"coenotur-walat.irht.cnrs.fr",
+"comparatio.irht.cnrs.fr",
+"corvin.irht.cnrs.fr",
+"deperditi.irht.cnrs.fr",
+"digigloses.irht.cnrs.fr",
+"fama.irht.cnrs.fr",
+"form-tei.irht.cnrs.fr",
+"ideal.irht.cnrs.fr",
+"jonas.irht.cnrs.fr",
+"legendiers-latins.irht.cnrs.fr",
+"lemo.irht.cnrs.fr",
+"lettrevolee.irht.cnrs.fr",
+"liturgicum.irht.cnrs.fr",
+"lorfevre.irht.cnrs.fr",
+"mainsderudits.irht.cnrs.fr",
+"matriculae.irht.cnrs.fr",
+"medium.irht.cnrs.fr",
+"medium-interne.irht.cnrs.fr",
+"millesimo.irht.cnrs.fr",
+"millesimo-old.irht.cnrs.fr",
+"msscatalog.irht.cnrs.fr",
+"onomasticon.irht.cnrs.fr",
+"opvs.irht.cnrs.fr",
+"personnes.irht.cnrs.fr",
+"regecart.irht.cnrs.fr",
+"relicantus.irht.cnrs.fr",
+"reliures.irht.cnrs.fr",
+"saint-bertin.irht.cnrs.fr",
+"sigilla.irht.cnrs.fr",
+"telma.irht.cnrs.fr",
+"telma-chartes.irht.cnrs.fr",
+"telma-repertoires.irht.cnrs.fr",
+"vocabulaire.irht.cnrs.fr",
+"greek.msscatalog.irht.cnrs.fr",
+"syriac.msscatalog.irht.cnrs.fr",
+"www.msscatalog.irht.cnrs.fr",
+"msscatalog.org",
+"www.msscatalog.org",
+"greek.msscatalog.org",
+"syriac.msscatalog.org",
+"www.scriptorium.be"];
+
+
+/* ── Translations ── */
+var L={fr:{
+"503b":"Service indisponible","502b":"Service indisponible",
+"500b":"Erreur interne","504b":"D\u00e9lai d\u00e9pass\u00e9",
+"403b":"Acc\u00e8s restreint","404b":"Page introuvable",
+"mb":"Maintenance en cours",
+"503t":"Le service reviendra sous peu",
+"502t":"Le service reviendra sous peu",
+"500t":"Le service reviendra sous peu",
+"504t":"Le serveur ne r\u00e9pond pas",
+"403t":"Acc\u00e8s non autoris\u00e9",
+"404t":"Page introuvable",
+"mt":"Maintenance en cours",
+"503s":"Le service rencontre une interruption temporaire.\nNous travaillons \u00e0 son r\u00e9tablissement.",
+"502s":"Le service rencontre une interruption temporaire.\nNous travaillons \u00e0 son r\u00e9tablissement.",
+"500s":"Le service rencontre une interruption temporaire.\nNous travaillons \u00e0 son r\u00e9tablissement.",
+"504s":"Le serveur met trop de temps \u00e0 r\u00e9pondre.\nVeuillez r\u00e9essayer dans quelques instants.",
+"403s":"Cette ressource n\u2019est pas accessible avec vos autorisations actuelles.",
+"404s":"L\u2019adresse demand\u00e9e ne correspond \u00e0 aucune page connue.\nV\u00e9rifiez l\u2019URL ou consultez les liens ci-dessous.",
+"900b":"Site indisponible","900t":"Site temporairement hors ligne",
+"900s":"Notre équipe technique travaille actuellement à la résolution de ce problème.\nLe service sera rétabli dès que possible. Merci de votre patience.",
+"910b":"Ressource en cours de modernisation","910t":"Ressource en cours de modernisation",
+"910s":"Cette ressource fait partie des plus anciennes ressources num\u00e9riques de l\u2019IRHT. Elle est temporairement hors ligne, le temps de sa modernisation technique, afin de r\u00e9pondre aux exigences de s\u00e9curit\u00e9 actuelles. Ce travail demande un certain temps : la ressource sera remise en ligne d\u00e8s qu\u2019il sera achev\u00e9. Pour toute question, vous pouvez nous \u00e9crire via le formulaire de contact de l\u2019IRHT. Merci de votre compr\u00e9hension et de votre patience.",
+"910k":"formulaire de contact de l\u2019IRHT",
+"ms":"Une op\u00e9ration de maintenance est en cours.\nLe service reprendra automatiquement.",
+retry:"R\u00e9essayer",back:"Retour",home:"Page d\u2019accueil",
+pa1:"Le service est indisponible depuis plusieurs minutes.\nContactez ",
+pa2:" en pr\u00e9cisant la r\u00e9f\u00e9rence ci-dessous.",
+mi:"Le service effectue une mise \u00e0 jour planifi\u00e9e. Aucune action n\u2019est requise de votre part.",
+ub_t:"Cette page est temporairement indisponible",
+ub_s:"Le reste du site fonctionne. Vous pouvez revenir \u00e0 l\u2019accueil ou r\u00e9essayer plus tard.",
+stop:"V\u00e9rification suspendue \u00b7 cliquez R\u00e9essayer",
+lk:"Ressources",la:"Arca \u2014 Biblioth\u00e8que num\u00e9rique",li:"Initiale \u2014 Manuscrits enlumin\u00e9s",
+lb:"BVMM \u2014 Biblioth\u00e8que virtuelle",lr:"IRHT \u2014 Site institutionnel",sb:"Signalement indisponibilit\u00e9"},
+
+en:{
+"503b":"Service unavailable","502b":"Service unavailable",
+"500b":"Internal error","504b":"Request timeout",
+"403b":"Access restricted","404b":"Page not found",
+"mb":"Maintenance in progress",
+"503t":"The service will return soon",
+"502t":"The service will return soon",
+"500t":"The service will return soon",
+"504t":"The server is not responding",
+"403t":"Unauthorized access",
+"404t":"Page not found",
+"mt":"Maintenance in progress",
+"503s":"The service is experiencing a temporary disruption.\nWe\u2019re working on it, please check back soon.",
+"502s":"The service is experiencing a temporary disruption.\nWe\u2019re working on it, please check back soon.",
+"500s":"The service is experiencing a temporary disruption.\nWe\u2019re working on it, please check back soon.",
+"504s":"The server is taking too long to respond.\nPlease try again in a few moments.",
+"403s":"This resource is not accessible with your current permissions.",
+"404s":"The requested address does not match any known page.\nCheck the URL or browse the links below.",
+"900b":"Site unavailable","900t":"Site temporarily offline",
+"900s":"Our technical team is currently working to resolve this issue.\nThe service will be restored as soon as possible. Thank you for your patience.",
+"910b":"Resource being modernised","910t":"Resource being modernised",
+"910s":"This resource is one of the IRHT\u2019s oldest digital resources. It is temporarily offline while it undergoes technical modernisation to meet current security requirements. This work takes some time: the resource will be back online as soon as it is completed. For any question, you can write to us via the IRHT contact form. Thank you for your understanding and patience.",
+"910k":"IRHT contact form",
+"ms":"A scheduled maintenance operation is in progress.\nThe service will resume automatically.",
+retry:"Try again",back:"Go back",home:"Home page",
+pa1:"The service has been unavailable for several minutes.\nContact ",
+pa2:" with the reference below.",
+mi:"The service is performing a scheduled update. No action is required on your part.",
+ub_t:"This page is temporarily unavailable",
+ub_s:"The rest of the site is working. You can go back to the home page or try again later.",
+stop:"Checks paused \u00b7 click Try again",
+lk:"Resources",la:"Arca \u2014 Digital library",li:"Initiale \u2014 Illuminated manuscripts",
+lb:"BVMM \u2014 Virtual library",lr:"IRHT \u2014 Institutional website",sb:"Unavailability report"},
+
+de:{
+"503b":"Dienst nicht verf\u00fcgbar","502b":"Dienst nicht verf\u00fcgbar",
+"500b":"Interner Fehler","504b":"Zeit\u00fcberschreitung",
+"403b":"Zugriff eingeschr\u00e4nkt","404b":"Seite nicht gefunden",
+"mb":"Wartung l\u00e4uft",
+"503t":"Der Dienst wird in K\u00fcrze zur\u00fcckkehren",
+"502t":"Der Dienst wird in K\u00fcrze zur\u00fcckkehren",
+"500t":"Der Dienst wird in K\u00fcrze zur\u00fcckkehren",
+"504t":"Der Server antwortet nicht",
+"403t":"Zugriff nicht gestattet","404t":"Seite nicht gefunden",
+"mt":"Wartung l\u00e4uft",
+"503s":"Der Dienst ist vor\u00fcbergehend unterbrochen.\nWir arbeiten an der Wiederherstellung.",
+"502s":"Der Dienst ist vor\u00fcbergehend unterbrochen.\nWir arbeiten an der Wiederherstellung.",
+"500s":"Der Dienst ist vor\u00fcbergehend unterbrochen.\nWir arbeiten an der Wiederherstellung.",
+"504s":"Der Server braucht zu lange.\nBitte versuchen Sie es sp\u00e4ter erneut.",
+"403s":"Auf diese Ressource kann mit Ihren Berechtigungen nicht zugegriffen werden.",
+"404s":"Die angeforderte Adresse entspricht keiner bekannten Seite.",
+"ms":"Eine geplante Wartung wird durchgef\u00fchrt.\nDer Dienst wird automatisch fortgesetzt.",
+retry:"Erneut versuchen",back:"Zur\u00fcck",home:"Startseite",
+pa1:"Der Dienst ist seit mehreren Minuten nicht verf\u00fcgbar.\nKontaktieren Sie ",
+pa2:" mit der unten stehenden Referenz.",
+mi:"Der Dienst f\u00fchrt ein geplantes Update durch.",
+ub_t:"Diese Seite ist vor\u00fcbergehend nicht verf\u00fcgbar",
+ub_s:"Der Rest der Website funktioniert. Sie k\u00f6nnen zur Startseite zur\u00fcckkehren oder es sp\u00e4ter erneut versuchen.",
+stop:"Pr\u00fcfungen pausiert \u00b7 Erneut versuchen anklicken",
+lk:"Ressourcen",la:"Arca",li:"Initiale",lb:"BVMM",lr:"IRHT",sb:"St\u00f6rungsmeldung"},
+
+es:{
+"503b":"Servicio no disponible","502b":"Servicio no disponible",
+"500b":"Error interno","504b":"Tiempo agotado",
+"403b":"Acceso restringido","404b":"P\u00e1gina no encontrada",
+"mb":"Mantenimiento en curso",
+"503t":"El servicio volver\u00e1 pronto",
+"502t":"El servicio volver\u00e1 pronto",
+"500t":"El servicio volver\u00e1 pronto",
+"504t":"El servidor no responde",
+"403t":"Acceso no autorizado","404t":"P\u00e1gina no encontrada",
+"mt":"Mantenimiento en curso",
+"503s":"El servicio experimenta una interrupci\u00f3n temporal.\nEstamos trabajando en ello.",
+"502s":"El servicio experimenta una interrupci\u00f3n temporal.\nEstamos trabajando en ello.",
+"500s":"El servicio experimenta una interrupci\u00f3n temporal.\nEstamos trabajando en ello.",
+"504s":"El servidor tarda demasiado en responder.\nInt\u00e9ntelo de nuevo en unos momentos.",
+"403s":"Este recurso no es accesible con sus permisos actuales.",
+"404s":"La direcci\u00f3n solicitada no corresponde a ninguna p\u00e1gina conocida.",
+"ms":"Se est\u00e1 realizando una operaci\u00f3n de mantenimiento programada.\nEl servicio se reanudar\u00e1 autom\u00e1ticamente.",
+retry:"Reintentar",back:"Volver",home:"Inicio",
+pa1:"El servicio no est\u00e1 disponible desde hace varios minutos.\nContacte ",
+pa2:" con la referencia indicada.",
+mi:"El servicio est\u00e1 realizando una actualizaci\u00f3n programada.",
+ub_t:"Esta p\u00e1gina no est\u00e1 disponible temporalmente",
+ub_s:"El resto del sitio funciona. Puede volver a la p\u00e1gina de inicio o intentarlo de nuevo m\u00e1s tarde.",
+stop:"Comprobaciones pausadas \u00b7 haga clic en Reintentar",
+lk:"Recursos",la:"Arca",li:"Initiale",lb:"BVMM",lr:"IRHT",sb:"Informe de indisponibilidad"},
+
+it:{
+"503b":"Servizio non disponibile","502b":"Servizio non disponibile",
+"500b":"Errore interno","504b":"Timeout",
+"403b":"Accesso limitato","404b":"Pagina non trovata",
+"mb":"Manutenzione in corso",
+"503t":"Il servizio torner\u00e0 presto",
+"502t":"Il servizio torner\u00e0 presto",
+"500t":"Il servizio torner\u00e0 presto",
+"504t":"Il server non risponde",
+"403t":"Accesso non autorizzato","404t":"Pagina non trovata",
+"mt":"Manutenzione in corso",
+"503s":"Il servizio sta riscontrando un\u2019interruzione temporanea.\nStiamo lavorando per ripristinarlo.",
+"502s":"Il servizio sta riscontrando un\u2019interruzione temporanea.\nStiamo lavorando per ripristinarlo.",
+"500s":"Il servizio sta riscontrando un\u2019interruzione temporanea.\nStiamo lavorando per ripristinarlo.",
+"504s":"Il server impiega troppo tempo a rispondere.\nRiprovare tra qualche istante.",
+"403s":"Questa risorsa non \u00e8 accessibile con le autorizzazioni attuali.",
+"404s":"L\u2019indirizzo richiesto non corrisponde a nessuna pagina nota.",
+"ms":"\u00c8 in corso un\u2019operazione di manutenzione programmata.\nIl servizio riprende automaticamente.",
+retry:"Riprova",back:"Indietro",home:"Home",
+pa1:"Il servizio non \u00e8 disponibile da diversi minuti.\nContattare ",
+pa2:" con il riferimento indicato.",
+mi:"Il servizio sta eseguendo un aggiornamento programmato.",
+ub_t:"Questa pagina non \u00e8 temporaneamente disponibile",
+ub_s:"Il resto del sito funziona. Puoi tornare alla home page o riprovare pi\u00f9 tardi.",
+stop:"Controlli sospesi \u00b7 clicca Riprova",
+lk:"Risorse",la:"Arca",li:"Initiale",lb:"BVMM",lr:"IRHT",sb:"Segnalazione indisponibilit\u00e0"}
+};
+
+/* ── State ── */
+var lg,ec,md,bu="",bo="",hTm=null,st=null,rc="",im=false;
+/* v9: counters pour backoff + détection URL-bug */
+var tries=0;        /* nb de tentatives doChk effectuées */
+var urlbugCount=0;  /* nb de fois où origin OK mais bu KO consécutif */
+var urlbugMode=false; /* true = page bu spécifiquement cassée, origin OK */
+var alertTm=null;   /* timer récursif pour chkAlert (remplace setInterval) */
+var pollStopped=false; /* true = polling arrêté (cap MAX_TRIES atteint) */
+/* v9.1: flag pour empêcher les cycles concurrents (race condition si clic
+   Réessayer pendant un fetch en cours, ou si on appelle doChk plusieurs fois) */
+var cycling=false;
+
+function detectLang(){
+  var nav=(navigator.language||navigator.userLanguage||"fr").toLowerCase().slice(0,2);
+  return L[nav]?nav:"fr";
+}
+function t(k){return(L[lg]&&L[lg][k])||L.fr[k]||k}
+
+/* ══ ERROR CODE DETECTION ══ */
+/* ErrorDocument fait un subrequest interne : le navigateur garde l'URL
+   originale, donc location.search ne contient PAS ?e=XXX.
+   Stratégie : on affiche immédiatement avec le meilleur code dispo,
+   puis on affine via un fetch async si nécessaire. */
+function detectErrorCode(){
+  var p=new URLSearchParams(location.search);
+  var code=p.get("e");
+
+  /* Méthode 1 : ?e= dans location.search (accès direct ou test) */
+  if(code&&REFS[code])return code;
+
+  /* Méthode 2 : ?e= dans document.URL (peut différer avec subrequest) */
+  try{
+    var docUrl=new URL(document.URL);
+    code=docUrl.searchParams.get("e");
+    if(code&&REFS[code])return code;
+  }catch(e){}
+
+  /* Méthode 3 : le pathname contient sentinel-guard mais pas de ?e=
+     Cela signifie qu'on est en subrequest ErrorDocument.
+     On tente de récupérer le header X-Sentinel-Error en async.
+     En attendant, on retourne null (le caller affichera un état par défaut
+     puis mettra à jour quand le fetch répond). */
+  return null;
+}
+
+function asyncDetectCode(callback){
+  /* Fetch la page sentinel elle-même (pas location.href qui est l'URL originale) */
+  var sentinelUrl=location.origin+"/sentinel-guard/index.html?e=detect";
+  fetch(sentinelUrl,{method:"HEAD",cache:"no-store"}).then(function(resp){
+    var hdr=resp.headers.get("X-Sentinel-Error");
+    if(hdr){var c=hdr.replace(/[^0-9]/g,"").trim();if(REFS[c]){callback(c);return}}
+    /* Si pas de header, on essaie un fetch sur l'URL originale */
+    return fetch(location.href,{method:"HEAD",cache:"no-store",redirect:"manual"}).then(function(r2){
+      if(r2.status&&REFS[String(r2.status)]){callback(String(r2.status));return}
+      callback(null);
+    });
+  }).catch(function(){callback(null)});
+}
+
+/* ══ INIT ══ */
+function init(){
+  lg=detectLang();
+  document.documentElement.lang=lg;
+  st=new Date();
+  var p=new URLSearchParams(location.search);
+
+  /* Détection synchrone d'abord */
+  var code=detectErrorCode();
+
+  if(code){
+    /* Code trouvé immédiatement → afficher */
+    applyCode(code,p);
+  }else{
+    /* Pas de code → afficher un état par défaut pendant le fetch async */
+    ec="503";md="waiting";
+    rc="REF:DETECT-000";
+    updUI();
+    $("retryBtn").addEventListener("click",resetPoll);
+    resBU();
+
+    /* Lancer la détection async */
+    asyncDetectCode(function(asyncCode){
+      if(asyncCode&&asyncCode!==ec){
+        ec=asyncCode;
+        md=["403","404"].includes(ec)?"client":"waiting";
+        rc="REF:"+(REFS[ec]||"UNAVAIL")+"-"+ec;
+        updUI();
+      }
+      if(md==="waiting"&&!im)schCk();
+      if(md==="waiting"||im)scheduleAlert();
+    });
+  }
+}
+
+function applyCode(code,params){
+  if(code==="900"&&LONGUE_FERMETURE.indexOf(location.hostname.toLowerCase())!==-1)code="910";
+  ec=code;
+  if(params.get("maint")==="1"||params.get("maintenance")==="1"){im=true;md="maintenance"}
+  else{md=["403","404","900","910"].includes(ec)?"client":"waiting"}
+  rc="REF:"+(REFS[ec]||"UNAVAIL")+"-"+ec;
+  updUI();
+  $("retryBtn").addEventListener("click",resetPoll);
+  resBU();
+  if(md==="waiting"&&!im)schCk();
+  if(md==="waiting"||im)scheduleAlert();
+}
+
+/* v9: chkAlert récursif via setTimeout au lieu de setInterval.
+   Permet un arrêt propre, et tick plus espacé (30s vs 10s avant). */
+function scheduleAlert(){
+  if(alertTm)clearTimeout(alertTm);
+  alertTm=setTimeout(function(){
+    chkAlert();
+    if(!$("pA").classList.contains("show"))scheduleAlert();
+    /* Une fois affiché, plus besoin de boucler */
+  },C.ALERT_TICK);
+}
+
+function resBU(){
+  var o=location.origin,pa=location.pathname;var u="";
+  try{if(document.referrer){var r=new URL(document.referrer);if(r.origin===o&&r.href.indexOf("sentinel-guard")===-1)u=r.href}}catch(e){}
+  if(!u){var cl=pa.replace("/sentinel-guard/index.html","").replace("/index.html","");u=(!cl||cl==="/")?o+"/":o+cl}
+  bu=u;
+  /* v9: bo = origine du backend, URL toujours légère (/) pour la probe principale.
+     Évite de hammer une URL utilisateur potentiellement buggée. */
+  bo=o+"/";
+}
+
+/* ══ UI ══ */
+function updUI(){
+  var be=$("bE");
+  if(urlbugMode){
+    /* v9: mode URL-bug — l'URL spécifique est cassée mais le site répond.
+       On affiche un message dédié + bouton "Aller à l'accueil" qui pointe vers bo. */
+    be.className="badge g-"+ec;$("bT").textContent=t(ec+"b");
+    $("tT").textContent=t("ub_t")||"Cette page est temporairement indisponible";
+    $("sT").textContent=t("ub_s")||"Le reste du site fonctionne. Vous pouvez revenir à l'accueil ou réessayer plus tard.";
+    /* Cache le bouton retry, montre le bouton home/back */
+    $("wA").classList.add("hi");$("eA").classList.remove("hi");
+    $("backBtn").textContent=t("retry"); /* repurpose: clic retry pour relancer */
+    $("backBtn").onclick=resetPoll;
+    var hb=$("homeBtn");if(hb)hb.setAttribute("href",bo);
+    $("homeTxt").textContent=t("home");
+  }else if(im){
+    be.className="badge g-maint wait";$("bT").textContent=t("mb");
+    $("tT").textContent=t("mt");$("sT").textContent=t("ms");
+    $("mI").textContent=t("mi");$("mI").classList.add("show");
+    $("wA").classList.remove("hi");$("eA").classList.add("hi");
+    $("retryBtn").textContent=t("retry");
+  }else if(md==="client"){
+    be.className="badge g-"+ec;$("bT").textContent=t(ec+"b");
+    $("tT").textContent=t(ec+"t");$("sT").textContent=t(ec+"s");
+    if(ec==="910")lienContact();
+    $("wA").classList.add("hi");$("eA").classList.remove("hi");
+    $("backBtn").textContent=t("back");$("homeTxt").textContent=t("home");
+    $("eLt").textContent=t("lk");
+    $("lnA").textContent=t("la");$("lnI").textContent=t("li");
+    $("lnB").textContent=t("lb");$("lnR").textContent=t("lr");
+    $("eL").classList.add("show");
+  }else{
+    be.className="badge g-"+ec+" wait";$("bT").textContent=t(ec+"b");
+    $("tT").textContent=t(ec+"t");$("sT").textContent=t(ec+"s");
+    $("wA").classList.remove("hi");$("eA").classList.add("hi");
+    $("retryBtn").textContent=t("retry");
+  }
+}
+
+function lienContact(){
+  /* 910 : le passage du texte qui nomme le formulaire devient un lien (DOM, sans innerHTML) */
+  var s=$("sT"),tx=t("910s"),k=t("910k"),i=tx.indexOf(k);
+  document.title="IRHT \u2014 "+t("910t");
+  if(i<0)return;
+  var a=document.createElement("a");a.href=CONTACT_URL;a.textContent=k;
+  s.textContent="";
+  s.appendChild(document.createTextNode(tx.slice(0,i)));s.appendChild(a);
+  s.appendChild(document.createTextNode(tx.slice(i+k.length)));
+}
+
+function chkAlert(){
+  if(im)return;
+  var el=Math.floor((Date.now()-st.getTime())/1000);
+  if(el>=C.CONTACT_S&&!$("pA").classList.contains("show")){
+    var host=bu?(new URL(bu)).hostname:location.hostname;
+    var ts=String(st.getHours()).padStart(2,"0")+":"+String(st.getMinutes()).padStart(2,"0");
+    var subj=encodeURIComponent(t("sb")+" "+rc+" - "+host);
+    var body=encodeURIComponent(rc+"\n"+host+"\n"+ts+"\n"+bu);
+    $("pA").innerHTML=t("pa1")+'<a href="mailto:'+C.MAIL+'?subject='+subj+'&body='+body+'">'+C.MAIL+'</a>'+t("pa2")+
+    '<br><span class="ref">'+rc+" \u00b7 "+host+" \u00b7 "+ts+"</span>";
+    $("pA").classList.add("show");
+  }
+}
+
+/* ══ MAINTENANCE DETECTION ══ */
+function detMB(html){if(!html)return false;var lo=html.toLowerCase();return MSIGS.some(function(s){return lo.indexOf(s)!==-1})}
+function detMH(resp){if(!resp||!resp.headers)return false;
+for(var i=0;i<MHDRS.length;i++){var v=resp.headers.get(MHDRS[i].h);if(v&&MHDRS[i].v.indexOf(v.toLowerCase())!==-1)return true}
+return false}
+function goMaint(){
+  if(im)return;
+  /* v9.1: reset urlbugMode et cycling pour transition propre depuis n'importe quel état */
+  urlbugMode=false;
+  cycling=false;
+  if(hTm){clearTimeout(hTm);hTm=null}
+  clearChecking();
+  im=true;md="maintenance";
+  updUI();
+}
+
+/* ══ HEALTH CHECK v9.1 ══
+   Stratégie identique v9.0 :
+   1. Probe légère sur bo (origin/) avec timeout TO_FAST
+   2. Si bo KO → backend complètement down → backoff exponentiel
+   3. Si bo OK + bu === bo → user était sur "/", reload auto
+   4. Si bo OK + bu !== bo → probe bu pour vérifier l'URL spécifique
+      - Si bu OK → reload auto sur bu
+      - Si bu KO N fois consécutives → mode URL-bug (arrêt polling, message dédié)
+   5. Cap dur MAX_TRIES → polling stoppé, l'utilisateur doit cliquer Réessayer
+   6. Tous les fetch envoient X-Sentinel-Probe:1 (bypass ProxyErrorOverride côté Apache)
+
+   Ajouts v9.1 :
+   - cycling flag empêche les doChk concurrents
+   - markChecking()/clearChecking() ajoute/retire la classe 'checking' sur le badge
+     pour donner un feedback visuel à l'utilisateur pendant les fetch
+   - schCk vérifie aussi md==='client' pour ne pas relancer en mode 403/404
+   - clearTimeout systématique dans doChk avant tout
+*/
+
+function markChecking(){
+  /* v9.1 : feedback visuel pendant un cycle de check.
+     Le badge wait gagne une animation plus rapide via la classe 'checking'.
+     Le bouton Réessayer est désactivé pour éviter les doubles clics. */
+  var be=$("bE");if(be)be.classList.add("checking");
+  var rb=$("retryBtn");if(rb){rb.disabled=true;rb.style.opacity=".5";rb.style.cursor="wait"}
+}
+
+function clearChecking(){
+  var be=$("bE");if(be)be.classList.remove("checking");
+  var rb=$("retryBtn");if(rb){rb.disabled=false;rb.style.opacity="";rb.style.cursor=""}
+}
+
+function schCk(){
+  if(hTm){clearTimeout(hTm);hTm=null}
+  /* v9.1: ajouter md==='client' au check (les 403/404 ne sont pas en attente de retour) */
+  if(pollStopped||urlbugMode||im||md==="client")return;
+  if(tries>=C.MAX_TRIES){stopPoll();return}
+  /* Backoff exponentiel : index = tries, clampé au dernier index */
+  var idx=Math.min(tries,C.BACKOFF.length-1);
+  hTm=setTimeout(doChk,C.BACKOFF[idx]);
+}
+
+function stopPoll(){
+  pollStopped=true;
+  if(hTm){clearTimeout(hTm);hTm=null}
+  clearChecking();
+  beacon("stopped");
+  /* Met à jour l'état visible pour signaler à l'utilisateur que le polling est arrêté */
+  var be=$("bE");if(be)be.classList.add("stopped");
+}
+
+function goUrlbug(){
+  urlbugMode=true;
+  cycling=false;
+  if(hTm){clearTimeout(hTm);hTm=null}
+  clearChecking();
+  beacon("urlbug");
+  updUI(); /* pour bascule en affichage URL-bug */
+}
+
+function probeOnce(url,timeoutMs){
+  /* Renvoie une Promise résolue avec {ok:bool, resp:Response|null}.
+     Jamais reject — on capture toutes les erreurs côté caller. */
+  return new Promise(function(resolve){
+    var ac=new AbortController();
+    var to=setTimeout(function(){ac.abort()},timeoutMs);
+    fetch(url,{
+      method:"HEAD",
+      cache:"no-store",
+      signal:ac.signal,
+      redirect:"manual",
+      headers:{"X-Sentinel-Probe":"1"}
+    }).then(function(resp){
+      clearTimeout(to);
+      /* type "error" = blocage CORS/réseau, type "opaqueredirect" = redirect = OK */
+      var ok=resp&&resp.type!=="error"&&resp.status<500;
+      resolve({ok:ok,resp:resp});
+    }).catch(function(){
+      clearTimeout(to);
+      resolve({ok:false,resp:null});
+    });
+  });
+}
+
+function doChk(){
+  /* v9.1: clearTimeout systématique en entrée pour éviter les timers fantômes */
+  if(hTm){clearTimeout(hTm);hTm=null}
+  /* v9.1: empêcher les cycles concurrents */
+  if(cycling)return;
+  if(pollStopped||urlbugMode||im||md==="client")return;
+  if(!bo){return schCk()}
+
+  cycling=true;
+  tries++;
+  markChecking();
+  beacon("try");
+
+  /* Étape 1 : probe légère sur l'origin */
+  probeOnce(bo,C.TO_FAST).then(function(r1){
+    /* Re-vérifier au retour (l'utilisateur peut avoir cliqué Réessayer entre temps) */
+    if(im||urlbugMode||pollStopped){cycling=false;clearChecking();return}
+
+    if(!r1.ok){
+      /* Backend complètement down. Continuer le backoff. */
+      urlbugCount=0;
+      cycling=false;
+      clearChecking();
+      return schCk();
+    }
+
+    /* L'origin répond. Détecter maintenance via headers. */
+    if(r1.resp&&detMH(r1.resp)){cycling=false;clearChecking();goMaint();return}
+
+    /* Étape 2 : si bu === bo, on peut directement reload */
+    if(bu===bo){
+      /* Confirmer via GET pour détecter une éventuelle page de maintenance applicative */
+      return fetch(bo,{method:"GET",cache:"no-store",headers:{"X-Sentinel-Probe":"1"}})
+        .then(function(g){return g.text()})
+        .then(function(html){
+          if(html.indexOf("sentinel-guard-page")!==-1){cycling=false;clearChecking();return schCk()}
+          if(detMB(html)){cycling=false;clearChecking();goMaint();return}
+          beacon("restored");
+          location.href=bu;
+        })
+        .catch(function(){cycling=false;clearChecking();return schCk()});
+    }
+
+    /* Étape 3 : bu !== bo, on probe bu pour vérifier l'URL spécifique */
+    return probeOnce(bu,C.TO_SLOW).then(function(r2){
+      if(im||urlbugMode||pollStopped){cycling=false;clearChecking();return}
+
+      if(r2.ok&&r2.resp&&r2.resp.status<500){
+        /* L'URL spécifique répond aussi. Confirmer via GET. */
+        urlbugCount=0;
+        return fetch(bu,{method:"GET",cache:"no-store",headers:{"X-Sentinel-Probe":"1"}})
+          .then(function(g){return g.text()})
+          .then(function(html){
+            if(html.indexOf("sentinel-guard-page")!==-1){cycling=false;clearChecking();return schCk()}
+            if(detMB(html)){cycling=false;clearChecking();goMaint();return}
+            beacon("restored");
+            location.href=bu;
+          })
+          .catch(function(){cycling=false;clearChecking();return schCk()});
+      }
+
+      /* L'origin répond mais bu KO. Incrémenter le compteur URL-bug. */
+      urlbugCount++;
+      if(urlbugCount>=C.URLBUG_AFTER){
+        cycling=false;
+        goUrlbug();
+        return;
+      }
+      cycling=false;
+      clearChecking();
+      return schCk();
+    });
+  }).catch(function(){
+    /* Filet de sécurité : si exception non capturée plus haut, on libère le flag */
+    cycling=false;
+    clearChecking();
+    schCk();
+  });
+}
+
+/* Reset du polling quand l'utilisateur clique Réessayer.
+   Évite un location.reload() complet de la page.
+   v9.1: si un cycle est en cours, on l'ignore (markChecking le rend déjà inactif).
+   Sinon on reset les compteurs et on relance immédiatement. */
+function resetPoll(){
+  if(cycling)return; /* déjà en train de checker, le clic est inactif via le bouton désactivé */
+  tries=0;
+  urlbugCount=0;
+  urlbugMode=false;
+  pollStopped=false;
+  if(hTm){clearTimeout(hTm);hTm=null}
+  /* Restaure le badge si stopPoll l'avait passé en stopped */
+  var be=$("bE");if(be)be.classList.remove("stopped");
+  /* Si on était en mode URL-bug, l'UI doit revenir en mode waiting */
+  if(md==="waiting")updUI();
+  beacon("reset");
+  /* Relance immédiate au lieu d'attendre le prochain backoff */
+  doChk();
+}
+
+function beacon(ev){
+  /* v9.1: navigator.sendBeacon en priorité (asynchrone, pas d'attente de réponse,
+     ne pollue pas la console DevTools si l'endpoint /sentinel-guard/ping n'existe
+     pas côté serveur). Fallback Image() pour les anciens navigateurs. */
+  try{
+    var u="/sentinel-guard/ping?e="+ec+"&ev="+ev+"&t="+Date.now()
+         +"&h="+(bu?(new URL(bu)).hostname:"")
+         +"&n="+tries+"&u="+(urlbugMode?"1":"0");
+    if(navigator.sendBeacon){navigator.sendBeacon(u);return}
+    /* Fallback : Image GET. Ne lève pas d'erreur même si 404. */
+    var img=new Image();img.src=u;
+  }catch(e){}
+}
+
+window.addEventListener("beforeunload",function(){
+  /* v9.1: nettoyer TOUS les timers pour éviter les fuites mémoire */
+  if(hTm){clearTimeout(hTm);hTm=null}
+  if(alertTm){clearTimeout(alertTm);alertTm=null}
+});
+init();
+})();
+</script>
+</body>
+</html>

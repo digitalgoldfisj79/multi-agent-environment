@@ -1,0 +1,21 @@
+{
+ "url": "https://brema.suub.uni-bremen.de/robots.txt",
+ "final_url": "https://brema.suub.uni-bremen.de/robots.txt",
+ "status": 200,
+ "headers": {
+  "Date": "Tue, 01 Dec 2026 19:43:59 GMT",
+  "Content-Type": "text/plain;charset=utf-8",
+  "Transfer-Encoding": "chunked",
+  "Connection": "keep-alive",
+  "Vary": "Accept-Encoding",
+  "User-Agent": "ProjectRouge-research-harvest/0.1 (academic manuscript-illustration study; conservative rate)",
+  "Referer": "",
+  "Server": "VLS/2506",
+  "Set-Cookie": "session_id=48cc5e61fa441974f3f253d6bd6262218d7d7528; Path=/; SameSite=Lax; secure",
+  "Content-Encoding": "gzip",
+  "alt-svc": "h3=\":443\"; ma=86400;"
+ },
+ "retrieved": "2026-12-01T19:43:59+00:00",
+ "sha256": "a1e1de021b305e26e79b1f4861417ac8f5334611312e20751cd51ab882fd309f",
+ "bytes": 130484
+}

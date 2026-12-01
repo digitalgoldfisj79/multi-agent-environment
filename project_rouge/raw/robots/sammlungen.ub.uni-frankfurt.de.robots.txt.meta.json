@@ -1,0 +1,20 @@
+{
+ "url": "https://sammlungen.ub.uni-frankfurt.de/robots.txt",
+ "final_url": "https://sammlungen.ub.uni-frankfurt.de/robots.txt",
+ "status": 200,
+ "headers": {
+  "Date": "Tue, 01 Dec 2026 19:28:50 GMT",
+  "Content-Type": "text/plain;charset=utf-8",
+  "Transfer-Encoding": "chunked",
+  "Connection": "keep-alive",
+  "Server": "nginx/1.26.3",
+  "Vary": "Accept-Encoding",
+  "User-Agent": "ProjectRouge-research-harvest/0.1 (academic manuscript-illustration study; conservative rate)",
+  "Set-Cookie": "session_id=954f3ac47a255299d5ffbbc470efc6225ab146eb; Path=/; SameSite=Lax; secure",
+  "Content-Encoding": "gzip",
+  "alt-svc": "h3=\":443\"; ma=86400;"
+ },
+ "retrieved": "2026-12-01T19:28:51+00:00",
+ "sha256": "989fd21216c55fc2d4fa9a5b17c7cd6e5b666f5f489c35893272efcac24f08b4",
+ "bytes": 2612810
+}

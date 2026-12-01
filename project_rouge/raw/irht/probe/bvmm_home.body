@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>
+        ARCA    </title>
+    <meta name="keywords" content="base, données, manuscrits, manuscripts, reproductions, cnrs, irht, arca, digitization, numérisation" />
+    <meta name="description" content="Arca, accueil">
+        <!-- Matomo -->
+<script>
+    var _paq = _paq || [];
+    <!-- CODE CNIL OBLIGATOIRE -->
+    _paq.push([function() {
+        var self = this;
+        function getOriginalVisitorCookieTimeout() {
+            var now = new Date(),
+                nowTs = Math.round(now.getTime() / 1000),
+                visitorInfo = self.getVisitorInfo();
+            var createTs = parseInt(visitorInfo[2]);
+            var cookieTimeout = 33696000; // 13 mois en secondes
+            var originalTimeout = createTs + cookieTimeout - nowTs;
+            return originalTimeout;
+        }
+        this.setVisitorCookieTimeout( getOriginalVisitorCookieTimeout() );
+    }]);
+    <!-- FIN DU CODE CNIL -->
+
+    _paq.push(['trackPageView']);
+    _paq.push(['enableLinkTracking']);
+    (function() {
+        var u="//analytics.irht.cnrs.fr/";
+        _paq.push(['setTrackerUrl', u+'motoma.php']);
+        _paq.push(['setSiteId', '42']);
+        var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+        g.async=true; g.src=u+'motoma.js'; s.parentNode.insertBefore(g,s);
+    })();
+</script>
+<!-- End Matomo Code -->
+</head>
+<meta name="viewport"
+    content="width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=no, shrink-to-fit=no">
+<meta name="apple-mobile-web-app-capable" content="yes" />
+
+<link rel="stylesheet" href="/build/app.0b38a085.css">
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/universalviewer@4.0.0/dist/uv.css"
+    />
+
+<body class="home">
+
+
+    <header class="page-header">
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container">
+            <div class="navbar-brand">
+                <a href="/"><img src="/build/theme/images/logo-arca-elargi.svg" alt="ARCA" style="width: 90.8px;" /></a>
+                <div class="navbar-brand-text">Bibliothèque<br/>numérique de l'IRHT</div>
+                <a href="https://www.irht.cnrs.fr"><img src="/build/theme/images/irht_logo-sans-texte.svg" alt="IRHT" class="logo-irht" /></a>
+            </div>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav">
+                <li class="nav-item">
+                <form method="get" action="/search#collapseSearchResults">
+                	<input type="hidden" name="search[type]" value="manuscripts"/>
+                	<a class="nav-link">Recherche libre&nbsp;&nbsp; <input autocomplete="off" name="search[input]"/></a>
+                </form>
+                </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/search/guided">Recherche guidée</a>
+                    </li>
+                    <!-- li class="nav-item">
+                        <a class="nav-link disabled" href="#">Recherche avancée</a>
+                    </li-->
+                    <li class="nav-item">
+                        <!-- Button trigger modal -->
+                                                    <a alt="Se connecter" href="#" class="nav-link nav-link-user" aria-expanded="false" aria-controls="exampleModal" data-bs-toggle="modal" data-bs-target="#exampleModal"></a>
+                       	
+                        <!-- Modal -->
+                        <div role="dialog" class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                            <div class="modal-dialog">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title" id="exampleModalLabel">Connexion</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                    </div>
+                                    <form action="/login" method="post">
+                                        <div class="modal-body">
+                                                <div class="clearfix mb-3">
+                                                    <label for="inputUsername" class="visually-hidden">Nom d'utilisateur</label>
+                                                    <input type="text" class="form-control" name="_username" id="inputUsername" placeholder="Login" value="" autocomplete="username" required autofocus>
+                                                    <label for="inputPassword" class="visually-hidden">Mot de passe</label>
+                                                    <input type="password" class="form-control" name="_password" id="inputPassword" placeholder="Mot de passe" autocomplete="current-password" required>
+                                                </div>
+                                                <div class="form-check">
+                                                    <label class="form-check-label" for="rememberme">
+                                                        <input type="checkbox" class="form-check-input" id="rememberme">
+                                                        Se souvenir de moi
+                                                        <span class="checkmark"></span>
+                                                    </label>
+                                                </div>
+                                                <input type="hidden" name="_target_path" value="/"/>
+                                                <input type="hidden" name="_csrf_token" value="d79fb7f26af5.61l67x6CCigl9HW_86ss9IIpJarca9xHNmSFtrDyhkA.qS8Oply2Tn1Uxjjmw4YYjLNDEZyMI7QCW1H9zImdsQi5CDmVLst6QWyQHg" />
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="submit" class="btn btn-primary">Se connecter</button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+    
+    <div id="container" class="container">
+        <div class="row justify-content-between">
+            <div class="col-md-4 carrousel-text">
+                <h1>ARCA</h1>
+                <p>Bibliothèque numérique de l’IRHT, répertoire des cotes de manuscrits, incunables et livres anciens conservés dans les bibliothèques du monde entier.</p>
+                <p><a href="/more" class="btn btn-primary">En savoir plus</a></p>
+            </div>
+
+            <div class="col-md-7">
+                <div id="carouselHome" class="carousel carousel-arca slide" data-bs-ride="carousel">
+                    <div class="carousel-inner">
+                                        <div class="carousel-item active">
+                            <a target="_blank" href="https://arca.irht.cnrs.fr/iiif/15838/canvas/canvas-1399908/view"><img src="/media/manuscrits/BourgesMuseeBerry-1924-41_15.jpg" class="carousel-image" alt="" title="Bourges, Musée du Berry, inv. 1924.4.1, f. 15">
+                            </a>
+                        </div>
+                                        <div class="carousel-item ">
+                            <a target="_blank" href="https://arca.irht.cnrs.fr/iiif/16058/canvas/canvas-1403629/view"><img src="/media/manuscrits/Chantilly-Musée Condé-282-491-209v.jpg" class="carousel-image" alt="" title="Chantilly, Bibliothèque et archives du château, 0282 (0491), f. 209v">
+                            </a>
+                        </div>
+                                        <div class="carousel-item ">
+                            <a target="_blank" href="https://arca.irht.cnrs.fr/iiif/11960/canvas/canvas-1321859/view"><img src="/media/manuscrits/Boulogne-sur-Mer, Bibl. mun, ms. 85, f. 235v.jpg" class="carousel-image" alt="" title="Boulogne-sur-Mer, Bibliothèque des Annonciades (Bibliothèque municipale), 85, f. 235">
+                            </a>
+                        </div>
+                                        <div class="carousel-item ">
+                            <a target="_blank" href="https://arca.irht.cnrs.fr/iiif/16010/canvas/canvas-1402752/view "><img src="/media/manuscrits/Toulouse-BM815-18v.jpg" class="carousel-image" alt="" title="Toulouse, Bibliothèque d’Étude et du Patrimoine (Bibliothèque municipale), 0815, f. 18v">
+                            </a>
+                        </div>
+                                        <div class="carousel-item ">
+                            <a target="_blank" href="https://arca.irht.cnrs.fr/iiif/13321/canvas/canvas-1355433/view"><img src="/media/manuscrits/Paris_Sainte-Geneviève_1028-395.jpg" class="carousel-image" alt="" title="Paris, Bibliothèque Sainte-Geneviève, 1028, f. 395">
+                            </a>
+                        </div>
+                                        <div class="carousel-item ">
+                            <a target="_blank" href="https://arca.irht.cnrs.fr/iiif/15299/canvas/canvas-1391155/view"><img src="/media/manuscrits/Amiens, Bibliothèque municipale, manuscrit 399, feuillet 241.jpg" class="carousel-image" alt="" title="Amiens, Bibliothèque Louis Aragon (Bibliothèque municipale), 399, f. 241">
+                            </a>
+                        </div>
+                                        <div class="carousel-item ">
+                            <a target="_blank" href="https://arca.irht.cnrs.fr/iiif/24524/canvas/canvas-2498301/view"><img src="/media/manuscrits/Alençon, BM 11, f.1.jpg" class="carousel-image" alt="" title="Alençon, Médiathèque de la communauté urbaine d&#039;Alençon (Bibliothèque municipale), 11, f. 11">
+                            </a>
+                        </div>
+                                        <div class="carousel-item ">
+                            <a target="_blank" href="https://arca.irht.cnrs.fr/iiif/13827/canvas/canvas-1369673/view"><img src="/media/manuscrits/ParisMazarine-166-105.jpg" class="carousel-image" alt="" title="France, Paris, Bibliothèque Mazarine, 166, f. 105">
+                            </a>
+                        </div>
+                                        <div class="carousel-item ">
+                            <a target="_blank" href=""><img src="/media/manuscrits/Chantilly_MuseeConde-Ms827_reduit.jpg" class="carousel-image" alt="" title="Chantilly, Bibliothèque et archives du château, 0827 (1798)">
+                            </a>
+                        </div>
+                                        <div class="carousel-item ">
+                            <a target="_blank" href="https://arca.irht.cnrs.fr/iiif/15940/canvas/canvas-1401220/view"><img src="/media/manuscrits/Geoffroi de La Tour Landri enseignant ses filles (Chantilly, Musée Condé, 293 (726), f. 3)..jpg" class="carousel-image" alt="" title="Chantilly, Bibliothèque et archives du château, 0293 (726), f. 3">
+                            </a>
+                        </div>
+                                        <div class="carousel-item ">
+                            <a target="_blank" href="https://arca.irht.cnrs.fr/iiif/8216/canvas/canvas-1265601/view"><img src="/media/manuscrits/Jeune homme aux fleurs, Châteauroux, BM, ms. 2 (B. 252), f. 2v.jpg" class="carousel-image" alt="" title="Châteauroux, Médiathèque Équinoxe (Bibliothèque municipale), 02 (B. 252), f. 2v">
+                            </a>
+                        </div>
+                                        </div>
+                    <div class="carousel-control-container">
+                        <button class="carousel-control-prev" type="button" data-bs-target="#carouselHome" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#carouselHome" data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-12 col-md-10">
+                <ul class="nav nav-tabs-home">
+                    <li class="nav-item">
+                        <a class="nav-link active" id="btnFormRechercheLibre" data-bs-toggle="collapse" href="#collapseFormRechercheLibre" role="button" aria-expanded="true" aria-controls="collapseFormRechercheLibre">Recherche libre</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link " id="btnFormParCote" data-bs-toggle="collapse" href="#collapseFormParCote" role="button" aria-expanded="false" aria-controls="collapseFormParCote">Recherche par cote</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-12 col-md-10">
+                <div class="collapse multi-collapse show" id="collapseFormRechercheLibre">
+                    <form name="search" method="get" action="/search" id="search">
+                        <div class="clearfix mb-3 separator">
+                            <input type="text" id="search_input" name="search[input]" required="required" class="form-control free-search" placeholder="Recherche par manuscrit, par établissement" autocomplete="off" autofocus="autofocus" />
+                            <select id="search_type" name="search[type]" class="form-select free-select"><option value="manuscripts">Manuscrits</option><option value="repositories">Etablissements</option></select>
+                            <button type="submit" id="search_btnSearch" name="search[btnSearch]" class="btn-search" data-bs-toggle="collapse" href="#collapseSearchResults" role="button" title="Lancer la recherche" aria-expanded="false" aria-controls="collapseSearchResults"></button>
+                            
+                        </div>
+                        <div class="form-check">
+                            <label class="form-check-label" for="search_reproductionsOnly">    
+                                <input type="checkbox" id="search_reproductionsOnly" name="search[reproductionsOnly]" class="form-check-input" value="1" />
+                                Dispose d'une reproduction
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="form-check">
+                            <label class="form-check-label" for="search_viewsOnly">
+                                <input type="checkbox" id="search_viewsOnly" name="search[viewsOnly]" class="form-check-input" value="1" />
+                                Numérisation en ligne
+                                <span class="checkmark"></span>
+                            </label>
+                        </div>
+                    </form>
+                </div>
+                <div class="collapse multi-collapse " id="collapseFormParCote">
+                    <form name="search_by_shelfmark" method="get" action="/searchByShelfmark" id="search_by_shelfmark">
+                        <div class="form-group autoComplete_wrapper">
+                            <label for="search_by_shelfmark_country" class="form-label">Pays</label>
+                            <input type="text" id="search_by_shelfmark_country" name="search_by_shelfmark[country]" class="form-control autocomplete" list="datalistCountries" data-list="#datalistCountries" data-href="/autocomplete/countries" data-refresh="search_by_shelfmark_city" autocomplete="off" />
+                            <datalist id="datalistCountries">
+                            </datalist>
+                        </div>
+                        <div class="form-group autoComplete_wrapper">
+                            <label for="search_by_shelfmark_city" class="form-label">Ville</label>
+                            <input type="text" id="search_by_shelfmark_city" name="search_by_shelfmark[city]" class="form-control autocomplete" data-list="#datalistCities" list="datalistCities" data-parent-field="country" data-parent-id="search_by_shelfmark_country" data-href="/autocomplete/cities" data-refresh="search_by_shelfmark_repository" autocomplete="off" />
+                            <datalist id="datalistCities">
+                            </datalist>
+                        </div>
+                        <div class="form-group autoComplete_wrapper">
+                            <label for="search_by_shelfmark_repository" class="form-label">Établissement</label>
+                            <input type="text" id="search_by_shelfmark_repository" name="search_by_shelfmark[repository]" class="form-control autocomplete" disabled="disabled" aria-disabled="true" list="datalistRepositories" data-list="#datalistRepositories" data-parent-field="city" data-parent-id="search_by_shelfmark_city" data-href="/autocomplete/repositories" data-refresh="search_by_shelfmark_collection" autocomplete="off" />
+                            <datalist id="datalistRepositories">
+                            </datalist>
+                        </div>
+                        <div class="form-group autoComplete_wrapper">
+                            <label for="search_by_shelfmark_collection" class="form-label">Fonds</label>
+                            <input type="text" id="search_by_shelfmark_collection" name="search_by_shelfmark[collection]" class="form-control autocomplete" disabled="disabled" aria-disabled="true" list="datalistCollections" data-list="#datalistCollections" data-parent-field="repository" data-parent-id="search_by_shelfmark_repository" data-href="/autocomplete/collections" data-refresh="search_by_shelfmark_shelfmark" autocomplete="off" />
+                            <datalist id="datalistCollections">
+                            </datalist>
+                        </div>
+                        <div class="form-group autoComplete_wrapper">
+                            <label for="search_by_shelfmark_shelfmark" class="form-label">Cote</label>
+                            <input type="text" id="search_by_shelfmark_shelfmark" name="search_by_shelfmark[shelfmark]" class="form-control autocomplete" disabled="disabled" aria-disabled="true" data-list="datalistShelfmarks" data-parent-field="collection" data-parent-id="search_by_shelfmark_collection" data-href="/autocomplete/shelfmarks?limit=0" autocomplete="off" />
+                            <datalist id="datalistShelfmarks">
+                            </datalist>
+                        </div>
+                        <div class="form-group clearfix">
+                            <div class="form-check">
+                                <label class="form-check-label" for="search_by_shelfmark_reproductionsOnly">    
+                                    <input type="checkbox" id="search_by_shelfmark_reproductionsOnly" name="search_by_shelfmark[reproductionsOnly]" class="form-check-input" value="1" />
+                                    Dispose d'une reproduction
+                                    <span class="checkmark"></span>
+                                </label>
+                            </div>
+                            
+                            <div class="form-check">
+                                <label class="form-check-label" for="search_by_shelfmark_viewsOnly">
+                                    <input type="checkbox" id="search_by_shelfmark_viewsOnly" name="search_by_shelfmark[viewsOnly]" class="form-check-input" value="1" />
+                                    Numérisation en ligne
+                                    <span class="checkmark"></span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+						<button type="button" id="search_by_shelfmark_btnInitSearch" name="search_by_shelfmark[btnInitSearch]" class="btn" href="#btnFormParCote" role="button">Réinitialiser</button>
+                            <button type="submit" id="search_by_shelfmark_btnSearch" name="search_by_shelfmark[btnSearch]" class="btn btn-orange" data-bs-toggle="collapse" href="#collapseSearchResults" role="button" aria-expanded="false" aria-controls="collapseSearchResults">Rechercher</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="row justify-content-center collapse show" id="collapseSearchResults">
+                    </div>
+        <div class="row justify-content-center">
+            <div class="spinner-border" role="status" hidden>
+                <span class="visually-hidden">Chargement...</span>
+            </div>
+        </div>
+    </div>
+
+        <div class="container-fluid bg-dark text-white pt-5 pb-5 mt-5">
+        <div class="manuscrits-home mt-2 mb-2">
+                  				                                                                                                                                                                                    <div class="manuscrits-item align-top">
+                    <div class="row">
+                        <div class="col-md-3">
+                                                            <div class="card-img-top-wrapper">
+                                    <a class="manuscrits-item-link" href="/ark:/63955/md24jm21793s">
+                                        <img src="https://iiif.irht.cnrs.fr/iiif/ark:/63955/vgjl67rpp26v/full/150,/0/default.jpg" class="card-img-top" alt="Bibliothèque municipale, Afforty, tome 2">
+                                    </a>
+                                </div>
+                                                    </div>
+                        <div class="col-md-9">
+                            <div class="manuscrits-item-date badge">2026-11-30</div>
+                            <h2 class="manuscrits-item-country"><a href="/ark:/63955/md24jm21793s">France, Senlis</a></h2>
+                            <div class="manuscrits-item-place"><a href="/ark:/63955/md24jm21793s">Bibliothèque municipale, Afforty, tome 2</a></div>
+                            <div class="manuscrits-item-period">18e s. </div>
+                        </div>
+                    </div>
+                </div>
+             				                                                                                                                                                                                    <div class="manuscrits-item align-top">
+                    <div class="row">
+                        <div class="col-md-3">
+                                                            <div class="card-img-top-wrapper">
+                                    <a class="manuscrits-item-link" href="/ark:/63955/md37hq37z96z">
+                                        <img src="https://iiif.irht.cnrs.fr/iiif/ark:/63955/vk8rk3mrwp9u/full/150,/0/default.jpg" class="card-img-top" alt="Bibliothèque municipale, Afforty, tome 1">
+                                    </a>
+                                </div>
+                                                    </div>
+                        <div class="col-md-9">
+                            <div class="manuscrits-item-date badge">2026-11-30</div>
+                            <h2 class="manuscrits-item-country"><a href="/ark:/63955/md37hq37z96z">France, Senlis</a></h2>
+                            <div class="manuscrits-item-place"><a href="/ark:/63955/md37hq37z96z">Bibliothèque municipale, Afforty, tome 1</a></div>
+                            <div class="manuscrits-item-period">18e s. </div>
+                        </div>
+                    </div>
+                </div>
+             				                                                                                                                                                                                    <div class="manuscrits-item align-top">
+                    <div class="row">
+                        <div class="col-md-3">
+                                                            <div class="card-img-top-wrapper">
+                                    <a class="manuscrits-item-link" href="/ark:/63955/md84mk61v96v">
+                                        <img src="https://iiif.irht.cnrs.fr/iiif/ark:/63955/vkvldd34jkrc/full/150,/0/default.jpg" class="card-img-top" alt="Collection particulière, CP 322">
+                                    </a>
+                                </div>
+                                                    </div>
+                        <div class="col-md-9">
+                            <div class="manuscrits-item-date badge">2026-11-30</div>
+                            <h2 class="manuscrits-item-country"><a href="/ark:/63955/md84mk61v96v">s.l., s.l.</a></h2>
+                            <div class="manuscrits-item-place"><a href="/ark:/63955/md84mk61v96v">Collection particulière, CP 322</a></div>
+                            <div class="manuscrits-item-period">13e s. (1282) </div>
+                        </div>
+                    </div>
+                </div>
+             				                                                                                                                                                                                    <div class="manuscrits-item align-top">
+                    <div class="row">
+                        <div class="col-md-3">
+                                                            <div class="card-img-top-wrapper">
+                                    <a class="manuscrits-item-link" href="/ark:/63955/md92g732gk53">
+                                        <img src="https://iiif.irht.cnrs.fr/iiif/ark:/63955/vxh0pd0mzhuv/full/200,/0/default.jpg" class="card-img-top" alt="Médiathèque Voyelles, 52">
+                                    </a>
+                                </div>
+                                                    </div>
+                        <div class="col-md-9">
+                            <div class="manuscrits-item-date badge">2026-11-24</div>
+                            <h2 class="manuscrits-item-country"><a href="/ark:/63955/md92g732gk53">France, Charleville-Mézières</a></h2>
+                            <div class="manuscrits-item-place"><a href="/ark:/63955/md92g732gk53">Médiathèque Voyelles, 52</a></div>
+                            <div class="manuscrits-item-period">15e s. </div>
+                        </div>
+                    </div>
+                </div>
+             				                                                                                                                                                                                    <div class="manuscrits-item align-top">
+                    <div class="row">
+                        <div class="col-md-3">
+                                                            <div class="card-img-top-wrapper">
+                                    <a class="manuscrits-item-link" href="/ark:/63955/md86b2774486">
+                                        <img src="https://iiif.irht.cnrs.fr/iiif/ark:/63955/vr6hz8z167pg/full/200,/0/default.jpg" class="card-img-top" alt="Médiathèque Voyelles, 51">
+                                    </a>
+                                </div>
+                                                    </div>
+                        <div class="col-md-9">
+                            <div class="manuscrits-item-date badge">2026-11-24</div>
+                            <h2 class="manuscrits-item-country"><a href="/ark:/63955/md86b2774486">France, Charleville-Mézières</a></h2>
+                            <div class="manuscrits-item-place"><a href="/ark:/63955/md86b2774486">Médiathèque Voyelles, 51</a></div>
+                            <div class="manuscrits-item-period">12e s. (milieu) </div>
+                        </div>
+                    </div>
+                </div>
+             				                                                                                                                                                                                    <div class="manuscrits-item align-top">
+                    <div class="row">
+                        <div class="col-md-3">
+                                                            <div class="card-img-top-wrapper">
+                                    <a class="manuscrits-item-link" href="/ark:/63955/mvqhknvfyn2h">
+                                        <img src="https://iiif.irht.cnrs.fr/iiif/ark:/63955/vwe0o3a61i9c/full/150,/0/default.jpg" class="card-img-top" alt="Abbaye de Saint-Maurice, AASM CHN 64-1-8">
+                                    </a>
+                                </div>
+                                                    </div>
+                        <div class="col-md-9">
+                            <div class="manuscrits-item-date badge">2026-11-24</div>
+                            <h2 class="manuscrits-item-country"><a href="/ark:/63955/mvqhknvfyn2h">Suisse, Saint-Maurice</a></h2>
+                            <div class="manuscrits-item-place"><a href="/ark:/63955/mvqhknvfyn2h">Abbaye de Saint-Maurice, AASM CHN 64-1-8</a></div>
+                            <div class="manuscrits-item-period">8e s. </div>
+                        </div>
+                    </div>
+                </div>
+             				                                                                                                                                                                                    <div class="manuscrits-item align-top">
+                    <div class="row">
+                        <div class="col-md-3">
+                                                            <div class="card-img-top-wrapper">
+                                    <a class="manuscrits-item-link" href="/ark:/63955/me7c6t60kfsn">
+                                        <img src="https://iiif.irht.cnrs.fr/iiif/ark:/63955/viwfw4opq3tf/full/150,/0/default.jpg" class="card-img-top" alt="Abbaye de Saint-Maurice, AASM CHN 64-1-7">
+                                    </a>
+                                </div>
+                                                    </div>
+                        <div class="col-md-9">
+                            <div class="manuscrits-item-date badge">2026-11-24</div>
+                            <h2 class="manuscrits-item-country"><a href="/ark:/63955/me7c6t60kfsn">Suisse, Saint-Maurice</a></h2>
+                            <div class="manuscrits-item-place"><a href="/ark:/63955/me7c6t60kfsn">Abbaye de Saint-Maurice, AASM CHN 64-1-7</a></div>
+                            <div class="manuscrits-item-period">7e s.-8e s. </div>
+                        </div>
+                    </div>
+                </div>
+             				                                                                                                                                                                                    <div class="manuscrits-item align-top">
+                    <div class="row">
+                        <div class="col-md-3">
+                                                            <div class="card-img-top-wrapper">
+                                    <a class="manuscrits-item-link" href="/ark:/63955/mlxkdd2ev5lf">
+                                        <img src="https://iiif.irht.cnrs.fr/iiif/ark:/63955/vduwyl2yw57c/full/150,/0/default.jpg" class="card-img-top" alt="Abbaye de Saint-Maurice, AASM CHN 64-1-6">
+                                    </a>
+                                </div>
+                                                    </div>
+                        <div class="col-md-9">
+                            <div class="manuscrits-item-date badge">2026-11-24</div>
+                            <h2 class="manuscrits-item-country"><a href="/ark:/63955/mlxkdd2ev5lf">Suisse, Saint-Maurice</a></h2>
+                            <div class="manuscrits-item-place"><a href="/ark:/63955/mlxkdd2ev5lf">Abbaye de Saint-Maurice, AASM CHN 64-1-6</a></div>
+                            <div class="manuscrits-item-period">7e s.-8e s. </div>
+                        </div>
+                    </div>
+                </div>
+             				                                                                                                                                                                                    <div class="manuscrits-item align-top">
+                    <div class="row">
+                        <div class="col-md-3">
+                                                            <div class="card-img-top-wrapper">
+                                    <a class="manuscrits-item-link" href="/ark:/63955/m7u3yw59x9uy">
+                                        <img src="https://iiif.irht.cnrs.fr/iiif/ark:/63955/vy48khwje3c6/full/150,/0/default.jpg" class="card-img-top" alt="Abbaye de Saint-Maurice, AASM CHN 64-1-5">
+                                    </a>
+                                </div>
+                                                    </div>
+                        <div class="col-md-9">
+                            <div class="manuscrits-item-date badge">2026-11-24</div>
+                            <h2 class="manuscrits-item-country"><a href="/ark:/63955/m7u3yw59x9uy">Suisse, Saint-Maurice</a></h2>
+                            <div class="manuscrits-item-place"><a href="/ark:/63955/m7u3yw59x9uy">Abbaye de Saint-Maurice, AASM CHN 64-1-5</a></div>
+                            <div class="manuscrits-item-period">7e s. </div>
+                        </div>
+                    </div>
+                </div>
+             				                                                                                                                                                                                    <div class="manuscrits-item align-top">
+                    <div class="row">
+                        <div class="col-md-3">
+                                                            <div class="card-img-top-wrapper">
+                                    <a class="manuscrits-item-link" href="/ark:/63955/m2lx4jtklek1">
+                                        <img src="https://iiif.irht.cnrs.fr/iiif/ark:/63955/vw7g5tlgxrlk/full/150,/0/default.jpg" class="card-img-top" alt="Abbaye de Saint-Maurice, AASM CHN 64-1-4">
+                                    </a>
+                                </div>
+                                                    </div>
+                        <div class="col-md-9">
+                            <div class="manuscrits-item-date badge">2026-11-24</div>
+                            <h2 class="manuscrits-item-country"><a href="/ark:/63955/m2lx4jtklek1">Suisse, Saint-Maurice</a></h2>
+                            <div class="manuscrits-item-place"><a href="/ark:/63955/m2lx4jtklek1">Abbaye de Saint-Maurice, AASM CHN 64-1-4</a></div>
+                            <div class="manuscrits-item-period">7e s. </div>
+                        </div>
+                    </div>
+                </div>
+                    </div>
+    </div>
+            <div>
+    </div>
+
+
+    <footer class="footer footer-no-contact bg-dark">
+    <div class="container">
+        <a href="https://www.irht.cnrs.fr/fr/contactez-nous" class="btn btn-white">Contact</a>
+        <a href="https://www.irht.cnrs.fr/fr/commander-des-reproductions" class="btn btn-white">Commandes</a>
+        <a href="/mentions_legales">Mentions légales</a>
+        <a href="https://api.irht.cnrs.fr">API</a>
+        <div class="partners">
+            <a href="https://www.cnrs.fr"><img src="/build/theme/images/logo-cnrs-footer.svg" alt="CNRS" /></a>
+            <a href="https://www.irht.cnrs.fr"><img src="/build/theme/images/logo-irht-footer.svg" alt="IRHT" /></a>
+            <a href="https://www.campus-condorcet.fr"><img src="/build/theme/images/logo-campus-condorcet-footer.svg" alt="Campus Condorcet" /></a>
+        </div>
+    </div>
+</footer>    
+    <script src="/build/runtime.61b7efef.js" defer></script><script src="/build/933.2384efff.js" defer></script><script src="/build/app.b66ad1af.js" defer></script>
+<script src="/build/505.838b4ecc.js" defer></script><script src="/build/301.1fcd01b1.js" defer></script><script src="/build/ihm.5b9b6478.js" defer></script>
+<script
+      type="application/javascript"
+      src="https://cdn.jsdelivr.net/npm/universalviewer@4.0.0/dist/umd/UV.js"
+    ></script>
+    
+    </body>
+
+</html>

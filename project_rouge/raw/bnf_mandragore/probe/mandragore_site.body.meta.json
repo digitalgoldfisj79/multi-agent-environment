@@ -1,0 +1,21 @@
+{
+ "url": "https://mandragore.bnf.fr/",
+ "final_url": "https://mandragore.bnf.fr/",
+ "status": 200,
+ "headers": {
+  "Date": "Tue, 01 Dec 2026 18:43:48 GMT",
+  "Server": "Apache",
+  "X-Frame-Options": "SAMEORIGIN",
+  "X-Content-Type-Options": "nosniff",
+  "Content-Type": "text/html;charset=UTF-8",
+  "Content-Language": "fr-FR",
+  "Vary": "Accept-Encoding,User-Agent",
+  "Content-Encoding": "gzip",
+  "Keep-Alive": "timeout=5, max=500",
+  "Connection": "Keep-Alive",
+  "Transfer-Encoding": "chunked"
+ },
+ "retrieved": "2026-12-01T18:43:48+00:00",
+ "sha256": "d7a0577c54c653d3b62f62a407b71bba1d6674f7d41cd4ada0982c34970759a6",
+ "bytes": 48149
+}

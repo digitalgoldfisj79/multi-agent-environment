@@ -1,0 +1,13 @@
+{
+ "url": "https://github.com/bodleian/medieval-mss",
+ "final_url": "https://github.com/bodleian/medieval-mss",
+ "status": 403,
+ "headers": {
+  "Content-Type": "application/json; charset=utf-8",
+  "Content-Length": "378",
+  "Connection": "close"
+ },
+ "retrieved": "2026-12-01T18:44:07+00:00",
+ "sha256": "b3e03aaaff81d68730d67392a135ac3fdfdf022880c66632ab188d2fe084cda3",
+ "bytes": 378
+}

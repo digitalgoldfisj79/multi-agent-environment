@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="de">
+	<head>
+		<title>Elektronische Dienste der Stadt Nürnberg</title>
+		<meta charset="UTF-8"/>
+		<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+		<link rel="stylesheet" type="text/css" href="/_errorshtml/layout/style.css"/>
+		<link rel="icon" type="image/x-icon" href="/_errorshtml/layout/favicon.ico"/>
+	</head>
+	<body>
+		<div id="page">
+			<a href="https://www.nuernberg.de/" target="_blank" id="logo" title="Zur Website der Stadt Nürnberg" aria-label="Logo der Stadt Nürnberg"></a>
+			<div id="header">
+				<p>Elektronische Dienste der Stadt Nürnberg</p>
+			</div>
+			<div id="center">
+				<h1>Nicht gefunden (404)</h1>
+				<p id="message">Der Link, dem Sie gefolgt sind (oder die direkt von Ihnen eingegebene URL) führte auf eine Seite, die nicht existiert.</p>
+			</div>
+			<div id="footer">
+				<p>Copyright © Stadt Nürnberg</p>
+			</div>
+		</div>
+	</body>
+</html>

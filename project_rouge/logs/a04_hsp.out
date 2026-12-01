@@ -1,0 +1,13 @@
+2026-12-01T18:55:50+00:00 hsp illuminated: start 0/15509
+2026-12-01T18:56:09+00:00 hsp illuminated: start 2000/15509
+2026-12-01T18:56:29+00:00 hsp illuminated: start 4000/15509
+2026-12-01T18:56:49+00:00 hsp illuminated: start 6000/15509
+2026-12-01T18:57:09+00:00 hsp illuminated: start 8000/15509
+2026-12-01T18:57:29+00:00 hsp illuminated: start 10000/15509
+2026-12-01T18:57:50+00:00 hsp illuminated: start 12000/15509
+2026-12-01T18:58:10+00:00 hsp illuminated: start 14000/15509
+2026-12-01T18:58:25+00:00 hsp illuminated: DONE numFound=15509 pages=156 rows=15509 unique=15509
+2026-12-01T18:58:26+00:00 hsp illuminated_iiif: start 0/5918
+2026-12-01T18:58:46+00:00 hsp illuminated_iiif: start 2000/5918
+2026-12-01T18:59:06+00:00 hsp illuminated_iiif: start 4000/5918
+2026-12-01T18:59:25+00:00 hsp illuminated_iiif: DONE numFound=5918 pages=60 rows=5918 unique=5918

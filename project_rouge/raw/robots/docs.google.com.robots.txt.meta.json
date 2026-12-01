@@ -1,0 +1,29 @@
+{
+ "url": "https://docs.google.com/robots.txt",
+ "final_url": "https://docs.google.com/robots.txt",
+ "status": 200,
+ "headers": {
+  "Content-Type": "text/plain; charset=utf-8",
+  "Cache-Control": "no-cache, no-store, max-age=0, must-revalidate",
+  "Pragma": "no-cache",
+  "Expires": "Mon, 01 Jan 1990 00:00:00 GMT",
+  "Date": "Tue, 01 Dec 2026 19:00:53 GMT",
+  "P3P": "CP=\"This is not a P3P policy! See g.co/p3phelp for more info.\"",
+  "Strict-Transport-Security": "max-age=31536000",
+  "Cross-Origin-Resource-Policy": "cross-origin",
+  "Accept-CH": "Sec-CH-UA-Arch, Sec-CH-UA-Bitness, Sec-CH-UA-Full-Version, Sec-CH-UA-Full-Version-List, Sec-CH-UA-Model, Sec-CH-UA-WoW64, Sec-CH-UA-Form-Factors, Sec-CH-UA-Platform, Sec-CH-UA-Platform-Version",
+  "Permissions-Policy": "ch-ua-arch=*, ch-ua-bitness=*, ch-ua-full-version=*, ch-ua-full-version-list=*, ch-ua-model=*, ch-ua-wow64=*, ch-ua-form-factors=*, ch-ua-platform=*, ch-ua-platform-version=*",
+  "Content-Security-Policy": "require-trusted-types-for 'script';report-uri /_/DriveHomeRedirect/cspreport, script-src 'report-sample' 'nonce-2-5Nw8-Fcc6BjoqQG8faSg' 'unsafe-inline';object-src 'none';base-uri 'self';report-uri /_/DriveHomeRedirect/cspreport;worker-src 'self'",
+  "Cross-Origin-Opener-Policy": "same-origin",
+  "Content-Encoding": "gzip",
+  "Server": "ESF",
+  "X-XSS-Protection": "0",
+  "X-Frame-Options": "SAMEORIGIN",
+  "X-Content-Type-Options": "nosniff",
+  "Set-Cookie": "NID=Cs8BCAESgQEBM9Agl4NuJSffQ17v2G6ghkiOtuQUHgUDN4gmgWH1rT0yQjzP0-8gpN0a5lErwjLNsdv9Ol3jfZZ2OpWMI2EdwykQXy8p1yrw0mdFr2jeYImBqt614q0JCYAoU0U2rRPFvhFFTrgh7M_3kwiTwjMXRLY9azc7iMRPfo_24et3yMIoATJFAXBKQs_eef30EFUqvYPtAu8mOZhx1R4dM42wNHKqUB3A2fExjv-hrjWOxrDeaJR4NbHjDAHiP5Yz3vZNsK-cBmLCzJ0D; expires=Wed, 02-Jun-2027 19:00:53 GMT; path=/; domain=.google.com; HttpOnly",
+  "Transfer-Encoding": "chunked"
+ },
+ "retrieved": "2026-12-01T19:00:53+00:00",
+ "sha256": "c961ee90a56ffca2483087a7896bc4fc819a29ac0e7f0f8bba17df8a5da47a37",
+ "bytes": 597
+}

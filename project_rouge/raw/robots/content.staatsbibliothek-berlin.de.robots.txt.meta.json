@@ -1,0 +1,24 @@
+{
+ "url": "https://content.staatsbibliothek-berlin.de/robots.txt",
+ "final_url": "https://content.staatsbibliothek-berlin.de/robots.txt",
+ "status": 200,
+ "headers": {
+  "Server": "nginx",
+  "Date": "Tue, 01 Dec 2026 19:33:19 GMT",
+  "Content-Type": "text/plain",
+  "Last-Modified": "Thu, 05 Nov 2026 14:07:25 GMT",
+  "Transfer-Encoding": "chunked",
+  "Connection": "keep-alive",
+  "Vary": "Accept-Encoding",
+  "ETag": "W/\"6aec8d9d-1a\"",
+  "Strict-Transport-Security": "max-age=63072000",
+  "X-Frame-Options": "SAMEORIGIN",
+  "X-Content-Type-Options": "nosniff",
+  "X-XSS-Protection": "1; mode=block",
+  "Content-Security-Policy": "default-src 'self'; img-src 'self'; object-src 'none'",
+  "Content-Encoding": "gzip"
+ },
+ "retrieved": "2026-12-01T19:33:19+00:00",
+ "sha256": "331ea9090db0c9f6f597bd9840fd5b171830f6e0b3ba1cb24dfa91f0c95aedc1",
+ "bytes": 26
+}

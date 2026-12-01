@@ -1,0 +1,23 @@
+{
+ "url": "https://iiif.bodleian.ox.ac.uk/iiif/manifest/e32a277e-91e2-4a6d-8ba6-cc4bad230410.json",
+ "final_url": "https://iiif.bodleian.ox.ac.uk/iiif/manifest/e32a277e-91e2-4a6d-8ba6-cc4bad230410.json",
+ "status": 200,
+ "headers": {
+  "Server": "nginx/1.30.2",
+  "Date": "Tue, 01 Dec 2026 18:44:09 GMT",
+  "Content-Type": "application/json; charset=utf-8",
+  "Content-Length": "7927",
+  "Connection": "keep-alive",
+  "content-encoding": "gzip",
+  "vary": "Accept-Encoding",
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "GET, OPTIONS",
+  "Access-Control-Allow-Headers": "Accept,DNT,User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Range",
+  "Access-Control-Max-Age": "1728000",
+  "Strict-Transport-Security": "max-age=63072000",
+  "X-Cache-Status": "MISS"
+ },
+ "retrieved": "2026-12-01T18:44:09+00:00",
+ "sha256": "ae5a4359111b9d77b71aeeca85978c021346a2da0f58699dffd546212f79bd9a",
+ "bytes": 74076
+}

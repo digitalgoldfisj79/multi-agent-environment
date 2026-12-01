@@ -1,0 +1,13 @@
+# --- withheld from the PUBLIC repository (rights / blinding); kept in the session folder and sent to the user ---
+pilot/images/
+pilot/blinding/
+raw/eggyk/
+# nested git clones: provenance recorded in docs/bodleian_git_sources.txt (re-clone at those commits)
+raw/bodleian/git/
+# derivable from raw/bnf_mandragore/files/MandragoreEAD.zip
+raw/bnf_mandragore/extracted/
+*.tmp
+*.part
+__pycache__/
+checkpoints/register_eggyk.pkl
+register/local_only/

@@ -1,0 +1,25 @@
+{
+ "url": "https://manus.iccu.sbn.it/",
+ "final_url": "https://manus.iccu.sbn.it/",
+ "status": 200,
+ "headers": {
+  "server": "nginx",
+  "date": "Tue, 01 Dec 2026 18:48:34 GMT",
+  "content-type": "text/html;charset=UTF-8",
+  "transfer-encoding": "chunked",
+  "vary": "Accept-Encoding",
+  "x-content-type-options": "nosniff",
+  "x-frame-options": "SAMEORIGIN",
+  "x-xss-protection": "1",
+  "set-cookie": "JSESSIONID=A613A14E68FF4205877F83704DAF0B79; Path=/; HttpOnly, COOKIE_SUPPORT=true; Max-Age=31536000; Expires=Wed, 01-Dec-2027 18:48:34 GMT; Path=/; HttpOnly, GUEST_LANGUAGE_ID=it_IT; Max-Age=31536000; Expires=Wed, 01-Dec-2027 18:48:34 GMT; Path=/; HttpOnly, SERVERID=lr3; path=/",
+  "expires": "Thu, 01 Jan 1970 00:00:00 GMT",
+  "cache-control": "private, no-cache, no-store, must-revalidate",
+  "pragma": "no-cache",
+  "liferay-portal": "Liferay Community Edition Portal 7.4.1 CE GA2 (Cavanaugh / Build 7401 / June 2, 2021)",
+  "content-encoding": "gzip",
+  "connection": "close"
+ },
+ "retrieved": "2026-12-01T18:48:35+00:00",
+ "sha256": "bd2802f44cede46bbbbbad53f0c8ae7a24e3a9a549dcad1586db8f4d25681251",
+ "bytes": 270134
+}

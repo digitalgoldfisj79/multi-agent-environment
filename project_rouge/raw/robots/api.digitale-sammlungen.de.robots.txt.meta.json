@@ -1,0 +1,16 @@
+{
+ "url": "https://api.digitale-sammlungen.de/robots.txt",
+ "final_url": "https://api.digitale-sammlungen.de/robots.txt",
+ "status": 404,
+ "headers": {
+  "Date": "Tue, 01 Dec 2026 19:29:11 GMT",
+  "Content-Type": "text/html",
+  "Transfer-Encoding": "chunked",
+  "Connection": "keep-alive",
+  "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+  "Content-Encoding": "gzip"
+ },
+ "retrieved": "2026-12-01T19:29:11+00:00",
+ "sha256": "224aff1caffda38a47b724d8786a5e7c3eeef6ba83b465b836aede44a95cd382",
+ "bytes": 105
+}

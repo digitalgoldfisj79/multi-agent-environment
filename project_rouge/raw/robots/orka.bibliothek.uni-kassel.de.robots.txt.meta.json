@@ -1,0 +1,31 @@
+{
+ "url": "https://orka.bibliothek.uni-kassel.de/robots.txt",
+ "final_url": "https://orka.bibliothek.uni-kassel.de/robots.txt",
+ "status": 200,
+ "headers": {
+  "Date": "Tue, 01 Dec 2026 19:43:02 GMT",
+  "Server": "Apache",
+  "Access-Control-Allow-Methods": "GET, OPTIONS",
+  "Access-Control-Max-Age": "600",
+  "Access-Control-Allow-Headers": "Authorization, Content-Type",
+  "Access-Control-Expose-Headers": "Content-Security-Policy, Location",
+  "X-Frame-Options": "DENY",
+  "X-XSS-Protection": "1; mode=block",
+  "X-Content-Type-Options": "nosniff",
+  "Upgrade": "h2,h2c",
+  "Connection": "Upgrade, Keep-Alive",
+  "Last-Modified": "Mon, 20 Oct 2025 11:54:09 GMT",
+  "ETag": "\"1f1-64195bdc34af2-gzip\"",
+  "Accept-Ranges": "bytes",
+  "Vary": "Accept-Encoding",
+  "Content-Encoding": "gzip",
+  "Access-Control-Allow-Origin": "*",
+  "Content-Security-Policy": "frame-ancestors 'self';",
+  "Content-Length": "220",
+  "Keep-Alive": "timeout=5, max=100",
+  "Content-Type": "text/plain"
+ },
+ "retrieved": "2026-12-01T19:43:03+00:00",
+ "sha256": "c2418e5a0dc82177fc3d3b33e95bc5cc83313539a6b0fb3bb4bf70bafe8cdb65",
+ "bytes": 497
+}

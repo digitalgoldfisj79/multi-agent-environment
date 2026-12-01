@@ -1,0 +1,19 @@
+{
+ "url": "https://handschriftenportal.de/robots.txt",
+ "final_url": "https://handschriftenportal.de/robots.txt",
+ "status": 200,
+ "headers": {
+  "Date": "Tue, 01 Dec 2026 19:00:50 GMT",
+  "Server": "Apache/2.4.71 (Debian)",
+  "X-Powered-By": "Express",
+  "Content-Type": "text/plain; charset=utf-8",
+  "Content-Length": "65",
+  "ETag": "W/\"41-HgvmIWtbA/i/8GbK90yTp2HWMOA\"",
+  "Vary": "Accept-Encoding",
+  "Keep-Alive": "timeout=5, max=100",
+  "Connection": "Keep-Alive"
+ },
+ "retrieved": "2026-12-01T19:00:50+00:00",
+ "sha256": "4ca1a48fa13c485f634e88ab4fe46678252ab38a15f0a9b791fd7f1adf39e9d4",
+ "bytes": 65
+}

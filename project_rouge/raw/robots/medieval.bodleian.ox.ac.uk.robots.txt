@@ -1,0 +1,18 @@
+User-agent: archive.org_bot
+Disallow:
+
+User-agent: PiplBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: BLEXBot
+Disallow: /
+
+User-agent: AhrefsBot
+Disallow: /
+
+
+Sitemap: https://medieval.bodleian.ox.ac.uk.bodleian.ox.ac.uk/sitemap.xml
+

@@ -1,0 +1,20 @@
+{
+ "url": "https://medieval.bodleian.ox.ac.uk/robots.txt",
+ "final_url": "https://medieval.bodleian.ox.ac.uk/robots.txt",
+ "status": 200,
+ "headers": {
+  "Server": "nginx/1.30.8",
+  "Date": "Tue, 01 Dec 2026 18:59:58 GMT",
+  "Content-Type": "text/plain; charset=utf-8",
+  "Transfer-Encoding": "chunked",
+  "Connection": "keep-alive",
+  "Content-Encoding": "gzip",
+  "Etag": "W/\"6b004971-fc\"",
+  "Last-Modified": "Fri, 20 Nov 2026 13:21:53 GMT",
+  "Vary": "Accept-Encoding",
+  "Strict-Transport-Security": "max-age=63072000"
+ },
+ "retrieved": "2026-12-01T18:59:58+00:00",
+ "sha256": "06dfd234c15db9543159374e7c9318e1000dcad04ce18b54c5e593efc931f7f7",
+ "bytes": 252
+}

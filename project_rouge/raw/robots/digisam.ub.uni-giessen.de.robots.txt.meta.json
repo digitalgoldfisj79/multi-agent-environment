@@ -1,0 +1,21 @@
+{
+ "url": "https://digisam.ub.uni-giessen.de/robots.txt",
+ "final_url": "https://digisam.ub.uni-giessen.de/robots.txt",
+ "status": 200,
+ "headers": {
+  "Date": "Tue, 01 Dec 2026 19:23:08 GMT",
+  "Content-Type": "text/plain;charset=utf-8",
+  "Transfer-Encoding": "chunked",
+  "Connection": "keep-alive",
+  "Vary": "Accept-Encoding",
+  "User-Agent": "ProjectRouge-research-harvest/0.1 (academic manuscript-illustration study; conservative rate)",
+  "Referer": "",
+  "Server": "VLS/2603",
+  "Set-Cookie": "session_id=58bb65a19908e287d8cf159d0f62bff4a6aadc1e; Path=/; SameSite=Lax; secure",
+  "Content-Encoding": "gzip",
+  "alt-svc": "h3=\":443\"; ma=86400;"
+ },
+ "retrieved": "2026-12-01T19:23:08+00:00",
+ "sha256": "4d9d52c5da35e82bcd45f4da7390cebef07f2ca0c4e0099b183f0c29f2332b06",
+ "bytes": 59792
+}

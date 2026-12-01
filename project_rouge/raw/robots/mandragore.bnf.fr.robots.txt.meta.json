@@ -1,0 +1,21 @@
+{
+ "url": "https://mandragore.bnf.fr/robots.txt",
+ "final_url": "https://mandragore.bnf.fr/robots.txt",
+ "status": 404,
+ "headers": {
+  "Date": "Tue, 01 Dec 2026 19:29:31 GMT",
+  "Server": "Apache",
+  "X-Frame-Options": "SAMEORIGIN",
+  "X-Content-Type-Options": "nosniff",
+  "Content-Type": "text/html;charset=UTF-8",
+  "Content-Language": "fr-FR",
+  "Vary": "Accept-Encoding,User-Agent",
+  "Content-Encoding": "gzip",
+  "Keep-Alive": "timeout=5, max=499",
+  "Connection": "Keep-Alive",
+  "Transfer-Encoding": "chunked"
+ },
+ "retrieved": "2026-12-01T19:29:31+00:00",
+ "sha256": "55a9accf05c4be7b6d5c4c94385598c96954d1892eb4d215e912cf258cdb1723",
+ "bytes": 38120
+}

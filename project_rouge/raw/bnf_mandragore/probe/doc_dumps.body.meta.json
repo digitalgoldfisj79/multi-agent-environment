@@ -1,0 +1,27 @@
+{
+ "url": "https://api.bnf.fr/fr/dumps-mandragore",
+ "final_url": "https://api.bnf.fr/fr/dumps-mandragore",
+ "status": 200,
+ "headers": {
+  "Date": "Tue, 01 Dec 2026 18:43:35 GMT",
+  "Server": "Apache",
+  "X-Powered-By": "PHP/8.4.27",
+  "Cache-Control": "must-revalidate, no-cache, private",
+  "X-Drupal-Dynamic-Cache": "UNCACHEABLE (poor cacheability)",
+  "Content-language": "fr",
+  "X-Content-Type-Options": "nosniff",
+  "X-Frame-Options": "SAMEORIGIN",
+  "Expires": "Sun, 19 Nov 1978 05:00:00 GMT",
+  "X-Generator": "Drupal 11 (https://www.drupal.org)",
+  "X-Drupal-Cache": "HIT",
+  "Vary": "Accept-Encoding,User-Agent",
+  "Content-Encoding": "gzip",
+  "Content-Type": "text/html; charset=UTF-8",
+  "Keep-Alive": "timeout=5, max=500",
+  "Connection": "Keep-Alive",
+  "Transfer-Encoding": "chunked"
+ },
+ "retrieved": "2026-12-01T18:43:35+00:00",
+ "sha256": "d66eb45bd2e89e1cc7740d5142c80dc3066f7bd4fa7cbd6fd011cda6556e20c3",
+ "bytes": 73892
+}

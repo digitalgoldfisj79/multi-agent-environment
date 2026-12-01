@@ -1,0 +1,17 @@
+{
+ "url": "https://iiif.biblissima.fr/robots.txt",
+ "final_url": "https://iiif.biblissima.fr/robots.txt",
+ "status": 404,
+ "headers": {
+  "Server": "nginx",
+  "Date": "Tue, 01 Dec 2026 18:59:56 GMT",
+  "Content-Type": "text/html; charset=iso-8859-1",
+  "Transfer-Encoding": "chunked",
+  "Connection": "keep-alive",
+  "Strict-Transport-Security": "max-age=31536000, max-age=31536000; includeSubDomains; preload",
+  "Content-Encoding": "gzip"
+ },
+ "retrieved": "2026-12-01T18:59:56+00:00",
+ "sha256": "9448f8a1159c9b14e3e1b9d8eab1a6ddf88d26e1f888a34cef430c756e4e6e1e",
+ "bytes": 236
+}

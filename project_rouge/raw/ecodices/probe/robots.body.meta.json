@@ -1,0 +1,18 @@
+{
+ "url": "https://www.e-codices.unifr.ch/robots.txt",
+ "final_url": "https://www.e-codices.unifr.ch/robots.txt",
+ "status": 200,
+ "headers": {
+  "Server": "nginx/1.18.0 (Ubuntu)",
+  "Date": "Tue, 01 Dec 2026 18:44:12 GMT",
+  "Content-Type": "text/plain",
+  "Content-Length": "24",
+  "Connection": "keep-alive",
+  "Last-Modified": "Thu, 27 Aug 2026 15:26:57 GMT",
+  "ETag": "\"6a905741-18\"",
+  "Accept-Ranges": "bytes"
+ },
+ "retrieved": "2026-12-01T18:44:12+00:00",
+ "sha256": "e5c4b84484ee4216e9373be99380320c25dd94805f99f0a805846f087636553f",
+ "bytes": 24
+}

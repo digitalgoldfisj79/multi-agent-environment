@@ -1,0 +1,22 @@
+{
+ "url": "https://gallica.bnf.fr/robots.txt",
+ "final_url": "https://gallica.bnf.fr/robots.txt",
+ "status": 403,
+ "headers": {
+  "Date": "Tue, 01 Dec 2026 18:59:47 GMT",
+  "Content-Type": "text/html; charset=UTF-8",
+  "Transfer-Encoding": "chunked",
+  "Connection": "keep-alive",
+  "Cache-Control": "private, max-age=0, no-store, no-cache, must-revalidate, post-check=0, pre-check=0",
+  "Expires": "Thu, 01 Jan 1970 00:00:01 GMT",
+  "Referrer-Policy": "same-origin",
+  "X-Frame-Options": "SAMEORIGIN",
+  "set-cookie": "__cf_bm=6HkJo0wCa.UME6yQ.ERezkJzh.Pn4fg7guDujSW3C4A-1796151587.709905-1.0.1.1-axuBFpwh6ujLX7fXPyjQwR_RVSwtkmIX4VJz1eYWuOYVRSgCuRHERcXPHBveBlp1AYyYzZ73SAnyRdvFC85C5KWmVU5lyadKpZ2MUHCBLvg_nG5aExjVufml1c1oUb4b; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=gallica.bnf.fr; Expires=Tue, 01 Dec 2026 19:29:47 GMT",
+  "Content-Encoding": "gzip",
+  "Server": "cloudflare",
+  "CF-RAY": "a63454bf2b25c77f-ORD"
+ },
+ "retrieved": "2026-12-01T18:59:47+00:00",
+ "sha256": "5e7de77ee9683507f6a10bcc32d7af512995afc5f11102e0d6e129d6fdbaf226",
+ "bytes": 4550
+}

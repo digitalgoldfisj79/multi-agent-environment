@@ -1,0 +1,21 @@
+{
+ "url": "https://digital.blb-karlsruhe.de/robots.txt",
+ "final_url": "https://digital.blb-karlsruhe.de/robots.txt",
+ "status": 200,
+ "headers": {
+  "Date": "Tue, 01 Dec 2026 19:39:11 GMT",
+  "Content-Type": "text/plain;charset=utf-8",
+  "Transfer-Encoding": "chunked",
+  "Connection": "keep-alive",
+  "Vary": "Accept-Encoding",
+  "User-Agent": "ProjectRouge-research-harvest/0.1 (academic manuscript-illustration study; conservative rate)",
+  "Referer": "",
+  "Server": "VLS/2506",
+  "Set-Cookie": "session_id=9b68e39f57e1ec27d2a337ae220a47f6ac2d2799; Path=/; SameSite=Lax; secure",
+  "Content-Encoding": "gzip",
+  "Strict-Transport-Security": "max-age=63072000; includeSubdomains;"
+ },
+ "retrieved": "2026-12-01T19:39:11+00:00",
+ "sha256": "fd98df2e1cc59d4bea32321d039f94bc462951b98432d45f52b0265ad4db445e",
+ "bytes": 230212
+}

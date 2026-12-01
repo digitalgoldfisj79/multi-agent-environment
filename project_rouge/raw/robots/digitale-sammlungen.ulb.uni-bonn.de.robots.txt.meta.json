@@ -1,0 +1,20 @@
+{
+ "url": "https://digitale-sammlungen.ulb.uni-bonn.de/robots.txt",
+ "final_url": "https://digitale-sammlungen.ulb.uni-bonn.de/robots.txt",
+ "status": 200,
+ "headers": {
+  "Date": "Tue, 01 Dec 2026 19:29:48 GMT",
+  "Content-Type": "text/plain;charset=utf-8",
+  "Transfer-Encoding": "chunked",
+  "Connection": "keep-alive",
+  "Server": "nginx/1.31.9",
+  "Vary": "Accept-Encoding",
+  "User-Agent": "ProjectRouge-research-harvest/0.1 (academic manuscript-illustration study; conservative rate)",
+  "Set-Cookie": "session_id=2714d616d6965be2f5c68785fa9eaec691a31742; Path=/; SameSite=Lax; secure",
+  "Content-Encoding": "gzip",
+  "alt-svc": "h3=\":443\"; ma=86400;"
+ },
+ "retrieved": "2026-12-01T19:29:48+00:00",
+ "sha256": "4b5de1202f4ed4755632adc08eeb5be739df6bbb42b529c44dc079f2642b4b7b",
+ "bytes": 62660
+}

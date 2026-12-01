@@ -1,0 +1,22 @@
+{
+ "url": "https://digi.vatlib.it/",
+ "final_url": "https://digi.vatlib.it/",
+ "status": 200,
+ "headers": {
+  "Date": "Tue, 01 Dec 2026 18:46:53 GMT",
+  "Server": "Apache/2.4.62 (Red Hat Enterprise Linux) OpenSSL/3.5.8",
+  "X-Frame-Options": "SAMEORIGIN",
+  "Expires": "Thu, 01 Dec 1994 16:00:00 GMT",
+  "Pragma": "no-cache",
+  "Cache-control": "no-cache, no-store, must-revalidate",
+  "Content-Type": "text/html;charset=UTF-8",
+  "Content-Language": "en",
+  "Set-Cookie": "JSESSIONID=63AE72838261B470AF71A310A0E5CAEF.bavdrp01; Path=/; Secure; HttpOnly",
+  "Keep-Alive": "timeout=5, max=100",
+  "Connection": "Keep-Alive",
+  "Transfer-Encoding": "chunked"
+ },
+ "retrieved": "2026-12-01T18:46:54+00:00",
+ "sha256": "f124b685316dccbee5dacecba1753dcaf2b670fd9b5f991fb21cbfbc667daa30",
+ "bytes": 345016
+}

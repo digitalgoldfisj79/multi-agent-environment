@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr" prefix="content: http://purl.org/rss/1.0/modules/content/  dc: http://purl.org/dc/terms/  foaf: http://xmlns.com/foaf/0.1/  og: http://ogp.me/ns#  rdfs: http://www.w3.org/2000/01/rdf-schema#  schema: http://schema.org/  sioc: http://rdfs.org/sioc/ns#  sioct: http://rdfs.org/sioc/types#  skos: http://www.w3.org/2004/02/skos/core#  xsd: http://www.w3.org/2001/XMLSchema# ">
+  <head>
+    <meta charset="utf-8" />
+<meta name="Generator" content="Drupal 11 (https://www.drupal.org)" />
+<meta name="MobileOptimized" content="width" />
+<meta name="HandheldFriendly" content="true" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="/themes/custom/bnf_api_design/favicon.ico" type="image/vnd.microsoft.icon" />
+<link rel="alternate" hreflang="fr" href="https://api.bnf.fr/fr/dumps-mandragore" />
+<link rel="canonical" href="https://api.bnf.fr/fr/dumps-mandragore" />
+<link rel="shortlink" href="https://api.bnf.fr/fr/node/2827" />
+
+    <title>Dumps Mandragore | BnF API et jeux de données</title>
+    <link rel="stylesheet" media="all" href="/core/misc/components/progress.module.css?to2phm" />
+<link rel="stylesheet" media="all" href="/core/misc/components/ajax-progress.module.css?to2phm" />
+<link rel="stylesheet" media="all" href="/core/modules/system/css/components/align.module.css?to2phm" />
+<link rel="stylesheet" media="all" href="/core/modules/system/css/components/fieldgroup.module.css?to2phm" />
+<link rel="stylesheet" media="all" href="/core/modules/system/css/components/container-inline.module.css?to2phm" />
+<link rel="stylesheet" media="all" href="/core/modules/system/css/components/clearfix.module.css?to2phm" />
+<link rel="stylesheet" media="all" href="/core/modules/system/css/components/details.module.css?to2phm" />
+<link rel="stylesheet" media="all" href="/core/modules/system/css/components/hidden.module.css?to2phm" />
+<link rel="stylesheet" media="all" href="/core/modules/system/css/components/item-list.module.css?to2phm" />
+<link rel="stylesheet" media="all" href="/core/modules/system/css/components/js.module.css?to2phm" />
+<link rel="stylesheet" media="all" href="/core/modules/system/css/components/nowrap.module.css?to2phm" />
+<link rel="stylesheet" media="all" href="/core/modules/system/css/components/position-container.module.css?to2phm" />
+<link rel="stylesheet" media="all" href="/core/modules/system/css/components/reset-appearance.module.css?to2phm" />
+<link rel="stylesheet" media="all" href="/core/modules/system/css/components/resize.module.css?to2phm" />
+<link rel="stylesheet" media="all" href="/core/modules/system/css/components/system-status-counter.css?to2phm" />
+<link rel="stylesheet" media="all" href="/core/modules/system/css/components/system-status-report-counters.css?to2phm" />
+<link rel="stylesheet" media="all" href="/core/modules/system/css/components/system-status-report-general-info.css?to2phm" />
+<link rel="stylesheet" media="all" href="/core/modules/system/css/components/tablesort.module.css?to2phm" />
+<link rel="stylesheet" media="all" href="/core/modules/filter/css/filter.caption.css?to2phm" />
+<link rel="stylesheet" media="all" href="/modules/contrib/paragraphs/css/paragraphs.unpublished.css?to2phm" />
+<link rel="stylesheet" media="all" href="/themes/custom/bnf_api_design/css/vendors/bootstrap-5.0.2/bootstrap.min.css?to2phm" />
+<link rel="stylesheet" media="all" href="/themes/custom/bnf_api_design/css/vendors/tinyslider/tinyslider.css?to2phm" />
+<link rel="stylesheet" media="all" href="/themes/custom/bnf_api_design/css/vendors/fontawesome-7.0.1/css/all.css?to2phm" />
+<link rel="stylesheet" media="all" href="/themes/custom/bnf_api_design/css/helper.css?to2phm" />
+<link rel="stylesheet" media="all" href="/themes/custom/bnf_api_design/css/style.css?to2phm" />
+<link rel="stylesheet" media="all" href="/themes/custom/bnf_api_design/css/tabs.css?to2phm" />
+<link rel="stylesheet" media="all" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;700&amp;display=swap" />
+
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  </head>
+  <body>
+
+    <div class="skiplinks">
+      <nav class="container" role="navigation" aria-label="Quick access">
+        <ul class="skiplinkslist focusable">
+          <li>
+            <a href="#main-content">
+              Contenu principal
+            </a>
+          </li>
+          <li>
+            <a href="#btn-Accéder aux données">
+              Menu de navigation
+            </a>
+          </li>
+          <li>
+            <a href="/fr/recherche#edit-search-api-fulltext--2">
+              Recherche
+            </a>
+          </li>
+          <li>
+            <a href="#footer">
+              Pied de page
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+
+    
+      <div class="dialog-off-canvas-main-canvas" data-off-canvas-main-canvas>
+    
+
+
+<nav id="block-menuheader" class="navbar navbar-expand-lg" role="navigation">
+	<div class="container">
+		<div class="row w-100 align-items-center">
+			<button class="col-2 col-md-1 ps-4 ps-md-0 hamburger navbar-toggler collapsed" id="hamburger-1" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+				<img src="/themes/custom/bnf_api_design/css/public/img/picto_menu-burger-annotation_FR.svg" class="" alt="menu burger"/>
+			</button>
+			<div class="col-lg-5 col-md-7 col-7">
+	<a class="navbar-brand" href="/fr" aria-label="Aller à l'accueil">
+		<img src="/themes/custom/bnf_api_design/logo.svg" height="37" class="d-inline-block align-top" alt="Logo BnF"/>
+		<h1>API et jeux de données</h1>
+	</a>
+</div>
+
+
+			<div class="offset-lg-5 offset-xl-4 col-lg-3 col-12 order-3 navbar-collapse collapse" id="navbarSupportedContent">
+				    
+              <ul itemscope itemtype="http://www.schema.org/SiteNavigationElement" class="navbar-nav mr-auto" role="menu">
+                                          <li  class="nav-item collection-item-clickable-btn menu-item--expanded">
+                        <div class="dropdown">
+            <button type="button" data-bs-toggle="dropdown" id="btn-Accéder aux données" class="btn dropdown-toggle nav-link dropdown-toggle-mainmenu">
+                <a id="item-clickable" class="nav-link">
+
+                    Accéder aux données
+
+                    <div class="selected-arrow selected-arrow-bottom"></div>
+                </a>
+            </button>
+            <ul id="sousmenu" class="navdown dropdown-menu" role="menu">
+                <div class="container">
+                    <div class="row align-items-center">
+        
+                                
+
+
+                                          <li  class="align-middle dropdown-item">
+              <a href="/fr/recherche?f%5B0%5D=categories%3A1158" title="Les API de la BnF" class="align-middle dropdown-item dropdown-bar" data-drupal-link-query="{&quot;f&quot;:[&quot;categories:1158&quot;]}" data-drupal-link-system-path="recherche">API</a>
+                    </li>
+                                      <li  class="align-middle dropdown-item">
+              <a href="/fr/recherche?f%5B0%5D=categories%3A1161" title="Jeux de données brutes (dumps, exports...)" class="align-middle dropdown-item dropdown-bar" data-drupal-link-query="{&quot;f&quot;:[&quot;categories:1161&quot;]}" data-drupal-link-system-path="recherche">Jeux de données brutes</a>
+                    </li>
+                                      <li  class="align-middle dropdown-item">
+              <a href="/fr/recherche?f%5B0%5D=categories%3A1162" title="Jeux de données transformées (produites ou modifiées dans le cadre d&#039;une recherche)" class="align-middle dropdown-item dropdown-bar" data-drupal-link-query="{&quot;f&quot;:[&quot;categories:1162&quot;]}" data-drupal-link-system-path="recherche">Jeux de données transformées</a>
+                    </li>
+                                      <li  class="align-middle dropdown-item">
+              <a href="/fr/sources" title="Filtrer par source des données" class="align-middle dropdown-item dropdown-bar" data-drupal-link-system-path="sources">Par source</a>
+                    </li>
+                            </div>
+                </div>
+            </ul>
+        </div>
+      
+              </li>
+                                      <li  class="nav-item collection-item-clickable-btn menu-item--expanded">
+                        <div class="dropdown">
+            <button type="button" data-bs-toggle="dropdown" id="btn-Apprendre &amp; utiliser" class="btn dropdown-toggle nav-link dropdown-toggle-mainmenu">
+                <a id="item-clickable" class="nav-link">
+
+                    Apprendre &amp; utiliser
+
+                    <div class="selected-arrow selected-arrow-bottom"></div>
+                </a>
+            </button>
+            <ul id="sousmenu" class="navdown dropdown-menu" role="menu">
+                <div class="container">
+                    <div class="row align-items-center">
+        
+                                
+
+
+                                          <li  class="align-middle dropdown-item">
+              <a href="/fr/decouvrir-api-bnf-fr" title="Que trouve-t-on sur api.bnf.fr ?" class="align-middle dropdown-item dropdown-bar" data-drupal-link-system-path="node/2767">Découvrir api.bnf.fr</a>
+                    </li>
+                                      <li  class="align-middle dropdown-item">
+              <a href="/fr/recherche?f%5B0%5D=categories%3A1164&amp;f%5B1%5D=categories%3A1165&amp;f%5B2%5D=categories%3A1166&amp;f%5B3%5D=categories%3A1167&amp;f%5B4%5D=categories%3A1294" title="Guides, tutoriels, outils, scénarios de recherche" class="align-middle dropdown-item dropdown-bar" data-drupal-link-query="{&quot;f&quot;:[&quot;categories:1164&quot;,&quot;categories:1165&quot;,&quot;categories:1166&quot;,&quot;categories:1167&quot;,&quot;categories:1294&quot;]}" data-drupal-link-system-path="recherche">Documentation</a>
+                    </li>
+                                      <li  class="align-middle dropdown-item">
+              <a href="/fr/recherche?f%5B0%5D=categories%3A1282&amp;f%5B1%5D=categories%3A1283" title="Expérimentations, projets de recherche" class="align-middle dropdown-item dropdown-bar" data-drupal-link-query="{&quot;f&quot;:[&quot;categories:1282&quot;,&quot;categories:1283&quot;]}" data-drupal-link-system-path="recherche">Exemples d&#039;utilisations</a>
+                    </li>
+                                      <li  class="align-middle dropdown-item">
+              <a href="/fr/services" title="Services sur les API et jeux de données" class="align-middle dropdown-item dropdown-bar" data-drupal-link-system-path="node/2758">Services</a>
+                    </li>
+                            </div>
+                </div>
+            </ul>
+        </div>
+      
+              </li>
+                                      <li  class="nav-item collection-item-clickable-btn menu-item--expanded">
+                        <div class="dropdown">
+            <button type="button" data-bs-toggle="dropdown" id="btn-Professionnels" class="btn dropdown-toggle nav-link dropdown-toggle-mainmenu">
+                <a id="item-clickable" class="nav-link">
+
+                    Professionnels
+
+                    <div class="selected-arrow selected-arrow-bottom"></div>
+                </a>
+            </button>
+            <ul id="sousmenu" class="navdown dropdown-menu" role="menu">
+                <div class="container">
+                    <div class="row align-items-center">
+        
+                                
+
+
+                                          <li  class="align-middle dropdown-item">
+              <a href="/fr/recherche?f%5B0%5D=public%3A1205" title="Contenus spécifiques pour les chercheurs" class="align-middle dropdown-item dropdown-bar" data-drupal-link-query="{&quot;f&quot;:[&quot;public:1205&quot;]}" data-drupal-link-system-path="recherche">Chercheurs</a>
+                    </li>
+                                      <li  class="align-middle dropdown-item">
+              <a href="/fr/professionnels-metiers-du-livre" title="Contenus spécifiques pour les métiers du livre" class="align-middle dropdown-item dropdown-bar" data-drupal-link-system-path="node/2766">Métiers du livre</a>
+                    </li>
+                            </div>
+                </div>
+            </ul>
+        </div>
+      
+              </li>
+                                      <li  class="nav-item collection-item-clickable">
+                          <a href="/fr/blog" title="Le blog des données à la BnF" class="nav-item collection-item-clickable nav-link" data-drupal-link-system-path="blog">Blog</a>
+        
+                    </li>
+                </ul>
+      
+
+
+
+
+			</div>
+
+			<div class="col-lg-1 offset-lg-6 col-md-1 offset-md-3 col-2 offset-1 pe-0 ps-0 border-start border-end position-relative">
+
+				<div class="w-50 p-2 d-inline-block" role="search">
+					<a href="/fr/recherche" class="" aria-label="Aller à la page Recherche">
+							<img src="/themes/custom/bnf_api_design/css/public/img/search.svg" alt="" width="20" height="20"/>
+					</a>
+				</div>
+			</div>
+			
+		</div>
+	</div>
+</nav>
+
+        <main id="main-content" role="main">
+	<div class="container-fluid">
+		<div class="row">
+			<div class="main-api col-12 pb-6 mt-5">
+				 
+				<section class="row nav-summary">
+					<div class="col-lg-3 desktop">
+						<div id="access-nav-container" class="position-fixed rounded mt-3 pb-5">
+							<nav id="access-nav" class="pt-4 ps-4"></nav>
+						</div>
+					</div>
+					<div class="col-lg-9">
+						<div class="row">
+							<div id="Api-Content" class="col-12 col-lg-8">
+								
+
+			<span class="badge">XLS / XLSX</span>
+			<span class="badge">XML</span>
+	
+								
+								
+
+			<span class="badge">Manuscrits</span>
+			<span class="badge">Images</span>
+	
+								
+
+			<span class="badge">Chercheurs</span>
+			<span class="badge">Métiers du livre</span>
+	
+								
+
+			<span class="badge">EAD</span>
+	
+								
+								<h1>
+<span>Dumps Mandragore</span>
+</h1>
+																<hr>
+								<h2 class="title" id="scroll-nav__1">Présentation</h2>
+								
+								  <p><a href="http://mandragore.bnf.fr">Mandragore</a> est la base d’indexation iconographique des enluminures de la BnF. Régulièrement enrichie depuis 1989, elle décrit aujourd’hui 210 000 enluminures issues de près de 7000 manuscrits conservés au département des Manuscrits et à la Bibliothèque de l’Arsenal. Chaque élément identifiable y est indexé à l’aide d’un vocabulaire multilingue de plus de 20 000 termes.</p><p>Les données de Mandragore ont été migrées en 2022 vers un nouveau modèle de données, et une nouvelle application de consultation de données a été mise en ligne. Ce jeu de données, qui a vocation a être mis à jour régulièrement, est une extraction de l'ensemble des données de Mandragore dans ce nouveau format (voir le <a href="https://api.bnf.fr/fr/dumps-mandragore-2018" target="_blank">jeu de données archivé</a> pour l'ancien format).</p><p>Le <a href="https://api.bnf.fr/fr/thesaurus-mandragore">thésaurus iconographique</a> de Mandragore est publié séparément.</p>
+
+
+								  
+<h2>
+	  Modèle de données
+
+</h2>
+  <p>Mandragore a un objet très large : décrire et indexer l’ensemble du décor réalisé de façon non mécanique (c’est-à-dire les dessins, enluminures, peintures, etc. mais pas les estampes) des documents conservés par la BnF, quelle que soit l’époque ou l’aire culturelle. Actuellement, les données décrivent uniquement des manuscrits, conservés au département des Manuscrits et à la Bibliothèque de l'Arsenal, datés entre le XVI<sup>e</sup> siècle avant l’ère chrétienne et le XX<sup>e</sup> siècle et libres de droits. La vocation à l’exhaustivité n’est pas (encore) atteinte et Mandragore s’enrichit régulièrement ; à terme, la prise en compte des enluminures peintes sur des livres imprimés est également envisagée.</p><p>&nbsp;</p>
+      
+  <a href="/sites/default/files/database/d7/image-1-5f646bb879f6f.jpg" class="open-image-modal" data-bs-toggle="modal" data-bs-target="#imageModal" data-img="/sites/default/files/database/d7/image-1-5f646bb879f6f.jpg">
+    <img src="/sites/default/files/database/d7/image-1-5f646bb879f6f.jpg" alt="Exemples de décors indexés dans Mandragore" loading="lazy" class="img-fluid align-center">
+  </a>
+
+
+
+
+
+<div style="border-bottom:1.0pt solid windowtext;margin-left:50.4pt;margin-right:57.6pt;padding:0cm 0cm 1.0pt;"><p class="MsoIntenseQuote" style="margin-bottom:14.0pt;margin-left:0cm;margin-right:0cm;margin-top:10.0pt;">Exemples de décors indexés dans Mandragore</p></div><p>&nbsp;</p><p>Pour chaque manuscrit (ou unité codicologique), le modèle de données de Mandragore distingue trois entités principales : des <strong>unités de création</strong> (également appelées « cycles décoratifs » dans les données), des <strong>textes enluminés</strong> et des <strong>unités de décor</strong>.</p><p>Depuis 2022, les données de Mandragore sont stockées dans les mêmes instruments de recherche que BnF Archives et Manuscrits. Cependant, l'application de consultation répartit les données par <strong>cote de manuscrit</strong>, ou plutôt d'unité codicologique (dans le cas de recueils factices regroupant plusieurs manuscrits créés dans des contextes différents). Chacune de ces unités codicologiques a une <u>cote</u> (éventuellement composée), et parfois un <u>titre d'usage</u>. L'<a href="https://mandragore.bnf.fr/exploration/cote" target="_blank">exploration des cotes de Mandragore</a> les classe par collection de la BnF : ces regroupements historiques correspondent principalement à la langue du texte, mais conservent dans certains cas des collections de collectionneurs (Colbert, Abbadie, Rothschild, Smith-Lesouëf...).&nbsp;</p><p>Chacun de ces manuscrits peut avoir été illustré par un ou plusieurs artistes (identifiables ou non). Mandragore distingue des <strong>unités de création</strong> correspondant à chaque contexte de production. Par exemple, les peintures en pleine page étaient parfois confiées à un enlumineur expérimenté (ou spécialisé) alors que les initiales décorées étaient réalisées par un autre artiste. Il s'agit dans ce cas de deux unités de création distinctes. De même, une reprise plusieurs années après un premier chantier d'enluminure constitue une nouvelle unité de création. Chaque unité de création est caractérisée par le manuscrit auquel elle se rapporte, un <u>artiste</u>, une <u>date</u> et un <u>lieu de décor</u> ; elle peut également contenir des <em><u>*notes stylistiques</u></em> et éventuellement être liée à une <em><u>*autre unité de création</u></em> (d'un autre manuscrit). Les unité de création étaient précédemment appelées « cycles décoratifs » : cette expression synonyme est encore visible dans les données brutes.&nbsp;</p><p>&nbsp;</p>
+      
+  <a href="/sites/default/files/database/d7/image-2-0-5f646bb8a3a82.jpg" class="open-image-modal" data-bs-toggle="modal" data-bs-target="#imageModal" data-img="/sites/default/files/database/d7/image-2-0-5f646bb8a3a82.jpg">
+    <img src="/sites/default/files/database/d7/image-2-0-5f646bb8a3a82.jpg" alt="Français 6161, f. 13 : plusieurs cycles décoratifs sur un même feuillet." loading="lazy" class="img-fluid align-center">
+  </a>
+
+
+
+
+
+<div style="border-bottom:1.0pt solid windowtext;margin-left:50.4pt;margin-right:57.6pt;padding:0cm 0cm 1.0pt;"><p class="MsoIntenseQuote" style="margin-bottom:14.0pt;margin-left:0cm;margin-right:0cm;margin-top:10.0pt;">Plusieurs unités de création (ou cycles décoratifs) sur un même feuillet</p></div><p>&nbsp;</p><p>Chaque manuscrit peut contenir un ou plusieurs textes, illustrés ou non, le cas échéant par les mêmes unités de création ou non. Mandragore distingue chaque <strong>texte enluminé</strong>, identifié par son <u>auteur</u>, <u>titre</u>, <u>traducteur</u> et/ou <u>commentateur</u> le cas échéant. Ils ne font pas l'objet de notices détaillées dans l'application de consultation, mais constituent d'utiles critères de recherche.</p><p>Chaque texte enluminé contient une ou plusieurs <strong>unités de décor</strong>, relevant chacune d'une et une seule unité de création (mais pas toujours toutes de la même). Il peut s’agir de <em><strong>décor non figuratif</strong></em> (initiale coloriée, entrelacs, motifs géométriques…) : dans ce cas, on retient dans Mandragore un échantillon représentatif du manuscrit, sans viser une indexation exhaustive. Le <em><strong>décor figuratif</strong></em> (qui représente une scène), en revanche, est intégralement décrit. Chaque unité de décor correspond à une seule scène narrative, même si, comme il arrive parfois, plusieurs scènes successives sont représentées dans le même cadre, sans contour strict. Chaque enluminure fait ainsi l’objet d’un titre forgé (permettant d’identifier toutes les illustrations de la même scène) appelé <u>sujet</u>. Elle donne lieu à une notice qui mentionne systématiquement le <u>numéro de feuillet</u> et l'<u>unité de création</u>, ainsi que, le cas échéant, des informations de description physique (<u>*</u><em><u>technique</u></em>, <u>*</u><em><u>dimensions</u></em>) ou relatives au contenu (<u>*</u><em><u>contexte</u></em> de mise en page, <u>rubrique</u> du texte associé, transcription des <u>inscriptions</u> sur l'image, par exemple dans des phylactères, <u>notes</u> d'interprétation ou bibliographique). Une évolution très récente du modèle de données permet en outre de signaler des <em><u>*liens externes</u></em> vers d'autres bases ; une mise à jour de l'application web, encore en développement, permettra prochainement de les afficher. Enfin, la plupart des unités de décor sont associées à une <u>reproduction numérique</u> de l’enluminure (pour les descriptions les plus récentes*) ou du feuillet entier (dans 96% des cas).</p><p>&nbsp;</p>
+      
+  <a href="/sites/default/files/database/d7/image3-5f646bb8b5fdb.jpg" class="open-image-modal" data-bs-toggle="modal" data-bs-target="#imageModal" data-img="/sites/default/files/database/d7/image3-5f646bb8b5fdb.jpg">
+    <img src="/sites/default/files/database/d7/image3-5f646bb8b5fdb.jpg" alt="Français 138, f. 8 : plusieurs scènes successives dans un même cadre." loading="lazy" class="img-fluid align-center">
+  </a>
+
+
+
+
+
+<div style="border-bottom:1.0pt solid windowtext;margin-left:50.4pt;margin-right:57.6pt;padding:0cm 0cm 1.0pt;"><p class="MsoIntenseQuote" style="margin-bottom:14.0pt;margin-left:0cm;margin-right:0cm;margin-top:10.0pt;">Plusieurs scènes (et unités de décor) dans un même cadre</p></div><p>&nbsp;</p><p>Enfin, l’essentiel des données de Mandragore correspond à l’identification, dans chaque enluminure, de tous les objets, lieux, personnages, etc. qui y sont représentés, de façon à pouvoir, par exemple, rechercher toutes les représentations d’un lapin, d’un aqueduc ou d’Alexandre le Grand. Les <u>mots-clés</u> utilisés (dans la notice de l'unité de décor) sont issus d'un référentiel iconographique propre à Mandragore, accessible <a href="https://mandragore.bnf.fr/exploration/concept" target="_blank">sur l'application</a> et dans un <a href="https://api.bnf.fr/fr/thesaurus-mandragore" target="_blank">jeu de données séparé</a> (mis à jour en même temps que le présent jeu de données). Depuis 2022, il est possible de localiser sur l'image l'emplacement précis de ces mots-clés* : à ce jour, cela concerne essentiellement les unités de décors indexées depuis cette date, et une petite partie seulement de l'ensemble des données de Mandragore. Par ailleurs, certains mots-clés abstraits ne sont pas localisable précisément.</p><p>&nbsp;</p>
+      
+  <a href="/sites/default/files/database/d7/4-mdg-descripteurs-5f646bb8c7fb5.jpg" class="open-image-modal" data-bs-toggle="modal" data-bs-target="#imageModal" data-img="/sites/default/files/database/d7/4-mdg-descripteurs-5f646bb8c7fb5.jpg">
+    <img src="/sites/default/files/database/d7/4-mdg-descripteurs-5f646bb8c7fb5.jpg" alt="Latin 9474, f. 10, Calendrier : juillet. Descripteurs iconographiques de l'enluminure." loading="lazy" class="img-fluid align-center">
+  </a>
+
+
+
+
+
+<div style="border-bottom:1.0pt solid windowtext;margin-left:50.4pt;margin-right:57.6pt;padding:0cm 0cm 1.0pt;"><p class="MsoIntenseQuote" style="margin-bottom:14.0pt;margin-left:0cm;margin-right:0cm;margin-top:10.0pt;">Les mots-clés d’une unité de décor</p></div><p>&nbsp;</p><p>Un manuscrit (ou unité codicologique) décrit dans Mandragore est réputé entièrement indexé : il n'y a pas de publication partielle de certaines enluminures seulement.</p><p><em>* Les champs en italique ci-dessus ont été introduits en 2022, et ne sont pas toujours renseignés pour les données plus anciennes.</em></p>
+
+
+  
+<h2>
+	  Format EAD
+
+</h2>
+  <p>Depuis 2022, les données de Mandragore sont produites et sauvegardées dans les instruments de recherche en XML/EAD également utilisés par BnF Archives et Manuscrits. Chaque instrument de recherche peut décrire hiérarchiquement une ou plusieurs cotes de Mandragore. La présente extraction contient un fichier XML par instrument de recherche, y compris les données destinées à BnF Archives et Manuscrits et non publiées dans Mandragore, à la date de dernière publication dans Mandragore (voir plus bas).</p><p>Les données sont structurées conformément à la DTD EAD version 2002, mais leur encodage correspond à un <em>projet spécifique</em> au sens du guide des bonnes pratiques de l'EAD en bibliothèques, dont elles font donc partiellement abstraction.</p><p>Chaque manuscrit ou unité de codicologique de Mandragore correspond, soit à la description archivistique <strong>&lt;archdesc&gt;</strong> de l'instrument de recherche entier (lorsque celui-ci décrit un seul manuscrit unitaire), soit à un composant <strong>&lt;c&gt;</strong>. Au sein du bloc d'identification &lt;did&gt;, la cote est décrite dans un <strong>&lt;unitid type="cote"&gt;</strong> et le titre d'usage éventuel dans un <strong>&lt;unittitle type="mdg"&gt;</strong>. Dans le cas d'une unité codicologique sans cote distincte, la cote Mandragore concatène la cote du composant parent et la division du composant décrivant l'unité codicologique.</p><pre><code class="language-xml">&lt;!-- Instrument de recherche (données abrégées) contenant la cote Baluze 271, F. 1-8 de Mandragore --&gt;
+&lt;ead id="d0e1"&gt;
+	&lt;eadheader&gt;[...]&lt;/eadheader&gt;
+	&lt;archdesc level="otherlevel" otherlevel="recueil"&gt;
+		&lt;did&gt;
+			&lt;unitid type="cote"&gt;Baluze 270-271&lt;/unitid&gt;
+			&lt;unittitle&gt;Fragments d'anciens manuscrits.&lt;/unittitle&gt;
+			[...]
+		&lt;/did&gt;
+		[Description de BnF Archives et Manuscrits]
+		&lt;dsc&gt;
+			&lt;c id="a19848133"&gt;
+				&lt;did&gt;
+					&lt;unitid type="cote"&gt;Baluze 270&lt;/unitid&gt;
+				&lt;/did&gt;
+			&lt;/c&gt;
+			&lt;c id="a19848134"&gt;
+				&lt;did&gt;
+					&lt;unitid type="cote"&gt;Baluze 271&lt;/unitid&gt;
+				&lt;/did&gt;
+				&lt;c id="a19913727"&gt; &lt;!-- Composant de l'unité codicologique Mandragore : Baluze 271, F. 1-8. --&gt;
+					&lt;did&gt;
+						&lt;unitid type="division"&gt;F. 1-8&lt;/unitid&gt;
+						&lt;unittitle type="mdg"&gt;Titre d'usage Mandragore&lt;/unittitle&gt;
+					&lt;/did&gt;
+					&lt;odd type="mdg"&gt;[Unités de création]&lt;/odd&gt;
+					&lt;c id="mdgte9114" level="otherlevel" otherlevel="texte_enluminé"&gt;
+						&lt;did&gt;
+							&lt;unittitle&gt;[Texte enluminé]&lt;/unittitle&gt;
+						&lt;/did&gt;
+						&lt;c id="mdgud193091" level="otherlevel" otherlevel="unité_décor"&gt;[Unité de décor]&lt;/c&gt;
+						[...]
+					&lt;/c&gt;
+				&lt;/c&gt;
+				[...]
+			&lt;/c&gt;
+		&lt;/dsc&gt;
+	&lt;/archdesc&gt;
+&lt;/ead&gt;</code></pre><p>Au sein de ce composant, qui peut aussi contenir des éléments de description pour BnF Archives et Manuscrits, les unités de création sont décrites au sein d'une balise <strong>&lt;odd type="mdg"&gt;</strong> avec &lt;head&gt;Cycles décoratifs&lt;/head&gt;. Chaque unité de création y forme une balise <strong>&lt;odd type="mdg_cycledécoratif"&gt;</strong> avec un attribut ID correspondant à son identifiant actionnable dans l'application (par exemple mdgcd13122 pour <a href="https://mandragore.bnf.fr/mdgcd1312">https://mandragore.bnf.fr/mdgcd1312</a>).</p><p>Ainsi dans le cas du Français 616, mentionné plus haut :</p><pre><code class="language-plaintext">&lt;odd type="mdg"&gt;
+	&lt;head&gt;Cycles décoratifs&lt;/head&gt;
+	&lt;odd id="mdgcd1312" type="mdg_cycledécoratif"&gt;
+		&lt;p&gt;
+&lt;persname authfilenumber="ark:/12148/cb15499868d" normal="Maître de l'Epître Othéa" role="0710" source="BnF"&gt;Maître de l'Épître d'Othéa&lt;/persname&gt;
+&lt;/p&gt;
+		&lt;p&gt;&lt;geogname authfilenumber="ark:/12148/cb11932931q" normal="Paris (France)" role="5100" source="BnF"&gt;Paris (France)&lt;/geogname&gt;&lt;/p&gt;
+		&lt;p&gt;&lt;date normal="1401/1425"&gt;XVe siècle (début)&lt;/date&gt;&lt;/p&gt;
+	&lt;/odd&gt;
+	&lt;odd id="mdgcd1313" type="mdg_cycledécoratif"&gt;
+		&lt;p&gt;&lt;persname authfilenumber="ark:/12148/cb154998583" normal="Maître d'Egerton" role="0710" source="BnF"&gt;Maître d'Egerton&lt;/persname&gt;
+&lt;/p&gt;
+		&lt;p&gt;&lt;geogname authfilenumber="ark:/12148/cb11932931q" normal="Paris (France)" role="5100" source="BnF"&gt;Paris (France)&lt;/geogname&gt;&lt;/p&gt;
+		&lt;p&gt;&lt;date normal="1401/1425"&gt;XVe siècle (début)&lt;/date&gt;&lt;/p&gt;
+	&lt;/odd&gt;
+	[...]
+&lt;/odd&gt;</code></pre><p>où chaque paragraphe décrit, dans cet ordre, l'<u>artiste</u> et le <u>lieu</u> (obligatoires), et, le cas échéant la <u>date</u>, les <u>notes stylistiques</u>, et les <u>liens vers d'autres cycles décoratifs</u> (dans des balises &lt;extref&gt; dont l'attribut HREF pointe vers l'identifiant du cyle). L'artiste et le lieu font l'objet d'une liste de valeurs contrôlée, dans laquelle chaque entrée est dotée d'un identifiant (sans engagement de pérennité) de la forme <em>mdga1234</em> (pour l'artiste) et <em>mdgl1234</em> (pour le lieu). Lorsqu'il existe un équivalent dans le fichier d'autorité de la BnF, l'identifiant ark de celui-ci est encodé dans l'attribut AUTHFILENUMBER des balises d'indexation &lt;persname&gt;, &lt;corpname&gt;, &lt;famname&gt; ou &lt;geogname&gt; (avec source="BnF"). Dans le cas contraire, l'identifiant interne est utilisé (avec source="mdg"), par exemple :</p><pre><code class="language-plaintext">&lt;p&gt;&lt;persname authfilenumber="mdga1" role="0710" source="mdg"&gt;Artiste non identifié&lt;/persname&gt;&lt;/p&gt;</code></pre><p>Les textes enluminés constituent des sous-composants <strong>&lt;c level="otherlevel" otherlevel="texte_enluminé"&gt;</strong> avec en attribut ID un identifiant unique commençant par <strong>mdgte</strong> (non actionnable dans l'application publique). L'<u>auteur</u>, le <u>titre</u> du texte et éventuellement les autres <u>intervenants</u> (traducteur, commentateur) y sont mentionnés dans la balise Intitulé &lt;unitid&gt; (du bloc &lt;did&gt;), en utilisant le cas échéant les balises d'indexation &lt;persname&gt;, &lt;corpname&gt;, &lt;famname&gt; et &lt;title&gt;, avec autant que possible des liens au fichier d'autorité de la BnF.</p><pre><code class="language-plaintext">&lt;c id="mdgte1497" level="otherlevel" otherlevel="texte_enluminé"&gt;
+	&lt;did&gt;
+		&lt;unittitle&gt;
+			&lt;persname authfilenumber="ark:/12148/cb119042727" normal="Gaston III (1331-1391 ; comte de Foix)" role="0070" source="BnF"&gt;Gaston Phébus&lt;/persname&gt;,
+			&lt;title authfilenumber="ark:/12148/cb123124760" normal="Gaston III (1331-1391 ; comte de Foix). Livre de chasse" source="BnF"&gt;Livre de la chasse&lt;/title&gt;
+		&lt;/unittitle&gt;
+	&lt;/did&gt;
+	&lt;!-- Unités de décor --&gt;
+&lt;/c&gt;</code></pre><p>Chacune des unités de décor de ce texte enluminé constitue un sous-composant (du composant portant le texte enluminé) <strong>&lt;c level="otherlevel" otherlevel="unité_décor"&gt;</strong> avec en attribut ID un identifiant unique <strong>mdgud</strong>, non actionnable tel quel, mais servant de base à l'identifiant pérenne ARK de l'unité de décor utilisé comme URL (voir ci-dessous). Les informations sont structurées en EAD selon le modèle suivant, avec les balises précédées d'un astérisque obligatoires, les autres renseignées uniquement en tant que besoin.</p><pre><code class="language-plaintext">&lt;c id="mdgud000000" level="otherlevel" otherlevel="unité_décor"&gt;
+	&lt;did&gt;
+		&lt;unitid type="division"&gt;*Feuillet&lt;/unitid&gt;
+		&lt;unittitle&gt;&lt;subject authfilenumber="mdgs0000" source="mdg"&gt;*Sujet&lt;/subject&gt;&lt;/unittitle&gt;
+		&lt;physdesc&gt;
+			&lt;physfacet type="technique"&gt;Technique&lt;/physfacet&gt;
+			&lt;dimensions&gt;Dimensions&lt;/dimensions&gt;
+		&lt;/physdesc&gt;
+	&lt;/did&gt;
+	&lt;dao href="ark:/12148/.../f." role="mdg" title="Reproduction du décor"/&gt;
+	&lt;odd type="mdg"&gt;
+		&lt;p&gt;
+*Cycle décoratif :
+&lt;ref target="mdgcd0000"&gt;Cote — Artiste — Lieu&lt;/ref&gt;&lt;/p&gt;
+	&lt;/odd&gt;
+	&lt;scopecontent&gt;
+		&lt;p&gt;Contexte : Contexte&lt;/p&gt;
+		&lt;p&gt;Rubrique : Rubrique&lt;/p&gt;
+		&lt;p&gt;Inscription : Inscription&lt;/p&gt;
+		&lt;p&gt;Note : Notes&lt;/p&gt;
+	&lt;/scopecontent&gt;
+	&lt;controlaccess&gt;
+		&lt;head&gt;Indexation iconographique&lt;/head&gt;
+		&lt;subject authfilenumber="mdgc00000" source="mdg"&gt;mot-clé&lt;/subject&gt;
+	&lt;/controlaccess&gt;
+	&lt;otherfindaid&gt;
+		&lt;extref href="https://www.basededonnesexterne.fr/idperenne"&gt;Lien vers une base de données externe (répétable)&lt;/extref&gt;
+	&lt;/otherfindaid&gt;
+&lt;/c&gt;</code></pre><p>Les <u>sujets</u> font l'objet d'une liste contrôlée, dans laquelle chaque valeur est dotée d'un identifiant (sans engagement de pérennité) de la forme mdgs0000. Ils ne sont pas liés au fichier d'autorité de la BnF. En revanche, certains sujets sont structurés, avec une catégorie thématique (par exemple : allégorie, fable, médecine...), une localisation (pour les cartes et représentations d'objets ou d'architectures) ou avec le titre de l'oeuvre (notamment biblique) dans le contexte de laquelle ils sont employés. Dans ce cas, ces préfixes sont liés au fichier d'autorité, et seule la deuxième partie du sujet porte son identifiant. Par exemple :</p><pre><code class="language-plaintext">&lt;unittitle&gt;&lt;subject authfilenumber="ark:/12148/cb119832928" normal="Médecine" source="BnF"&gt;Médecine&lt;/subject&gt;
+ :
+ &lt;subject authfilenumber="mdgs305" source="mdg"&gt;couteau chirurgical&lt;/subject&gt;&lt;/unittitle&gt;</code></pre><pre><code class="language-plaintext">&lt;unittitle&gt;
+	&lt;geogname authfilenumber="ark:/12148/cb11934365v" normal="Irlande" role="5030" source="BnF"&gt;Irlande&lt;/geogname&gt;,
+	&lt;geogname authfilenumber="ark:/12148/cb15427914t" normal="Kilkenny, Comté de (Leinster, Irlande)" role="5030" source="BnF"&gt;comté de Kilkenny&lt;/geogname&gt;
+ 	: 
+ 	&lt;subject authfilenumber="mdgs281" source="mdg"&gt;carte&lt;/subject&gt;
+&lt;/unittitle&gt;</code></pre><pre><code class="language-plaintext">&lt;unittitle&gt;&lt;title authfilenumber="ark:/12148/cb12064628p" normal="Bible. A.T.. Deutéronome" source="BnF"&gt;Bible, Ancien Testament, Deutéronome&lt;/title&gt;
+ :
+ &lt;subject authfilenumber="mdgs1634" source="mdg"&gt;Moïse tenant le feu de la colère de Dieu&lt;/subject&gt;
+&lt;/unittitle&gt;</code></pre><p>Cette indexation des sujets n'est pour l'instant pas exploitée par l'application publique.</p><p>La <u>reproduction du décor</u>, facultative — 75% environ des unités de décor en sont dotées — prend la forme d'une balise <strong>&lt;dao role="mdg"&gt;</strong> dont l'attribut HREF renvoie à une numérisation du fonds numérisé de la BnF (<strong>ark:/12148/....</strong>), suivie du numéro d'image (<strong>/f0</strong>) et le cas échéant des coordonnées de l'enluminure sur la page (<strong>#x,y,w,h</strong> en pixels, en partant du coin supérieur gauche). Il peut s'agir ou non de numérisation également indexées dans Gallica (auquel cas l'identifiant ark est le même, voir ci-dessous).</p><p>L'indexation du décor prend la forme d'une liste de <u>mots-clés</u> issus du thésaurus iconographique de Mandragore, dont ils portent l'identifiant de la forme mdgc0000 (actionnable dans Mandragore : <a href="https://mandragore.bnf.fr/mdgc24">https://mandragore.bnf.fr/mdgc24</a>). L'équivalent éventuel du fichier d'autorité de la BnF n'est pas encodé dans les données en EAD (mais est disponible dans l'<a href="https://api.bnf.fr/fr/thesaurus-mandragore" target="_blank">export SKOS du thésaurus</a>). Lorsque le mot-clé n'est pas localisé sur la reproduction, il prend la forme d'une balise <strong>&lt;subject&gt;</strong> :</p><pre><code class="language-plaintext">&lt;subject authfilenumber="mdgc216" source="mdg"&gt;transparence&lt;/subject&gt;</code></pre><p>Lorsqu'il existe une localisation, elle est mentionnée dans une balise <strong>&lt;extref&gt;</strong>, dont l'attribut HREF est formé de la même façon que celui du &lt;dao&gt;. Dans ce cas, la DTD EAD impose l'utilisation d'une balise englobante &lt;p&gt; :</p><pre><code class="language-plaintext">&lt;controlaccess&gt;&lt;head&gt;Indexation iconographique&lt;/head&gt;
+	&lt;p&gt;
+		&lt;extref href="ark:/12148/btv1b52505055c/f29#1926,2667,261,126"&gt;
+			&lt;subject authfilenumber="mdgc128" source="mdg"&gt;ceinture&lt;/subject&gt;
+		&lt;/extref&gt;
+	&lt;/p&gt;
+	&lt;subject authfilenumber="mdgc216" source="mdg"&gt;transparence&lt;/subject&gt;
+	&lt;!-- [...] --&gt;
+&lt;/controlaccess&gt;</code></pre><p>Chaque unité de décor est liée à un seul texte enluminé — décrit dans le composant parent — et à une seule unité de création (ou cycle décoratif), obligatoirement décrite dans le composant grand-parent. Elle est liée à celle-ci par une balise <strong>&lt;odd type="mdg"&gt;</strong> avec un seul &lt;p&gt; contenant une formule introductive invariante suivie d'une balise &lt;ref&gt; dont l'attribut TARGET reprend l'identifiant unique de l'unité de création (mdgcd0000).</p>
+
+
+  
+<h2>
+	  Contenu des extractions
+
+</h2>
+  <p>Le présent jeu de données contient :</p><ul><li><strong>ListeEntites.xlsx</strong> contient plusieurs onglets avec<ul><li>la liste des 4570 instruments de recherche exportés, avec leur nom de fichier, leur dossier de classement et les dates de publication dans Mandragore et dans BnF Archives et Manuscrits. Une date de publication différente peut expliquer une différence avec le contenu affiché dans BAM (notices en ligne et/ou au dump dédié).</li><li>la liste des 6924 cotes de manuscrits (au sens de Mandragore) et l'identifiant de l'instrument de recherche dans lequel se trouve la description</li><li>la liste des 8091 unités de création (ou cycles décoratifs) avec l'instrument de recherche correspondant, la cote Mandragore et leurs principales caractéristiques (Artiste, Lieu, Date).</li><li>la liste des 10112 textes enluminés</li><li>la liste des 211769 unités de décor avec leurs principales caractéristiques, y compris leurs identifiants ark (absents des données en EAD)</li></ul></li><li><strong>Referentiels.xlsx</strong> contient les listes contrôlées propres à Mandragore (artistes, lieux, sujets, mots-clés) avec les identifiants de chaque valeur, le cas échéant les liens au fichier d'autorité de la BnF et les dates de dernière modification. Pour les mots-clés, seules les formes retenues sont inclues : pour télécharger le thésaurus complet, on se reportera au <a href="https://api.bnf.fr/fr/thesaurus-mandragore" target="_blank">jeu de données dédié</a>.</li><li><strong>Mandragore_EAD.zip</strong> contient l'ensemble des instruments de recherche XML/EAD publiés dans Mandragore (à la date de dernière publication de ListeEntites.xlsx), organisés par dossier de classement.</li></ul>
+
+
+  
+<h2>
+	  Identifiants et API
+
+</h2>
+  <p>Les données de Mandragore contiennent un certain nombre d'identifiants (voir ci-dessus). En fonctionnement normal, ces identifiants sont uniques ; cependant, il est important de noter que seuls les identifiants de type ark (à ce jour, uniquement les notices d'unité de décor) font l'objet d'un engagement de pérennité.</p><ul><li>Instruments de recherche (FRBNFEAD0000...) : ces identifiants peuvent être convertis en ark pérennes actionnables dans BnF Archives et Manuscrits. Il ne sont pas utilisés dans l'application publique Mandragore (même en recherche plein texte).<ul><li>Exemple : FRBNFEAD000092568 donne <a href="https://archivesetmanuscrits.bnf.fr/ark:/12148/cc92568c">https://archivesetmanuscrits.bnf.fr/ark:/12148/cc92568c</a></li></ul></li><li>Cotes (ex : Vexin 4). Les cotes sont communes à BnF Archives et Manuscrits et Mandragore. Elles ne font pas l'objet de notices dédiées dans Mandragore mais constituent un critère de recherche.<ul><li>Exemple : <a href="https://mandragore.bnf.fr/recherche/avancee?searchData=%7B%22formField%22%3A%5B%7B%22critere%22%3A%22UD_COTE%22%2C%22value%22%3A%22Vexin%204%22%2C%22exactValue%22%3Atrue%7D%5D%2C%22formType%22%3A%22UD%22%7D" target="_blank">https://mandragore.bnf.fr/recherche/avancee?searchData={"formField":[{"critere":"UD_COTE","value":"Vexin 4","exactValue":true}],"formType":"UD"}</a></li></ul></li><li>Unités de création / cycles décoratifs (mdgcd000). Ces identifiants sont actionnables dans Mandragore et permettent d'ouvrir la notice de chaque unité de création. Ils sont également interrogeables dans une recherche d'unités de décor ou d'unités de création.<ul><li>Exemple : mdgcd1040 donne <a href="https://mandragore.bnf.fr/mdgcd1040">https://mandragore.bnf.fr/mdgcd1040</a></li><li>Recherche avancée d'une unité de création : <a href="https://mandragore.bnf.fr/recherche/avancee?searchData=%7B%22formType%22%3A%22CD%22%2C%22formField%22%3A%5B%7B%22critere%22%3A%22ALL_CRITERIA%22%2C%22operator%22%3A%22AND%22%2C%22value%22%3A%22mdgcd1040%22%7D%5D%7D" target="_blank">https://mandragore.bnf.fr/recherche/avancee?searchData={"formType":"CD","formField":[{"critere":"ALL_CRITERIA","operator":"AND","value":"mdgcd1040"}]}</a></li><li>Recherche simple des unités de décor liées : <a href="https://mandragore.bnf.fr/recherche?text=mdgcd1040">https://mandragore.bnf.fr/recherche?text=mdgcd1040</a></li></ul></li><li>Textes enluminés (mdgte000). Ces identifiants internes ne sont pas actionnables. Mandragore ne propose pas de notices de textes enluminés ; comme critère de recherche, il faut utiliser le contenu du champ &lt;unittitle&gt; ; l'identifiant n'est pas indexé.</li><li>Unité de décor (mdgud000). Ces identifiants peuvent être convertis en ark pérennes actionnables dans Mandragore et permettent d'ouvrir la notice de l'unité de décor concernée. Ils sont également interrogeables directement dans une recherche tous mots.<ul><li>Exemple : mdgud1151 donne <a href="https://mandragore.bnf.fr/ark:/12148/cgfbt1151b">https://mandragore.bnf.fr/ark:/12148/cgfbt1151b</a> et peut être recherché <a href="https://mandragore.bnf.fr/recherche?text=mdgud1151">https://mandragore.bnf.fr/recherche?text=mdgud1151</a></li><li>Pour faciliter l'utilisation de ce jeu de données, <strong>les équivalences entre identifiants d'unité de décor (utilisés dans les instruments de recherche) et identifiants ark (actionnables dans Mandragore) sont fournies dans l'onglet UD de ListeEntites.xlsx.</strong></li></ul></li><li>Mots-clés (mdgc000). Ces identifiants sont actionnables dans Mandragore et permettent d'ouvrir la notice du mot-clé concerné. Ils ne sont pas indexés à la recherche (qui doit se faire à partir de la forme retenue française du mot-clé. Plus d'informations sur la page du <a href="https://api.bnf.fr/fr/thesaurus-mandragore" target="_blank">thésausurus iconographique Mandragore</a>.<ul><li>Exemple : mdgc24 donne <a href="https://mandragore.bnf.fr/mdgc24">https://mandragore.bnf.fr/mdgc24</a></li></ul></li><li>Artistes (mdga000), Lieux (mdgl000), Sujets (mdgs000). Ces identifiants internes ne sont pas indexés ni utilisés par l'application publique Mandragore.</li></ul><p>&nbsp;</p>
+
+
+  
+<h2>
+	  Reproductions numériques et manifestes IIIF
+
+</h2>
+  <p>Les reproductions numériques utilisées dans Mandragore proviennent du fonds numérisé de la BnF. Il peut s'agir :</p><ul><li>de numérisations intégrales de manuscrits, également affichées dans Gallica (et accessibles via les API de Gallica, sous le même identifiant ark) — <em>52% des unités de décor</em></li><li>des numérisations de l'ensemble des enluminures du manuscrit — <em>15% des unités de décor</em></li><li>des numérisations individuelles de certaines pages — <em>8% des unités de décor</em></li><li><em>(25% des unités de décor ne disposent pas de reproduction)</em></li></ul><p>Il est fait usage d'identifiants ark qualifiés pour décrire le document numérique (lot d'images), le numéro de l'image et le cas échéant la zone sur la page.</p><p>Par exemple : <strong>ark:/12148/btv1b10523282n/f15#466,432,1103,981</strong> désigne le document numérique de la BnF (ark:/12148/) numéro 10523282 (btv1b10523282n), image 15 (/f15), rectangle de 1103px de large par 981px de haut commençant au point situé 466px à droite et 432px en dessous du coin supérieur gauche de l'image (#466,432,1103,981). Pour plus d'informations, on pourra consulter la <a href="https://www.bnf.fr/fr/lidentifiant-ark-archival-resource-key" target="_blank">page de présentation du site de la BnF</a>, et les <a href="https://multimedia-ext.bnf.fr/pdf/ark_preconisations_bnf.pdf" target="_blank">choix d'implémentation à la BnF</a>.</p><p>L'ensemble des documents numériques raccordés à des notices d'unité de décor sont visualisables sur le site Mandragore et font l'objet d'un manifeste IIIF.</p><ul><li>L'exemple précédent peut être feuilleté à l'adresse <a href="https://mandragore.bnf.fr/mirador/ark:/12148/btv1b10523282n/f15#466,432,1103,981">https://mandragore.bnf.fr/mirador/ark:/12148/btv1b10523282n/f15#466,432,1103,981</a> (ou simplement <a href="https://mandragore.bnf.fr/mirador/ark:/12148/btv1b10523282n/">https://mandragore.bnf.fr/mirador/ark:/12148/btv1b10523282n/</a> pour le document entier).</li><li>Le manifeste IIIF est disponible à l'adresse <a href="https://mandragore.bnf.fr/ark:/12148/btv1b10523282n/manifest.json">https://mandragore.bnf.fr/ark:/12148/btv1b10523282n/manifest.json</a></li></ul><p>Ces manifestes sont enrichis d'annotations correspondant, pour chaque page, à l'ensemble des unités de décor (identifiées par leur sujet) et à l'ensemble des mots-clés indexant chacune d'entre elles. Lorsque les unités de décor et mots-clés sont localisés sur l'image, les coordonnées sont incluses dans l'annotation. Dans le manifeste IIIF, chaque canevas (correspondant à une image du document numérique) est lié à un fichier d'annotations, qui peut être vide (quand il n'y a pas d'unités de décor sur cette page). Exemple : <a href="https://mandragore.bnf.fr/ark:/12148/btv1b10523282n/f15/annotationList.json">https://mandragore.bnf.fr/ark:/12148/btv1b10523282n/f15/annotationList.json</a></p><p>A ce jour, les manifestes IIIF de Mandragore contiennent peu d'informations bibliographiques et ne peuvent pas être affichés sur un visualiseur IIIF tiers. Des évolutions sont prévues à l'avenir pour faciliter leur réutilisation et leur convergence avec les manifestes de Gallica.</p>
+
+
+  
+<h2>
+	  Anomalies connues
+
+</h2>
+  <p>Lors de la migration de données en 2022, certaines informations relatives aux rubriques (3348), inscriptions (6151) et notes (3949) des unités de décor ont été perdues. Un chantier de reversement de ces informations dans les instruments de recherche correspondant sera prochainement mené.</p>
+
+
+
+
+								<section class="foot">
+	<h3>
+		Aide
+	</h3>
+	 	<hr>
+	<h4>
+		EAD
+		<small class="float-right">Format bibliographique </small>
+	</h4>
+	<p>L’EAD est un format basé sur le langage XML qui permet de structurer des descriptions de manuscrits ou de documents d’archives.</p><p>Le document XML construit selon le modèle EAD comprend :</p><ul><li>des éléments d’identification et d’informations relatifs à l’instrument de recherche lui-même : contexte de création de l’instrument de recherche, mentions de responsabilité intellectuelle, informations administratives, techniques et de gestion ;</li><li>des éléments d’identification et de description du fonds ou de la collection : identifiant, localisation, producteur et contexte de production, caractéristiques matérielles, contenu et organisation, modalités d’accès ;</li><li>des éléments de description de chacun des composants et sous-composants ;</li><li>des éléments d’informations complémentaires : documents en relation, références bibliographiques ;</li><li>des éléments d’indexation.</li></ul><p>Les utilisateurs de l’EAD ont à leur disposition une DTD (solution presque exclusivement utilisée en France) et un schéma XML, dans une version qui date de 2002.<br>Ce format respecte les principes définis par la norme internationale éditée par le Conseil international des archives en 2000 : <em>ISAD (G) : Norme générale et internationale de description archivistique</em>.</p><p><a href="https://www.bnf.fr/fr/ead-encoded-archival-description" target="_blank">Plus de détails sur l'EAD</a> (sur bnf.fr)<br><a href="https://www.ead-bibliotheque.fr/" target="_blank">Site de l'EAD en bibliothèques</a></p>
+		<hr>
+	<h4>
+		IIIF
+		<small class="float-right">Format bibliographique </small>
+	</h4>
+	<p><em>International Image Interoperability Framework</em> (IIIF) est un protocole international visant à promouvoir l'interopérabilité dans la mise en ligne des documents numérisés, permettant notamment d'accéder aux contenus sans forcément utiliser les outils propres à chaque institution.</p>
+
+<p>La BnF, qui est membre fondateur du consortium IIIF, implémente dans Gallica les API IIIF Images (version 1. et IIIF Presentation (version 2.0).</p>
+
+<p>Pour en savoir plus sur IIIF :</p>
+
+<ul>
+	<li>Le site du consortium IIIF : https://iiif.io/</li>
+	<li>Présentation de IIIF sur le site de l'Equipex Biblissima : https://iiif.biblissima.fr/</li>
+</ul>
+
+<p>Voir aussi sur ce site la présentation de l'<a href="https://api.bnf.fr/fr/api-iiif-de-recuperation-des-images-de-gallica">API IIIF de Gallica</a>.</p>
+
+	</section>
+
+
+							</div>
+							<div id="api-access" class="col-12 col-lg-4 mt-3 pt-5 p-0 rounded-left-mobile rounded-right">
+							
+							<div class="p-3">
+							
+															<section class="ps-3 pe-3 pb-4 télécharger">
+									<h5 class="api-title pe-4">Télécharger</h5>
+									<ul class="list-unstyled pt-2">
+										  
+
+<li class="bnf-mega-links download">
+          <a href="https://transfert.bnf.fr/link/9f4a054a-1568-498b-bdba-be8847f9cffc" alt="" rel=""class="d-flex pl-4 justify-content-between download">
+        <span>Mandragore_EAD.zip</span>
+      </a>
+    </li>
+  
+
+<li class="bnf-mega-links download">
+          <a href="https://transfert.bnf.fr/link/79c85148-56a6-4259-bb82-7bd0a0c3e7ca" alt="" rel=""class="d-flex pl-4 justify-content-between download">
+        <span>ListeEntites.xlsx</span>
+      </a>
+    </li>
+  
+
+<li class="bnf-mega-links download">
+          <a href="https://transfert.bnf.fr/link/4dedf99e-250c-41f8-b091-9f349fee827f" alt="" rel=""class="d-flex pl-4 justify-content-between download">
+        <span>Referentiels.xlsx</span>
+      </a>
+    </li>
+  
+
+<li class="bnf-mega-links download">
+          <a href="https://www.ead-bibliotheque.fr/wp-content/uploads/2026/01/DTD.zip" alt="" rel=""class="d-flex pl-4 justify-content-between download">
+        <span>DTD EAD 2002</span>
+      </a>
+    </li>
+
+									</ul>
+								</section>
+							
+
+								
+									<section class="pt-4 pb-4 border-top border-bottom">
+										<div class="ps-3">
+											<h5 class="api-title pb-4">Fiche Technique</h5>
+
+																						<small>Source des données</small>
+											<p>
+
+			<span class="badge">Mandragore</span>
+	</p>
+																						
+																							<small>Version</small>
+												<p>  2
+</p>
+											
+																							<small>Date de mise en ligne</small>
+												<p>  septembre 2026
+</p>
+											
+																							<small>Fréquence de mise à jour</small>
+												<p>  prévue tous les 2 ans environ
+</p>
+																						
+																						<small>Date de dernière mise à jour </small>
+											<p>      		<time datetime="2026-08-01T12:00:00Z">2026</time>
+
+    	</p>
+											
+																						<small>Quantité</small>
+											<p>  4 570 instruments de recherche (31,4 Mo) ; listes tabulées (16,6 Mo)
+</p>
+											
+																						<small>Formats techniques</small>
+											<p>
+
+			<span class="badge">XLS / XLSX</span>
+			<span class="badge">XML</span>
+	</p>
+											
+																						<small>Formats de description</small>
+											<p>
+
+			<span class="badge">EAD</span>
+	</p>
+											
+											
+																						<small>Sujets</small>
+											<p>
+
+			<span class="badge">Manuscrits</span>
+			<span class="badge">Images</span>
+	</p>
+											
+																						<small>Langue</small>
+											<p>  français
+</p>
+											
+																						<small>Public</small>
+											<p>
+
+			<span class="badge">Chercheurs</span>
+			<span class="badge">Métiers du livre</span>
+	</p>
+																						
+																						<small>Licence</small>
+												  <p about="/fr/taxonomy/term/1202">
+<a href="https://www.bnf.fr/fr/conditions-de-reutilisations-des-donnees-de-la-bnf">   Licence ouverte de l’État
+ </a>
+</p>
+
+
+																					</div>
+									</section>
+																		<section class="pt-4 pb-4 border-bottom">
+										<div class="ps-3">
+											<h5 class="api-title pb-4">Contact</h5>
+											<a href="mailto:  manuscrits@bnf.fr
+">  manuscrits@bnf.fr
+</a>
+										</div>
+									</section>
+																		<section class="pt-4 pb-4 border-bottom">
+										<h5 class="api-title ps-3 pb-4">Partage</h5>
+										<div class="d-flex">
+											<a href="https://x.com/intent/tweet?url=https://api.bnf.fr/fr/dumps-mandragore&amp;title=Dumps Mandragore" target="_blank" title="Partager Dumps Mandragore sur X" type="button" class="col-3 col-lg-4 btn btn-shared btn-outline-success me-1 ms-1">
+												X
+												<i class="fab fa-x-twitter text-light"></i>
+											</a>
+											<a href="https://www.facebook.com/share.php?u=https://api.bnf.fr/fr/dumps-mandragore&amp;title=Dumps Mandragore" target="_blank" type="button" class="col-3 col-lg-4 btn btn-shared btn-outline-success mr-1" title="Partager Dumps Mandragore sur Facebook">
+												Facebook
+												<i class="fab fa-facebook-f text-light"></i>
+											</a>
+
+           									<a href="https://www.linkedin.com/shareArticle?mini=true&amp;url=https://api.bnf.fr/fr/dumps-mandragore&amp;title=Dumps Mandragore" target="_blank" title="Partager Dumps Mandragore sur Linkedin" type="button" class="col-3 col-lg-4 btn btn-shared btn-outline-success mr-1 ms-1">
+											   Linkedin
+											   <i class="fab fa-linkedin text-light"></i>
+											</a>
+										</div>
+									</section>
+																		<section class="pt-4 pb-4">
+										<h5 class="api-title ps-3 pb-4">Ressources en lien</h5>
+
+										<div class="mobile-flex offset-md-2 offset-lg-0">
+											  
+<div class="card mb-5">
+		<img src="/themes/custom/bnf_api_design/img/vign/25.jpg" alt="" class="card-img rounded"/>
+	
+	<a rel="bookmark" href="/fr/thesaurus-mandragore" class="card-body align-self-center rounded">
+		<h6>
+<span>Thésaurus iconographique de Mandragore</span>
+</h6>
+		
+
+		<p data-history-node-id="2672" about="/fr/thesaurus-mandragore">
+						
+			
+			
+												
+																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																						
+									La base iconographique Mandragore utilise un thésaurus iconographique de référence de plus de 20 000 mots-clés utilisés pour l’indexation des enluminures. Il s’agit pour l’essentiel de noms communs…
+			
+
+
+
+
+
+
+		</p>
+		
+
+			<span class="badge">RDF/Turtle</span>
+			<span class="badge">RDF/XML</span>
+	
+		
+		
+
+			<span class="badge">Manuscrits</span>
+			<span class="badge">Humanités numériques</span>
+	
+		
+
+			<span class="badge">Métiers du livre</span>
+	
+		
+
+			<span class="badge">RDF</span>
+	
+	</a>
+</div>
+
+  
+<div class="card mb-5">
+		<img src="/themes/custom/bnf_api_design/img/vign/50.jpg" alt="" class="card-img rounded"/>
+	
+	<a rel="bookmark" href="/fr/dumps-de-bnf-archives-et-manuscrits" class="card-body align-self-center rounded">
+		<h6>
+<span>Dumps de BnF archives et manuscrits</span>
+</h6>
+		
+
+		<p data-history-node-id="2828" about="/fr/dumps-de-bnf-archives-et-manuscrits">
+						
+			
+			
+												
+																																																																																																																																																																																																																																																																																																																																																																																																																																										
+									Ce jeu de données est une extraction complète des instruments de recherche du catalogue BnF archives et manuscrits, réalisée en 2026.
+			
+
+
+
+
+
+
+		</p>
+		
+
+			<span class="badge">XLS / XLSX</span>
+			<span class="badge">XML</span>
+			<span class="badge">ZIP</span>
+	
+		
+		
+		
+
+			<span class="badge">Chercheurs</span>
+			<span class="badge">Métiers du livre</span>
+	
+		
+
+			<span class="badge">EAD</span>
+	
+	</a>
+</div>
+
+  
+<div class="card mb-5">
+		<img src="/themes/custom/bnf_api_design/img/vign/6.jpg" alt="" class="card-img rounded"/>
+	
+	<a rel="bookmark" href="/fr/dumps-mandragore-2018" class="card-body align-self-center rounded">
+		<h6>
+<span>Dumps Mandragore (ancienne version)</span>
+</h6>
+		
+
+		<p data-history-node-id="2631" about="/fr/dumps-mandragore-2018">
+						
+			
+			
+												
+																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																																										
+									Mandragore est la base d’indexation iconographique des enluminures de la BnF. Régulièrement enrichie depuis 1989, elle décrit aujourd’hui 205 000 enluminures issues de près de 7000 manuscrits…
+			
+
+
+
+
+
+
+		</p>
+		
+
+			<span class="badge">CSV</span>
+	
+		
+		
+
+			<span class="badge">Manuscrits</span>
+			<span class="badge">Images</span>
+	
+		
+
+			<span class="badge">Métiers du livre</span>
+	
+		
+	</a>
+</div>
+
+
+										</div>
+									</section>
+																	</div>
+							</div>
+						</div>
+					</div>
+				</section>
+			</div>
+		</div>
+	</div>
+</main>
+
+
+
+
+<footer id="footer" class="p-4 text-small">
+	<div class="container">
+		<div class="row align-items-center">
+			    
+              <ul class="pdp list-inline mb-0 col-12 col-lg-8">
+                    <li class="list-inline-item pe-3 pe-md-2">
+              <a href="">© 2020 BnF</a>
+              </li>
+                <li class="list-inline-item border-left-black ps-3 pe-3 ps-md-2 pe-md-2">
+              <a href="/fr/a-propos" data-drupal-link-system-path="node/2678">À propos</a>
+              </li>
+                <li class="list-inline-item border-left-black ps-3 pe-3 ps-md-2 pe-md-2">
+              <a href="/fr/conditions-generales-dutilisation-du-site-bnf-api-et-jeux-de-donnees" data-drupal-link-system-path="node/2763">Conditions d&#039;utilisation</a>
+              </li>
+                <li class="list-inline-item border-left-black ps-3 pe-3 ps-md-2 pe-md-2">
+              <a href="/fr/mentions-l%C3%A9gales" data-drupal-link-system-path="node/2677">Mentions légales</a>
+              </li>
+                <li class="list-inline-item border-left-black ps-3 pe-3 ps-md-2 pe-md-2">
+              <a href="/fr/api_cookies" data-drupal-link-system-path="node/2761">Politique de confidentialité</a>
+              </li>
+                <li class="list-inline-item border-left-black ps-3 pe-3 ps-md-2 pe-md-2">
+              <a href="/fr/content/rss.xml" data-drupal-link-system-path="content/rss.xml">RSS</a>
+              </li>
+                <li class="list-inline-item border-left-black ps-3 pe-3 ps-md-2 pe-md-2">
+              <a href="https://www.bnf.fr/fr/contacter-la-bnf">Écrire à la BnF</a>
+              </li>
+                <li class="list-inline-item border-left-black ps-3 pe-3 ps-md-2 pe-md-2">
+              <a href="/fr/accessibilite" data-drupal-link-system-path="node/2765">Accessibilité (non conforme)</a>
+              </li>
+                <li class="list-inline-item border-left-black ps-3 pe-3 ps-md-2 pe-md-2">
+              <a href="/sites/default/files/catalog.jsonld" title="DCAT est une ontologie RDF pour décrire des jeux de données.">DCAT</a>
+              </li>
+        </ul>
+  
+
+
+
+
+			<div class="social col-lg-4 col-12 d-flex justify-content-lg-end justify-content-center" >
+				<a href="https://x.com/laBnF" class="ms-2 mr-2 text-decoration-none" target="_blank">
+					<span class="d-flex flex-column align-items-center">
+						<span class="fa-half fa-stack align-top">
+							<i class="fab fa-x-twitter fa-stack-1x" role="img" aria-label="Suivez-nous sur X"></i>
+						</span>
+						<span class="d-block" style="font-size: 10px;">X</span>
+					</span>
+				</a>
+				<a href="https://www.facebook.com/bibliothequebnf" class="align-items-center d-flex flex-column ms-2 mr-2 text-decoration-none" target="_blank">
+					<span class="d-flex flex-column align-items-center">
+						<span class="fa-half fa-stack align-top">
+							<i class="fab fa-facebook-f fa-stack-1x" role="img" aria-label="Suivez-nous sur Facebook"></i>
+						</span>
+						<span class="d-block" style="font-size: 10px;">facebook</span>
+					</span>
+				</a>
+				<a href="https://www.instagram.com/labnf/" class="align-items-center d-flex flex-column ms-2 mr-2 text-decoration-none" target="_blank">
+					<span class="d-flex flex-column align-items-center">
+						<span class="fa-stack fa-half align-top">
+							<i class="fab fa-instagram fa-stack-1x"></i>
+						</span>
+						<span class="d-block" style="font-size: 10px;" role="img" aria-label="Suivez-nous sur Instagram">instagram</span>
+					</span>
+				</a>
+				<a href="https://www.youtube.com/channel/UC4qeHjCTm6etgMiHXzbTd0A" class="align-items-center d-flex flex-column ms-2 mr-2 text-decoration-none" target="_blank">
+					<span class="d-flex flex-column align-items-center">
+						<span class="fa-stack fa-half align-top">
+							<i class="fab fa-youtube fa-stack-1x" role="img" aria-label="Suivez-nous sur Youtube"></i>
+						</span>
+						<span class="d-block" style="font-size: 10px;">youtube</span>
+					</span>
+				</a>
+			</div>
+		</div>
+	</div>
+</footer>
+<div id="block-tagaucitroncentraliseblock">
+  
+    
+      <div class="marquage">
+<script async defer type="text/javascript" src="https://multimedia-ext.bnf.fr/bnf_marquage/bnf_marquage.js??version=1.0&domaine=api_p.bnf.fr"></script>
+<div class="marquage-page"		           		
+	data-siten1="18798"		
+	data-level2="77"				
+	data-chapitre1="Api"					
+    data-titre="Dumps_Mandragore"	>
+</div>
+</div>
+  </div>
+
+<div class="modal fade" id="imageModal" tabindex="-1" aria-labelledby="imageModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-xl">
+    <div class="modal-content bg-white text-dark rounded shadow-lg">
+
+      <div class="modal-header border-0">
+        <h5 id="imageModalLabel" class="modal-title visually-hidden">Image agrandie dans une fenêtre modale</h5>
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="modal"
+                aria-label="Fermer la fenêtre d’aperçu de l’image"></button>
+      </div>
+
+      <div class="modal-body text-center px-4 pt-3 pb-4">
+        <img id="imageModalTarget"
+             src=""
+             alt=""
+             class="img-fluid w-100" />
+        <div id="imageModalCaption"
+             class="text-dark mt-3 fs-5 text-center"></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  </div>
+
+    
+    <script type="application/json" data-drupal-selector="drupal-settings-json">{"path":{"baseUrl":"\/","pathPrefix":"fr\/","currentPath":"node\/2827","currentPathIsAdmin":false,"isFront":false,"currentLanguage":"fr"},"pluralDelimiter":"\u0003","suppressDeprecationErrors":true,"ajaxPageState":{"libraries":"eJx1jEEKwzAMBD_kxk8ysq04CootJPmQ37ellJJAb8vM7ua-JhBKFY1aj--4W7KiJB7yVZYN1He748YjAz8-m7_WT6be7taO16VDC2UoxqpTgJcymEEMw0rsqLGAOI0eBBSagmz2bf7IMrvMzGQb1mCnOR4xg-ETfq1XmQ","theme":"bnf_api_design","theme_token":null},"ajaxTrustedUrl":[],"user":{"uid":0,"permissionsHash":"5b7f64e59bc1725b892d3c50fd81a3b354477005ef440d85808ca7d8f48ea10f"}}</script>
+<script src="/core/assets/vendor/jquery/jquery.min.js?v=4.0.0-beta.2"></script>
+<script src="/core/assets/vendor/once/once.min.js?v=1.0.1"></script>
+<script src="/sites/default/files/languages/fr__hrsTujhF5bc-cOmZtVtpETPIggvKEw9sJWVK6FwILs.js?to2phm"></script>
+<script src="/core/misc/drupalSettingsLoader.js?v=11.1.10"></script>
+<script src="/core/misc/drupal.js?v=11.1.10"></script>
+<script src="/core/misc/drupal.init.js?v=11.1.10"></script>
+<script src="/core/assets/vendor/tabbable/index.umd.min.js?v=6.2.0"></script>
+<script src="/themes/custom/bnf_api_design/js/vendors/scrollnav/scrollnav.js?to2phm"></script>
+<script src="/themes/custom/bnf_api_design/js/scripts/script_api.js?to2phm"></script>
+<script src="/core/misc/progress.js?v=11.1.10"></script>
+<script src="/core/assets/vendor/loadjs/loadjs.min.js?v=4.3.0"></script>
+<script src="/core/misc/debounce.js?v=11.1.10"></script>
+<script src="/core/misc/announce.js?v=11.1.10"></script>
+<script src="/core/misc/message.js?v=11.1.10"></script>
+<script src="/core/misc/ajax.js?v=11.1.10"></script>
+<script src="/themes/custom/bnf_api_design/js/vendors/bootstrap-5.0.2/bootstrap.bundle.min.js?to2phm"></script>
+<script src="/themes/custom/bnf_api_design/js/vendors/tinyslider/tinysler.js?to2phm"></script>
+<script src="/themes/custom/bnf_api_design/js/scripts/script_navigation.js?to2phm"></script>
+<script src="/core/misc/form.js?v=11.1.10"></script>
+<script src="/core/misc/details-summarized-content.js?v=11.1.10"></script>
+<script src="/core/misc/details-aria.js?v=11.1.10"></script>
+<script src="/core/misc/details.js?v=11.1.10"></script>
+
+  </body>
+</html>

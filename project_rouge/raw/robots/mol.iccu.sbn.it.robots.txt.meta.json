@@ -1,0 +1,22 @@
+{
+ "url": "https://mol.iccu.sbn.it/robots.txt",
+ "final_url": "https://mol.iccu.sbn.it/robots.txt",
+ "status": 404,
+ "headers": {
+  "access-control-allow-credentials": "true",
+  "access-control-allow-headers": "X-Accept-Charset,X-Accept,Content-Type,X-Requested-With,X-File-Name,X-HTTP-Method-Override, Cache-control, Content-Length",
+  "access-control-allow-methods": "POST, GET, PUT, OPTIONS, PATCH, DELETE",
+  "cache-control": "no-store, no-cache, must-revalidate",
+  "content-type": "text/html; charset=UTF-8",
+  "date": "Tue, 01 Dec 2026 19:00:53 GMT",
+  "expires": "Thu, 19 Nov 1981 08:52:00 GMT",
+  "pragma": "no-cache",
+  "server": "Apache/2.4.52 (Ubuntu)",
+  "set-cookie": "PHPSESSID=j5545dg1s1erav4q16ueu581ad; path=/",
+  "content-length": "551",
+  "connection": "close"
+ },
+ "retrieved": "2026-12-01T19:00:53+00:00",
+ "sha256": "963c64ce478c1c8f1922489ba6046132bdb409da1d82c1cbe429be723e496d1b",
+ "bytes": 551
+}

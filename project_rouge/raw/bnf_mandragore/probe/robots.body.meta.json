@@ -1,0 +1,21 @@
+{
+ "url": "https://api.bnf.fr/robots.txt",
+ "final_url": "https://api.bnf.fr/robots.txt",
+ "status": 200,
+ "headers": {
+  "Date": "Tue, 01 Dec 2026 18:43:35 GMT",
+  "Server": "Apache",
+  "Last-Modified": "Fri, 20 Nov 2026 08:52:31 GMT",
+  "ETag": "\"7ee-660b15d560119-gzip\"",
+  "Accept-Ranges": "bytes",
+  "Vary": "Accept-Encoding,User-Agent",
+  "Content-Encoding": "gzip",
+  "Content-Length": "690",
+  "Content-Type": "text/plain; charset=UTF-8",
+  "Keep-Alive": "timeout=5, max=499",
+  "Connection": "Keep-Alive"
+ },
+ "retrieved": "2026-12-01T18:43:35+00:00",
+ "sha256": "d06f27a79329777cd7ff68f96597458e482697cc6c215393523dd57fbbd13144",
+ "bytes": 2030
+}

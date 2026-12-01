@@ -1,0 +1,25 @@
+{
+ "url": "https://initiale.irht.cnrs.fr/robots.txt",
+ "final_url": "https://initiale.irht.cnrs.fr/?e=900",
+ "status": 200,
+ "headers": {
+  "Date": "Tue, 01 Dec 2026 18:43:54 GMT",
+  "Server": "Apache",
+  "X-Frame-Options": "SAMEORIGIN",
+  "X-Content-Type-Options": "nosniff",
+  "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+  "Referrer-Policy": "no-referrer-when-downgrade",
+  "Vary": "X-Sentinel-Probe,Accept-Encoding",
+  "Last-Modified": "Fri, 27 Nov 2026 08:28:39 GMT",
+  "ETag": "\"a2d3-6613dd8e2852d-gzip\"",
+  "Accept-Ranges": "bytes",
+  "Content-Encoding": "gzip",
+  "Content-Length": "14026",
+  "Keep-Alive": "timeout=2, max=97",
+  "Connection": "Keep-Alive",
+  "Content-Type": "text/html"
+ },
+ "retrieved": "2026-12-01T18:43:54+00:00",
+ "sha256": "cb9f215243084a6fc5c69b43b8e01b6fe11cb485236244896fa886fd9aea76a9",
+ "bytes": 41683
+}

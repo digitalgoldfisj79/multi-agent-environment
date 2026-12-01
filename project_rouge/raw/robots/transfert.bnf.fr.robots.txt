@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head id="j_id_5"><link type="text/css" rel="stylesheet" href="/javax.faces.resource/theme.css.xhtml?ln=primefaces-aristo" /><link rel="stylesheet" type="text/css" href="/javax.faces.resource/gfacesCNDAQL.css.xhtml?ln=css" /><link rel="stylesheet" type="text/css" href="/javax.faces.resource/components.css.xhtml?ln=primefaces&amp;v=BDUBWS" /><script type="text/javascript" src="/javax.faces.resource/jquery/jquery.js.xhtml?ln=primefaces&amp;v=BDUBWS"></script><script type="text/javascript" src="/javax.faces.resource/core.js.xhtml?ln=primefaces&amp;v=BDUBWS"></script><script type="text/javascript" src="/javax.faces.resource/components.js.xhtml?ln=primefaces&amp;v=BDUBWS"></script><script type="text/javascript" src="/javax.faces.resource/sticky/sticky.js.xhtml?ln=gfaces"></script><script type="text/javascript" src="/javax.faces.resource/jquery/jquery-plugins.js.xhtml?ln=primefaces&amp;v=BDUBWS"></script><link rel="stylesheet" type="text/css" href="/javax.faces.resource/css/styles.css.xhtml?ln=commonLINFSH" /><link rel="stylesheet" type="text/css" href="/javax.faces.resource/default/css/theme.css.xhtml?ln=themesLINFSH" /><script type="text/javascript">if(window.PrimeFaces){PrimeFaces.settings.locale='fr';}</script><title>Client Web BNF - Erreur</title><script type="text/javascript" src="/javax.faces.resource/gfacesCNDAQL.js.xhtml?ln=js"></script><script type="text/javascript" src="/javax.faces.resource/languagesCNDAQL.js.xhtml?ln=js"></script><script type="text/javascript" src="/javax.faces.resource/js/languages.js.xhtml?ln=commonLINFSH"></script><script type="text/javascript" src="/javax.faces.resource/js/scripts.js.xhtml?ln=commonLINFSH"></script><script type="text/javascript" src="/javax.faces.resource/js/base64_jquery.js.xhtml?ln=commonLINFSH"></script><script type="text/javascript" src="/javax.faces.resource/js/placeholder.js.xhtml?ln=commonLINFSH"></script><script type="text/javascript" src="/javax.faces.resource/js/sessionTimeoutWarning.js.xhtml?ln=commonLINFSH"></script>
+	<script type="text/javascript">
+		// Load SessionTimeoutCounterModule with session timeout from global preferences
+		var SessionTimeoutCounter = SessionTimeoutCounterModule(1200);
+	</script><script type="text/javascript" src="/javax.faces.resource/font-awesome/5.6.1/js/all.js.xhtml?ln=webjars"></script>
+
+
+	<script type="text/javascript">
+		var sessionURLAllowed = false;
+		var invalidBrowserLocation = "/InvalidBrowser.xhtml";
+
+		if (!sessionURLAllowed) {
+			//Try setting the cookie then getting the cookie. if the 
+			//cookie returns as undefined we know that cookies are not enabled.
+			if (!PrimeFaces.cookiesEnabled()) {
+				location.href = invalidBrowserLocation;
+			}
+		}
+	</script><script type="text/javascript" src="/javax.faces.resource/js/container.js.xhtml?ln=commonLINFSH"></script>
+		<script type="text/javascript">
+			$(document).ready(function(){
+				var hoverStyle = 'ui-state-hover';
+
+				// We want to give focus to the logout link when the down key is pressed
+				// from the account menu.
+				$('#accountLink').keydown(function(e){
+					var code = e.keyCode || e.which;
+
+					if(code === 40){
+						$('#logoutLink').addClass(hoverStyle);
+					}
+				});
+
+				//Key handlers for 'logout' and 'help' links in account menu
+				$('#accountMenu').keydown(function(e){
+					var code = e.keyCode || e.which;
+					var $currentMenuItem = $('.ui-state-hover');
+
+					//Tab key
+					if(code === 9){
+						$(this).hide();
+						$('#accountLink').focus();
+					}
+					//Left key
+					else if(code === 37){
+						$('#logoutLink').addClass(hoverStyle);
+						$('#helpLink').removeClass(hoverStyle);
+					}
+					//Up key. Prevents focus from being given to the user info at the top of the menu.
+					else if(code === 38){
+						$currentMenuItem.removeClass(hoverStyle);
+						$('#logoutLink').addClass(hoverStyle);
+					}
+					//Right key
+					else if(code === 39){
+						$('#helpLink').addClass(hoverStyle);
+						$('#logoutLink').removeClass(hoverStyle);
+					}
+				});
+
+				$('#accountMenu .ui-helper-hidden-accessible').keydown(function(e){
+					var code = e.keyCode || e.which;
+					var $currentMenuItem = $('.ui-state-hover');
+
+					// If the enter key is pressed, give focus to the currently selected item
+					// and treat it like a mouse click.
+					if(code === 13 && $currentMenuItem.attr('id') == "menuBarItem"){
+						$currentMenuItem.get(1).focus();
+						$currentMenuItem.get(1).click();
+					}
+				});
+
+				$('#imageLink').on('focus', function(e){
+					$('.brandImage').addClass('brandImage-border');
+				});
+				$('#imageLink').on('blur', function(e){
+					$('.brandImage').removeClass('brandImage-border')
+				});
+			});
+		</script></head><body><div id="page"><div id="navigation" class="Navigation"><div class="NavigationInner"><div style="min-height:100%; position: relative;"><a id="imageLink" href="/webclient/Dashboard.xhtml" class="ui-link ui-widget"><img src="/custom/BNFtransfert.jpg" alt="GoAnywhere Web Client" class="brandImage" /></a><div id="j_id_u"></div><script id="j_id_u_s" type="text/javascript">$(function(){PrimeFaces.cw("Sticky","widget_j_id_u",{id:"j_id_u",target:"navigation"});});</script><div id="footer">Fourni par <a href="https://www.GoAnywhere.com/powered-by" target="_blank">GoAnywhere</a></div></div></div></div><div class="ContentWrapper"><div class="HeaderOuter"><form id="PageHeaderForm" name="PageHeaderForm" method="post" action="/common/Error.xhtml" style="margin: 0px;" enctype="application/x-www-form-urlencoded"><table cellpadding="0" cellspacing="0" class="PageHeader"><tbody>
+<tr><td class="PageHeader"><div></div></td><td><div id="accountDiv"><div id="languageMenu" class="ui-menu ui-menu-dynamic ui-widget ui-widget-content ui-corner-all ui-helper-clearfix ui-shadow AccountMenu" role="menu"><div tabindex="0" class="ui-helper-hidden-accessible"></div><ul class="ui-menu-list ui-helper-reset"><li class="ui-menuitem ui-widget ui-corner-all" role="menuitem"><a tabindex="-1" class="ui-menuitem-link ui-corner-all" href="#" onclick="PrimeFaces.addSubmitParam(&quot;PageHeaderForm&quot;,{&quot;languageMenu&quot;:&quot;languageMenu&quot;,&quot;languageMenu_menuid&quot;:&quot;0&quot;}).submit(&quot;PageHeaderForm&quot;);return false;"><span class="ui-menuitem-text">English</span></a></li><li class="ui-menuitem ui-widget ui-corner-all" role="menuitem"><a tabindex="-1" class="ui-menuitem-link ui-corner-all" href="#" onclick="PrimeFaces.addSubmitParam(&quot;PageHeaderForm&quot;,{&quot;languageMenu&quot;:&quot;languageMenu&quot;,&quot;languageMenu_menuid&quot;:&quot;2&quot;}).submit(&quot;PageHeaderForm&quot;);return false;"><span class="ui-menuitem-text">Français</span></a></li></ul></div><script id="languageMenu_s" type="text/javascript">$(function(){PrimeFaces.cw("PlainMenu","widget_languageMenu",{id:"languageMenu",overlay:true,my:"right top",at:"right bottom",trigger:"languageLink",triggerEvent:"click"});});</script><a id="languageLink" href="#" class="ui-commandlink ui-widget languageCircle" aria-label="" onclick="PrimeFaces.ab({s:&quot;languageLink&quot;,f:&quot;PageHeaderForm&quot;,g:false});return false;" title=""><img id="j_id_1a" src="" class="fas fa-globe languageIcon" alt="???alt.languageIcon???" /><span class="languageIcon"> Français </span><img id="j_id_1c" src="" class="fas fa-caret-down languageIcon" alt="???alt.languageArrow???" /></a></div></td></tr>
+</tbody>
+</table><input type="hidden" name="PageHeaderForm_SUBMIT" value="1" /><input type="hidden" name="javax.faces.ViewState" id="j_id__v_0:javax.faces.ViewState:1" value="8P3B5KRpuk8BHU89bvwyCz7Bh8CMt8YwLpxVvwoPIwAApzMJMTh8E7qCjZYXg+8NHibnG93qVI06YYPKO1XFpH1cPSE=" autocomplete="off" /></form></div><div class="Content">
+		<div id="pageInfo"><h1>404 Page non trouvée</h1><p>L'URL demandée n'a pas été trouvée sur ce serveur.</p><p>Requested URL: /robots.txt</p>
+		</div></div>
+				<script>
+					$('input, textarea').placeholder();
+				</script></div>
+	<script>
+		function showWorkingDialog() {
+			SessionTimeoutCounter.ajaxRequestActive = true;
+			PF('Working').show();
+		}
+
+		function hideWorkingDialog() {
+			SessionTimeoutCounter.ajaxRequestActive = false;
+			PF('Working').hide();
+		}
+	</script><div id="commonstatus"></div><script id="commonstatus_s" type="text/javascript">$(function(){PrimeFaces.cw("AjaxStatus","widget_commonstatus",{id:"commonstatus",start:function(){showWorkingDialog();},error:function(){if(arguments[3] != 'abort') {alert('An unknown error occurred');}},complete:function(){hideWorkingDialog();}});});</script><div id="j_id_25" class="ui-dialog ui-widget ui-widget-content ui-corner-all ui-shadow ui-hidden-container"><div class="ui-dialog-content ui-widget-content" id="j_id_25_content"><div style="float: left;"><img src="/images/processing.gif" align="center" alt="" /></div><div style="float: left;"><div style="line-height: 31px; margin-left: 10px; vertical-align: middle;"><span style="font-weight: bold;">Veuillez patienter...</span></div></div></div></div><script id="j_id_25_s" type="text/javascript">PrimeFaces.cw("Dialog","Working",{id:"j_id_25",draggable:false,resizable:false,modal:true,closeOnEscape:true});</script>
+	<script>
+		PF('Working').getJQ().removeAttr('aria-labelledby');
+	</script></div></body>
+</html>

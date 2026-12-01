@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="oai2.xsl"?>
+<OAI-PMH xmlns="http://www.openarchives.org/OAI/2.0/"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/
+         http://www.openarchives.org/OAI/2.0/OAI-PMH.xsd">
+ <responseDate>2026-12-01T18:44:13Z</responseDate>
+ <request verb="Identify">http://www.e-codices.unifr.ch/oai/oai.php</request>
+ <Identify>
+  <repositoryName>e-codices OAI repository</repositoryName>
+  <baseURL>http://www.e-codices.unifr.ch/oai/oai.php</baseURL>
+  <protocolVersion>2.0</protocolVersion>
+  <adminEmail>mailto:e-codices@unifr.ch</adminEmail>
+  <earliestDatestamp>2005-09-14</earliestDatestamp>
+  <deletedRecord>no</deletedRecord>
+  <granularity>YYYY-MM-DD</granularity>
+  <compression>gzip</compression>
+  <description>
+   <oai-identifier xmlns="http://www.openarchives.org/OAI/2.0/oai-identifier"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/oai-identifier
+                   http://www.openarchives.org/OAI/2.0/oai-identifier.xsd">
+    <scheme>oai</scheme>
+    <repositoryIdentifier>e-codices.ch</repositoryIdentifier>
+    <delimiter>:</delimiter>
+    <sampleIdentifier>oai:e-codices.ch:anIdentifier</sampleIdentifier>
+   </oai-identifier>
+  </description>
+  <description>
+   <branding xmlns="http://www.openarchives.org/OAI/2.0/branding/"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/branding/
+             http://www.openarchives.org/OAI/2.0/branding.xsd">
+    <collectionIcon>
+     <url>../img/frontend/logo-pdf.jpg</url>
+     <link>https://www.e-codices.ch/</link>
+     <title>e-codices – Virtual Manuscript Library of Switzerland</title>
+     <width>400</width>
+     <height>99</height>
+    </collectionIcon>    
+   </branding>
+  </description>
+ </Identify>
+</OAI-PMH>

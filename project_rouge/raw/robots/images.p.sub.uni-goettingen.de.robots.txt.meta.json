@@ -1,0 +1,19 @@
+{
+ "url": "https://images.p.sub.uni-goettingen.de/robots.txt",
+ "final_url": "https://images.p.sub.uni-goettingen.de/robots.txt",
+ "status": 200,
+ "headers": {
+  "Date": "Tue, 01 Dec 2026 19:43:43 GMT",
+  "Content-Type": "text/plain",
+  "Content-Length": "116",
+  "Connection": "keep-alive",
+  "Last-Modified": "Tue, 01 Dec 2026 17:06:08 GMT",
+  "ETag": "\"6b0efe80-74\"",
+  "X-Frame-Options": "sameorigin",
+  "Accept-Ranges": "bytes",
+  "Strict-Transport-Security": "max-age=31536000; includeSubDomains"
+ },
+ "retrieved": "2026-12-01T19:43:43+00:00",
+ "sha256": "a5011b9cbfad4824e1782f55ad65532e5f90416de9b27acd0c9abaf2574d68f1",
+ "bytes": 116
+}
