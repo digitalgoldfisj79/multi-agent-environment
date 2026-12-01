@@ -674,3 +674,18 @@
 2026-12-01T22:15:15+00:00 register arca: 24244 rows
 2026-12-01T22:15:19+00:00 register: 89758 rows; sources {'arca': 24244, 'manus': 18165, 'hsp': 15509, 'bodleian': 14387, 'mandragore': 8091, 'manucomp': 7637, 'eggyk': 1323, 'kb_byvanck': 402}; cross-source dup groups 1816; non-primary rows 2172
 2026-12-01T22:15:44+00:00 package: manifest of 70295 files
+2026-12-01T22:42:04+00:00 c04: 47 records share 17 files
+2026-12-01T22:43:21+00:00 c04: status {'recovered': 36, 'sha_mismatch': 11}; blind copies matching recorded blind_sha256: 13
+2026-12-01T22:43:59+00:00 c04: 47 records share 17 files
+2026-12-01T22:44:12+00:00 c04: status {'recovered': 36, 'recovered_reencoded': 11}; blind copies matching recorded blind_sha256: 36
+2026-12-01T22:47:45+00:00 register mandragore: 8091 rows
+2026-12-01T22:47:49+00:00 register hsp: 15509 rows
+2026-12-01T22:47:58+00:00 register bodleian: 14387 rows
+2026-12-01T22:48:05+00:00 register manus: 18165 rows
+2026-12-01T22:48:06+00:00 register kb_byvanck: 402 rows
+2026-12-01T22:48:06+00:00 register eggyk: 1323 rows
+2026-12-01T22:48:06+00:00 register manucomp: 7637 rows
+2026-12-01T22:48:11+00:00 register arca: 24244 rows
+2026-12-01T22:48:15+00:00 register: 89758 rows; sources {'arca': 24244, 'manus': 18165, 'hsp': 15509, 'bodleian': 14387, 'mandragore': 8091, 'manucomp': 7637, 'eggyk': 1323, 'kb_byvanck': 402}; cross-source dup groups 1816; non-primary rows 2172
+2026-12-01T22:49:31+00:00 coverage report: 15 providers; pilot cells 24; failures 60
+2026-12-01T22:51:00+00:00 package: manifest of 70929 files

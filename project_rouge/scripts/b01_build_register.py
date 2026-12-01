@@ -398,13 +398,14 @@ def main():
     df = df.drop(columns=["_p"])
     for c in ("earliest", "latest"):
         df[c] = pd.to_numeric(df[c], errors="coerce").astype("Int64")
-    # EggyK is a third-party spreadsheet: the full register incl. EggyK stays local (gitignored);
-    # the public register omits EggyK rows (dedup flags above were computed WITH EggyK included).
+    # 2026-12-01: user authorised publication ("Public is fine"), so the public register now carries all
+    # sources incl. EggyK and ManuComp rows. EggyK rows are a zodiac-selected candidate list
+    # (selection-biased): filter source != "eggyk" for any frame-based analysis.
+    # register/local_only/ copy kept for path compatibility with earlier scripts.
     os.makedirs(os.path.join(REG, "local_only"), exist_ok=True)
     df.to_parquet(os.path.join(REG, "local_only", "unified_register_with_eggyk.parquet"), index=False)
-    pub = df[~df.source.isin(["eggyk", "manucomp"])]  # third-party / private-DB-derived rows stay local
-    pub.to_parquet(os.path.join(REG, "unified_register.parquet"), index=False)
-    pub.to_csv(os.path.join(REG, "unified_register.csv"), index=False)
+    df.to_parquet(os.path.join(REG, "unified_register.parquet"), index=False)
+    df.to_csv(os.path.join(REG, "unified_register.csv"), index=False)
     log(f"register: {len(df)} rows; sources {df['source'].value_counts().to_dict()}; "
         f"cross-source dup groups {len(multi)}; non-primary rows {int((~df['is_primary']).sum())}")
 

@@ -1,18 +1,18 @@
-# --- withheld from the PUBLIC repository (rights / blinding); kept in the session folder and sent to the user ---
+# --- deferred until covariate coding is closed (blinding integrity) ---
+# Originals live under cell-named paths and each blind copy is strip_jpeg(original), so publishing
+# both would let anyone rebuild the key by hashing. Commit pilot/images/ once pilot/blinding/CODING_CLOSED exists.
 pilot/images/
-pilot/blinding/
-raw/eggyk/
+# blinding key: never committed
+pilot/blinding/KEY_DO_NOT_SHARE.json
+pilot/blinding/CODING_CLOSED
+# EggyK source XLSX (381 MB) not re-hosted: public URL in docs; derived CSVs are committed
+raw/eggyk/eggyk_export.xlsx
 # nested git clones: provenance recorded in docs/bodleian_git_sources.txt (re-clone at those commits)
 raw/bodleian/git/
 # derivable from raw/bnf_mandragore/files/MandragoreEAD.zip
 raw/bnf_mandragore/extracted/
 *.tmp
 *.part
+*.mismatch
 __pycache__/
-checkpoints/register_eggyk.pkl
-register/local_only/
 deliverables_local/
-# private Supabase-derived material: kept local, delivered to the user directly
-docs/supabase_prior_ledger/
-raw/manucomp/
-checkpoints/register_manucomp.pkl

@@ -227,7 +227,11 @@ def acquire_mandragore(row, ud, store):
                 "decoration_unit": t["ud"], "ud_subject": t["sujet"],
                 "selection_rule": "mandragore figurative UD, hash order; region=matching annotation else largest",
                 "rights": "Gallica/BnF conditions d'utilisation; metadata Licence ouverte"}
-        rec, why = get_image(image_request(cv, region), meta, store, f"f{t['f']}_{region.replace(',', '-')}.jpg")
+        # filename must include the ark: each Mandragore decoration unit has its own btv1b ark and most
+        # are f1, so f"f{n}_..." alone collided and overwrote images (bug fixed 2026-12-01, see c04).
+        btvid = t["btv"].split("/")[-1]
+        rec, why = get_image(image_request(cv, region), meta, store,
+                             f"{btvid}_f{t['f']}_{region.replace(',', '-')}.jpg")
         (recs.append(rec) if rec else notes.append(f"f{t['f']}:{why}"))
     return recs, notes
 

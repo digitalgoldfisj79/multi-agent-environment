@@ -16,6 +16,8 @@
 - **2026-12-01: the pilot frame is NOT matched on technique, support or genre.** The prior frozen design requires matching (pen drawing + selective colour vs opaque painting; paper vs parchment; genre). The pilot mixes Mandragore painted miniatures, Bodleian slides and HSP random pages. **The pilot is a feasibility/access test only and must be redrawn (or post-stratified on independently coded technique/support) before any H1/H2 test.**
 - 2026-12-01: pilot independence check. None of the 240 pilot manuscripts is in the prior discovery or negative panels (regex check against 27 shelfmarks).
 - 2026-12-01: `register_id` was not unique (17 rows / 9 ids: Bodleian multi-item files, one Mandragore campaign under 2 shelfmarks). Fixed with a stable shelfmark-hash suffix.
+- **2026-12-01 (round 3): PILOT IMAGE LOSS BY FILENAME COLLISION. Corrects the "579 images" statement in the PILOT RESULT section.** `c01_pilot_acquire.py` saved Mandragore images as `f<n>_<region>.jpg`. Each Mandragore decoration unit has its own ark and most are `f1`, so units of one manuscript overwrote each other. **47 pilot records (17 Mandragore manuscripts, cells FRA/GER/IBE/LOW/BRI) pointed to only 17 files, so 30 images were lost on disk.** `provenance.jsonl` kept the correct per-download sha256 (which is how the loss was detected). Every blind copy, contact sheet and region zip delivered before 22:44 UTC showed the wrong (duplicate) picture for 30 codes. Repair (`scripts/c04_fix_mandragore_collisions.py`; log `pilot/provenance_corrections.jsonl`): all 47 re-fetched from the recorded request URL to unique ark-named files. **36 are byte-identical to the original download.** 11 are `recovered_reencoded`: same URL, region and pixel dimensions, but different bytes. The server is now self-consistent (two re-fetches give identical sha256 and pixels), but its output changed since the first download. The original bytes of those 11 cannot be recovered, and their HMAC codes are kept as identifiers. Naming is fixed in c01. All 578 codes now map to 578 distinct files, and there are no duplicate coding copies. Also lost by the same collision: per-unit `annotationList.json` files (the region used is still recorded per image in provenance). Any earlier delivered image zip is superseded.
+- 2026-12-01 (round 3): **the blinding is not robust to a coder who consults the public repository.** `provenance.jsonl` (public since round 1) records each original's pixel dimensions and cell path, and a coding copy's size is a deterministic downscale of those dimensions. A deliberate cross-reference can therefore recover the cell for many codes. The blinding protects only against inadvertent exposure, so coders must be told not to open the repository during coding. Originals (`pilot/images/`) stay unpublished until `pilot/blinding/CODING_CLOSED` exists, because publishing them would make the key recoverable by simple hashing.
 - 2026-12-01 (user instruction): **robots.txt exclusions lifted** ("Ignore robots"). KB Byvanck un-quarantined. BVMM/Arca/IRHT API and BNE open data re-opened at conservative rates. **Not done:** defeating Gallica's Cloudflare challenge, or disguising traffic to get past ÖNB/e-codices connection blocks (active access controls).
 
 ## Calibration tracker
@@ -24,6 +26,8 @@
 | All 24 cells fillable to 10 MSS with IIIF images (frozen protocol) | 2026-12-01 | 90% | provisional |
 | Pilot frame usable for H1/H2 without provider balancing | 2026-12-01 | 15% | provisional; likely to fail |
 | Region assignment ≥90% correct (high/medium confidence) | 2026-12-01 | 70% | provisional; mapper unaudited |
+| 47/47 collided Mandragore images restored to intended region (36 byte-exact, 11 re-encoded) | 2026-12-01 | 90% | provisional |
+| c05 agreement statistics correct (κ, α) | 2026-12-01 | 95% | provisional; self-tested only |
 
 ---
 
@@ -105,12 +109,12 @@ will be drawn from it.**
 - Reminder: Manus = repository in Italy, NOT Italian origin. Region is only from "luogo di copia" (~3%).
 
 ## 2026-12-01: PILOT RESULT (descriptive only; feasibility; no pigmentation coding done)
-- **24/24 cells reached 10/10 manuscripts** (240 manuscripts, 579 images; 578 distinct blind codes because one image is byte-identical across 2 records). Attempts per cell 10–16. Frame sizes: 11 (IBE 1401–1450) to 325 (FRA 1201–1300).
+- **24/24 cells reached 10/10 manuscripts** (240 manuscripts, 579 images; 578 distinct blind codes because one image is byte-identical across 2 records) **[CORRECTED round 3: until the repair only 548 distinct image files existed on disk; 30 Mandragore images were overwritten. See corrections B]**. Attempts per cell 10–16. Frame sizes: 11 (IBE 1401–1450) to 325 (FRA 1201–1300).
 - Resolution: 571 ok (≥1500 px long side), 4 marginal, 4 insufficient (kept; never negatives). Median long side 2000 px.
 - Selection route: 206 Mandragore figurative decoration units (full page; regions only for the 2019 segmented sample); 32 Bodleian catalogue-cited figurative folios; **341 hash-ordered pages with no catalogue locus (HSP and Bodleian fallback). Many of these are probably text pages without faces (UNVERIFIED; face yield is the first thing blinded coders must measure).**
 - **Provider confound per cell (must be addressed before any inference):** IBE is dominated by Mandragore (31/40 MSS; IBE 1201–1300 = 10/10 Mandragore). BRI is mostly Bodleian. HSP contributes 0–4 per cell. Colour calibration differs by provider.
 - Skips (55): 26 no eligible figurative page in the metadata; 18 non-image responses from HSP partner servers; 12 manifests not JSON; 6 robots.txt disallow (enforced at runtime); 5 connection/proxy errors. All in `logs/failed_requests.jsonl`.
-- **Withheld from the public repository** (rights/blinding): `pilot/images/`, `pilot/blinding/` (sheets, blind copies, key), `raw/eggyk/` (third-party spreadsheet with embedded images). SHA256 in `docs/withheld_files_sha256.txt`; delivered to the user directly.
+- ~~Withheld from the public repository: `pilot/images/`, `pilot/blinding/`, `raw/eggyk/`~~ **Superseded round 3b:** everything except the key, the originals (deferred until coding closes) and the EggyK XLSX is now public.
 
 ### What would make this pilot misleading (audit checklist)
 1. Region = cataloguers' origin attribution. Origin attributions are partly *style-based*, so the region label may already encode style → circularity risk for a style-feature test.
@@ -163,8 +167,35 @@ will be drawn from it.**
 - P(survives 60d): "accessible paper IIIF frame is ≥80% German" = 85% (Mandragore support unknown could add French paper MSS); "technique is not metadata-codable at scale with these providers" = 90%.
 
 ## 2026-12-01 (round 2) summary and status
-- Register (local, all sources): 89,758 rows (Arca 24,244; Manus 18,165; HSP 15,509; Bodleian 14,387; Mandragore 8,091; ManuComp 7,637; EggyK 1,323; KB 402). Public register omits EggyK and ManuComp (third-party / private-DB-derived).
+- Register (local, all sources): 89,758 rows (Arca 24,244; Manus 18,165; HSP 15,509; Bodleian 14,387; Mandragore 8,091; ManuComp 7,637; EggyK 1,323; KB 402). ~~Public register omits EggyK and ManuComp~~ (superseded round 3b: public register now includes them).
 - Arca harvest: 24,244/24,259 (99.94%). The API caps deep paging at 10,000; recovered by partitioning on dating, and the oversized "15e s." partition on support. 15 records unaccounted for (UNVERIFIED cause: facet-string edge cases).
 - Not obtained (active blocks, not circumvented): Gallica, BNE (all hosts Cloudflare), ÖNB (connection resets), e-codices (empty replies). Initiale down.
-- Prior Project Rouge ledger (Supabase) read in full and its retractions moved to the top of this file. A verbatim copy is kept locally (not in the public repo).
+- Prior Project Rouge ledger (Supabase) read in full and its retractions moved to the top of this file. A verbatim copy is in `docs/supabase_prior_ledger/` (public since round 3b).
 - **Status of the brief:** acquisition pilot and coverage audit done; round-2 audit shows the matched design is **not yet feasible** from metadata (technique uncodable; paper frame ≈84% German). No geographical conclusion is drawn.
+
+## 2026-12-01 (round 3): COVARIATE CODING PROTOCOL v1 (frozen before any coding; user chose option (a))
+Purpose: code matching covariates from the images, blind to region/period/source, **before** any pigment coding.
+- **Unit:** one blind image (code from `pilot/blinding/`; coding copy = blind copy downscaled to 1600 px long side, ICC kept, EXIF dropped; sha256 in `pilot/coding_copies/_index.json`).
+- **Fields:**
+  1. `faces`: none | 1 | 2-5 | 6+ | unclear
+  2. `codable_face`: yes | no | unclear. *yes* = at least one face whose cheek region can be inspected without guessing at the available resolution.
+  3. `technique` (of the figurative content shown): pen_uncoloured | pen_selective_colour (pen outline with local colour) | tinted_drawing (pen with overall washes) | opaque_painting | grisaille | mixed | no_figurative | not_assessable
+  4. `support_visual`: parchment | paper | not_determinable
+  5. `quality`: ok | blurred | low_resolution | colour_cast | partial_crop
+  6. `note` (≤300 chars). **Coders must not record anything about cheek, lip or flesh colour.**
+- **Coders:** ≥2 independent coders with Contributor access (not Editor). Each sees only their own codes, in their own random order (seeded by coder id). Pigment coding is a later, separate pass.
+- **Agreement:** Cohen's κ per field on the images both coders completed, with the prevalence of each category. κ < 0.6 on `technique` or `codable_face` = rubric needs revision before matching.
+- **Use:** frame matching on technique × support × codable_face. Images coded `no_figurative` or `codable_face = no` are excluded from pigment coding as *not codable*, never as negatives.
+- Interpretation of the user's "be inclusive": every source and every unknown-support/technique record stays in the frame; covariates come from the images, not from missing metadata.
+
+## 2026-12-01 (round 3b): coding tool live, agreement script, publication (descriptive)
+- **Coding tool:** https://claude.ai/artifact/BYsRt1AB3t7eneqdeuDtqB (private until shared). 578 coding copies stored as artifact assets. The code-to-blob map (`pilot/coding_app/images.json`, `asset_map.json`) was built from the upload records, and every entry was checked by sha256 against the local file and `_index.json` (578/578 match, 578 unique URLs). The 34 superseded pre-repair blobs are unreferenced (not deleted: ~19 MB of the 1 GiB quota). DB `codes` was empty at publication. An access-rule probe at Contributor level confirmed that a write to another coder's document is refused.
+- Coding copies are now reproducible with `scripts/c03_coding_copies.py` (PIL thumbnail 1600, LANCZOS, q90, ICC kept, optimize). **Determinism check:** regeneration reproduced all 578 previous files byte-for-byte before the repair.
+- **Agreement script:** `scripts/c05_covariate_agreement.py`. The self-test reproduces Cohen's κ = 0.400 (2×2 textbook table) and Krippendorff's α = 0.743 (Krippendorff 2011 nominal example). A synthetic 2-coder run (100 images, 80% retained technique labels) gave κ = 0.797, close to the analytic expectation of ≈0.80. κ is reported as NaN when chance agreement is 1 (single category), never as 1.0.
+  - **Operationalisation added after freezing protocol v1, before any coding:** the decision statistic is the *pooled* κ (mean over coder pairs, weighted by overlap n) for `technique` and `codable_face`, threshold 0.60. PABAK, Krippendorff's α and the bootstrap 95% CI (2,000 resamples, seed 20261201) are secondary.
+  - Unblinding (`--join-key`) refuses to run until `pilot/blinding/CODING_CLOSED` exists.
+- **Publication (user: "Public is fine"):**
+  - Now in the public repository: the full register incl. ManuComp and EggyK rows (89,758 rows; previously 80,798), ManuComp r16 export, EggyK derived CSVs, the Supabase prior-ledger copy, blind copies, contact sheets, coding copies, the coding app files and the register checkpoints. EggyK rows remain a selection-biased candidate list: filter `source != "eggyk"` for frame analyses.
+  - Not published: the blinding key (never), originals `pilot/images/` (until coding is closed; see corrections B) and the 381 MB EggyK XLSX (public source URL; derived CSVs included).
+  - Downstream scripts (b03, c01, d01) already read the full register, so no analysis output changes.
+- Calibration: "47/47 collided images restored to the intended canvas region" P(survives 60d) = 90% (36 exact; 11 rest on same-URL/same-dimension identity without byte proof). "c05 computes κ/α correctly" = 95% (textbook checks pass; same author wrote the tests).

@@ -1,0 +1,290 @@
+<title>Rouge Covariate Coding</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,600&display=swap">
+<style>
+/* Layout: a light-table workstation, image left, coding sheet right; stacks on phones */
+:root{
+  --bg:#f3f2ee; --panel:#ffffff; --ink:#1e2124; --mute:#62686e; --line:#d9d7d0;
+  --accent:#2d5a7b; --accent-ink:#ffffff; --ok:#2f7a4b; --warn:#9a6a12; --stage:#2a2c2e;
+  --sel:#e5edf3;
+  --f-display:"Fraunces", Georgia, serif; --f-body:"IBM Plex Sans", system-ui, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#17191b; --panel:#212427; --ink:#e7e6e2; --mute:#9aa0a6; --line:#3a3e42;
+  --accent:#7fb0d3; --accent-ink:#0f1b24; --ok:#7cc79a; --warn:#e0b35a; --stage:#0e0f10; --sel:#28343d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#17191b; --panel:#212427; --ink:#e7e6e2; --mute:#9aa0a6; --line:#3a3e42;
+  --accent:#7fb0d3; --accent-ink:#0f1b24; --ok:#7cc79a; --warn:#e0b35a; --stage:#0e0f10; --sel:#28343d; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 var(--f-body)}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 32px;max-width:1500px;margin:0 auto;display:grid;gap:14px}
+header{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:baseline;justify-content:space-between}
+h1{font:600 1.45rem/1.15 var(--f-display);margin:0;text-wrap:balance}
+.sub{color:var(--mute);font-size:.88rem;margin:2px 0 0}
+.status{font:500 .85rem var(--f-mono);display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.pill{padding:3px 9px;border-radius:99px;border:1px solid var(--line);background:var(--panel)}
+.pill.ok{color:var(--ok);border-color:var(--ok)} .pill.warn{color:var(--warn);border-color:var(--warn)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:14px;align-items:start}
+@media (max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.stage{background:var(--stage);border-radius:6px;min-width:0;position:relative}
+.stagebar{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 10px;color:#e8e6e1;font:500 .85rem var(--f-mono);flex-wrap:wrap}
+.code{font:500 1.05rem var(--f-mono);letter-spacing:.06em}
+.viewport{height:min(74vh,880px);overflow:auto;display:grid;place-items:center;cursor:grab}
+.viewport.zoom{place-items:start;cursor:grab}
+.viewport img{max-width:100%;max-height:100%;display:block;user-select:none;-webkit-user-drag:none}
+.viewport.zoom img{max-width:none;max-height:none}
+.empty{color:#cfcdc7;text-align:center;padding:40px 20px;max-width:46ch;font-size:.95rem}
+.sheet{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px;display:grid;gap:12px;min-width:0}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:6px}
+legend{font-weight:600;font-size:.9rem;margin-bottom:4px}
+legend small{font-weight:400;color:var(--mute)}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts label{border:1px solid var(--line);border-radius:5px;padding:5px 9px;font-size:.86rem;cursor:pointer;display:flex;gap:6px;align-items:center;background:var(--bg)}
+.opts input{accent-color:var(--accent)}
+.opts label:has(input:checked){background:var(--sel);border-color:var(--accent)}
+.opts label:focus-within{outline:2px solid var(--accent);outline-offset:1px}
+.k{font:500 .72rem var(--f-mono);color:var(--mute)}
+textarea{width:100%;min-height:58px;resize:vertical;font:inherit;font-size:.88rem;border:1px solid var(--line);border-radius:5px;padding:7px;background:var(--bg);color:var(--ink);box-sizing:border-box}
+.rule{font-size:.8rem;color:var(--warn);margin:0}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+button{font:600 .88rem var(--f-body);border-radius:5px;padding:8px 13px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+button:disabled{opacity:.5;cursor:not-allowed}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.msg{font-size:.85rem;min-height:1.2em;margin:0}
+details{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 14px}
+summary{cursor:pointer;font-weight:600}
+.proto{font-size:.88rem;max-width:80ch;display:grid;gap:6px;margin-top:8px}
+.proto p{margin:0}
+.admin table{border-collapse:collapse;font:.84rem var(--f-mono);font-variant-numeric:tabular-nums}
+.admin td,.admin th{border-bottom:1px solid var(--line);padding:4px 10px;text-align:left}
+.tablewrap{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Rouge Covariate Coding</h1>
+      <p class="sub">Project Rouge pilot · protocol v1 · technique, support and face covariates only</p>
+    </div>
+    <div class="status" id="status"><span class="pill" id="who">Connecting…</span><span class="pill" id="prog">0 / 0 coded</span></div>
+  </header>
+
+  <details>
+    <summary>Coding rules (protocol v1)</summary>
+    <div class="proto">
+      <p>Code what the image shows. You do not know where or when it was made, and you should not try to guess.</p>
+      <p><b>Faces</b>: count the human faces drawn or painted in the figurative content. <b>Codable face</b>: yes if at least one face shows its cheek area clearly enough to inspect without guessing at this resolution.</p>
+      <p><b>Technique</b>: <i>pen, uncoloured</i> = ink line only; <i>pen + selective colour</i> = ink outline with colour in some areas; <i>tinted drawing</i> = ink drawing with washes over most of it; <i>opaque painting</i> = fully painted miniature; <i>grisaille</i>; <i>mixed</i>; <i>no figurative content</i> (text, ornament or initials only); <i>not assessable</i>.</p>
+      <p><b>Support</b>: parchment, paper or not determinable from the image. <b>Quality</b>: note blur, low resolution, colour cast or a partial crop.</p>
+      <p class="rule">Do not record anything about cheek, lip or flesh colour. That is a separate, later pass.</p>
+      <p>Your codes are private to you; other coders cannot see them. Each coder gets their own random order.</p>
+    </div>
+  </details>
+
+  <div class="grid">
+    <section class="stage" aria-label="Image">
+      <div class="stagebar">
+        <span class="code" id="code">—</span>
+        <span id="pos"></span>
+        <span class="actions">
+          <button type="button" id="zoom">Actual size</button>
+        </span>
+      </div>
+      <div class="viewport" id="vp"><div class="empty" id="empty">The image set loads here. Once it does, each image appears by its code only, and your progress is saved as you go.</div></div>
+    </section>
+
+    <form class="sheet" id="sheet" autocomplete="off">
+      <fieldset id="f-faces"><legend>Faces <small>(1–5)</small></legend><div class="opts"></div></fieldset>
+      <fieldset id="f-codable_face"><legend>Codable face <small>(Q W E)</small></legend><div class="opts"></div></fieldset>
+      <fieldset id="f-technique"><legend>Technique <small>(A–K)</small></legend><div class="opts"></div></fieldset>
+      <fieldset id="f-support_visual"><legend>Support <small>(Z X C)</small></legend><div class="opts"></div></fieldset>
+      <fieldset id="f-quality"><legend>Image quality <small>(V B N M ,)</small></legend><div class="opts"></div></fieldset>
+      <div><label for="note"><b>Note</b> <small style="color:var(--mute)">(optional, max 300 characters)</small></label>
+        <textarea id="note" maxlength="300"></textarea></div>
+      <p class="rule">No cheek, lip or flesh-colour observations.</p>
+      <div class="actions">
+        <button type="button" id="prev">Previous</button>
+        <button type="submit" class="primary" id="save">Save and next (Enter)</button>
+        <button type="button" id="next">Skip</button>
+      </div>
+      <p class="msg" id="msg" role="status"></p>
+    </form>
+  </div>
+
+  <section class="admin" id="admin" hidden>
+    <details open>
+      <summary>Owner and editor view: coder progress</summary>
+      <p class="sub">Owners and editors can read every coder's codes. Coders should be Contributors so that they cannot see each other's work.</p>
+      <div class="tablewrap"><table><thead><tr><th>Coder</th><th>Images coded</th><th>Last saved</th></tr></thead><tbody id="coders"></tbody></table></div>
+      <div class="actions" style="margin-top:10px"><button type="button" id="export">Export all codes (CSV)</button></div>
+      <p class="msg" id="amsg" role="status"></p>
+    </details>
+  </section>
+</div>
+
+<script>
+const FIELDS = {
+  faces: {keys:"12345", opts:[["none","None"],["1","1"],["2-5","2–5"],["6+","6+"],["unclear","Unclear"]]},
+  codable_face: {keys:"qwe", opts:[["yes","Yes"],["no","No"],["unclear","Unclear"]]},
+  technique: {keys:"asdfghjk", opts:[["pen_uncoloured","Pen, uncoloured"],["pen_selective_colour","Pen + selective colour"],["tinted_drawing","Tinted drawing"],["opaque_painting","Opaque painting"],["grisaille","Grisaille"],["mixed","Mixed"],["no_figurative","No figurative content"],["not_assessable","Not assessable"]]},
+  support_visual: {keys:"zxc", opts:[["parchment","Parchment"],["paper","Paper"],["not_determinable","Not determinable"]]},
+  quality: {keys:"vbnm,", opts:[["ok","OK"],["blurred","Blurred"],["low_resolution","Low resolution"],["colour_cast","Colour cast"],["partial_crop","Partial crop"]]}
+};
+const PROTOCOL = "v1";
+const $ = id => document.getElementById(id);
+let images = [], order = [], idx = 0, uid = null, db = null, user = null, mine = {}, zoom = false;
+
+for (const [name, f] of Object.entries(FIELDS)) {
+  const box = document.querySelector(`#f-${name} .opts`);
+  f.opts.forEach(([val, lab], i) => {
+    const l = document.createElement("label");
+    const inp = document.createElement("input");
+    inp.type = "radio"; inp.name = name; inp.value = val; inp.id = `${name}-${val}`;
+    const k = document.createElement("span"); k.className = "k"; k.textContent = (f.keys[i] || "").toUpperCase();
+    l.append(inp, document.createTextNode(lab), k); box.append(l);
+  });
+}
+
+function hash(s){let h=2166136261>>>0;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h}
+function msg(t, el="msg"){ $(el).textContent = t; }
+
+function render(){
+  const vp = $("vp");
+  if (!order.length){ $("code").textContent="—"; $("pos").textContent=""; return; }
+  const im = order[idx];
+  $("code").textContent = im.code;
+  $("pos").textContent = `${idx+1} of ${order.length}`;
+  vp.replaceChildren();
+  const img = document.createElement("img"); img.alt = "Image " + im.code; img.src = im.url;
+  img.onerror = () => { vp.replaceChildren(Object.assign(document.createElement("div"),{className:"empty",textContent:"This image did not load. Skip it and note the code."})); };
+  vp.append(img);
+  vp.classList.toggle("zoom", zoom); $("zoom").textContent = zoom ? "Fit to view" : "Actual size";
+  const c = mine[im.code] || {};
+  for (const name of Object.keys(FIELDS)) {
+    document.querySelectorAll(`input[name="${name}"]`).forEach(r => r.checked = (c[name] === r.value));
+  }
+  $("note").value = c.note || "";
+  $("prev").disabled = idx === 0;
+  updateProgress();
+}
+function updateProgress(){
+  const n = order.filter(o => mine[o.code]).length;
+  $("prog").textContent = `${n} / ${order.length} coded`;
+  $("prog").className = "pill" + (n && n === order.length ? " ok" : "");
+}
+function firstUncoded(){ const i = order.findIndex(o => !mine[o.code]); return i < 0 ? 0 : i; }
+
+$("zoom").onclick = () => { zoom = !zoom; render(); };
+$("prev").onclick = () => { if (idx > 0) { idx--; render(); } };
+$("next").onclick = () => { if (idx < order.length-1) { idx++; render(); } };
+
+let saving = false;
+$("sheet").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (!order.length || saving) return;
+  const rec = {};
+  for (const name of Object.keys(FIELDS)) {
+    const r = document.querySelector(`input[name="${name}"]:checked`);
+    if (!r) { msg(`Choose a value for "${document.querySelector('#f-'+name+' legend').firstChild.textContent.trim()}" before saving.`); return; }
+    rec[name] = r.value;
+  }
+  rec.note = $("note").value.slice(0,300);
+  if (!db || !uid) { msg("Sign in with Contributor access to save codes. This view is read-only."); return; }
+  const im = order[idx];
+  Object.assign(rec, {code: im.code, protocol: PROTOCOL, coder: uid, coded_at: new Date().toISOString(), order_index: idx});
+  saving = true; $("save").disabled = true;
+  try {
+    await db.doc(`codes/${uid}/images/${im.code}`).set(rec);
+    mine[im.code] = rec;
+    const n = Object.keys(mine).length;
+    await db.doc(`codes/${uid}`).set({protocol: PROTOCOL, n_coded: n, updated_at: rec.coded_at});
+    msg(`Saved ${im.code}.`);
+    if (idx < order.length-1) idx++;
+    render();
+  } catch (err) {
+    msg(err && err.code === "invalid_argument" ? "Saving is not allowed with your access level. Ask the owner for Contributor access." :
+        err && err.code === "quota_exceeded" ? "The coding store is full. Tell the project owner." :
+        "That save did not go through. Check your connection and press Save again.");
+  } finally { saving = false; $("save").disabled = false; }
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.target && e.target.tagName === "TEXTAREA") return;
+  if (e.key === "Enter") { e.preventDefault(); $("sheet").requestSubmit(); return; }
+  if (e.key === "ArrowRight") { $("next").click(); return; }
+  if (e.key === "ArrowLeft") { $("prev").click(); return; }
+  const k = e.key.toLowerCase();
+  for (const [name, f] of Object.entries(FIELDS)) {
+    const i = f.keys.indexOf(k);
+    if (i >= 0 && i < f.opts.length) { const r = $(`${name}-${f.opts[i][0]}`); if (r) { r.checked = true; e.preventDefault(); } return; }
+  }
+});
+
+// drag-to-pan at actual size
+(() => { const vp = $("vp"); let down=false, sx=0, sy=0, sl=0, st=0;
+  vp.addEventListener("pointerdown", e => { if(!zoom) return; down=true; sx=e.clientX; sy=e.clientY; sl=vp.scrollLeft; st=vp.scrollTop; vp.setPointerCapture(e.pointerId); });
+  vp.addEventListener("pointermove", e => { if(!down) return; vp.scrollLeft = sl-(e.clientX-sx); vp.scrollTop = st-(e.clientY-sy); });
+  vp.addEventListener("pointerup", () => down=false); })();
+
+function csvCell(v){ const s = String(v ?? ""); return /[",\n]/.test(s) ? '"' + s.replace(/"/g,'""') + '"' : s; }
+
+async function loadAdmin(){
+  $("admin").hidden = false;
+  const tb = $("coders"); tb.replaceChildren();
+  try {
+    const snap = await db.collection("codes").get();
+    const ids = snap.docs.map(d => d.id);
+    const profiles = ids.length ? await user.profiles(ids) : {};
+    snap.docs.forEach(d => {
+      const v = d.data() || {}; const tr = document.createElement("tr");
+      const name = (profiles[d.id] && profiles[d.id].name) || "Coder " + d.id.slice(0,6);
+      [name, v.n_coded ?? 0, v.updated_at ?? ""].forEach(x => { const td = document.createElement("td"); td.textContent = x; tr.append(td); });
+      tb.append(tr);
+    });
+    if (!snap.size) { const tr=document.createElement("tr"); const td=document.createElement("td"); td.colSpan=3; td.textContent="No coder has saved anything yet."; tr.append(td); tb.append(tr); }
+  } catch { msg("Coder progress could not be read.", "amsg"); }
+}
+$("export").onclick = async () => {
+  const downloads = await claude.use("downloads");
+  if (!downloads) { msg("File export is not available in this view.", "amsg"); return; }
+  try {
+    const coders = await db.collection("codes").get();
+    const cols = ["coder","code","faces","codable_face","technique","support_visual","quality","note","protocol","coded_at","order_index"];
+    const lines = [cols.join(",")];
+    for (const c of coders.docs) {
+      const s = await db.collection(`codes/${c.id}/images`).limit(1000).get();
+      s.docs.forEach(d => { const v = d.data() || {}; lines.push(cols.map(k => csvCell(k === "coder" ? c.id : v[k])).join(",")); });
+    }
+    await downloads.save({filename: "rouge_covariate_codes_v1.csv", data: lines.join("\n")});
+    msg(`Exported ${lines.length-1} codes.`, "amsg");
+  } catch (e) { msg("Export was cancelled or failed.", "amsg"); }
+};
+
+async function start(){
+  try {
+    const r = await fetch("images.json"); images = r.ok ? await r.json() : [];
+  } catch { images = []; }
+  if (!images.length) { $("who").textContent = "Image set not attached yet"; return; }
+  db = await claude.use("db"); user = await claude.use("user");
+  uid = user ? await user.id() : null;
+  const seed = uid || "anonymous";
+  order = images.slice().sort((a,b) => hash(seed+"|"+a.code) - hash(seed+"|"+b.code));
+  $("who").textContent = uid ? "Coding as you" : "Read-only view (not signed in)";
+  $("who").className = "pill" + (uid ? " ok" : " warn");
+  if (db && uid) {
+    let timer = setTimeout(() => msg("Your saved codes have not loaded yet. You can keep coding; earlier codes will appear when the store answers."), 10000);
+    try {
+      const s = await db.collection(`codes/${uid}/images`).limit(1000).get();
+      s.docs.forEach(d => { const v = d.data(); if (v && v.code) mine[v.code] = v; });
+    } catch {}
+    clearTimeout(timer);
+    idx = firstUncoded();
+    if (user && await user.canEdit()) loadAdmin();
+  }
+  render();
+}
+start();
+</script>
