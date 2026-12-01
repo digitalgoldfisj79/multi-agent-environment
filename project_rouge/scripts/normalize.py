@@ -223,8 +223,10 @@ R = {
 }
 # Swiss francophone towns override 'schweiz' (rare in this period); kept simple and documented.
 RC = {k: [re.compile(p) for p in v] for k, v in R.items()}
-HEDGE = re.compile(r"\?|vermutl|wahrscheinl|moglicherw|probabl|possibl|peut-etre|presunt|forse|perhaps|"
-                   r"\bou\b|\boder\b|\bor\b|\bo\b|/|attribu|zugeschr|suppos|incertain|unsicher|uncertain")
+HEDGE = re.compile(r"\?|vermutl|wahrscheinl|moglicherw|probabl|\bprob\.|possibl|peut-etre|presunt|forse|perhaps|"
+                   r"\bou\b|\boder\b|\bor\b|\bo\b|/|attribu|zugeschr|suppos|incertain|unsicher|uncertain|"
+                   r"vielleicht|eventuell|\bevtl|\bwohl\b|appearance|in part|teilweise|according to|nach ansicht|"
+                   r"\blikely\b|\bsans doute|\bforse\b")  # extended 2026-12-01 after 70-string audit
 COUNTRY_LEVEL = re.compile(r"^\s*(france|allemagne|italie|espagne|angleterre|deutschland|frankreich|italien|"
                            r"england|spanien|niederlande|pays-bas|belgique|flandre|flandern|germany|italy|"
                            r"spain|netherlands|french|german|italian|english|spanish|flemish|dutch)\s*$")

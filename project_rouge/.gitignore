@@ -11,3 +11,4 @@ raw/bnf_mandragore/extracted/
 __pycache__/
 checkpoints/register_eggyk.pkl
 register/local_only/
+deliverables_local/

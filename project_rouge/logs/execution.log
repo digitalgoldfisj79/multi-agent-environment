@@ -551,3 +551,15 @@
 2026-12-01T20:20:50+00:00 register: 50300 rows; sources {'hsp': 15509, 'bodleian': 14387, 'manus': 10588, 'mandragore': 8091, 'eggyk': 1323, 'kb_byvanck': 402}; cross-source dup groups 168; non-primary rows 172
 2026-12-01T20:20:51+00:00 coverage report: 13 providers; pilot cells 24; failures 57
 2026-12-01T20:20:54+00:00 package: manifest of 46198 files
+2026-12-01T20:22:29+00:00 register mandragore: 8091 rows
+2026-12-01T20:22:30+00:00 register hsp: 15509 rows
+2026-12-01T20:22:37+00:00 register bodleian: 14387 rows
+2026-12-01T20:22:38+00:00 register manus: 10588 rows
+2026-12-01T20:22:38+00:00 register kb_byvanck: 402 rows
+2026-12-01T20:22:38+00:00 register eggyk: 1323 rows
+2026-12-01T20:22:40+00:00 register: 50300 rows; sources {'hsp': 15509, 'bodleian': 14387, 'manus': 10588, 'mandragore': 8091, 'eggyk': 1323, 'kb_byvanck': 402}; cross-source dup groups 168; non-primary rows 172
+2026-12-01T21:24:40+00:00 register manus: 18165 rows
+2026-12-01T21:24:43+00:00 register: 57877 rows; sources {'manus': 18165, 'hsp': 15509, 'bodleian': 14387, 'mandragore': 8091, 'eggyk': 1323, 'kb_byvanck': 402}; cross-source dup groups 170; non-primary rows 174
+2026-12-01T21:24:44+00:00 coverage report: 13 providers; pilot cells 24; failures 57
+2026-12-01T21:25:08+00:00 package: manifest of 69562 files
+2026-12-01T21:25:36+00:00 package: manifest of 69562 files

@@ -111,3 +111,18 @@ will be drawn from it.**
 | All 24 cells can be filled to 10 MSS with IIIF images under the frozen protocol | 90% |
 | The pilot frame is geographically *usable* for H1/H2 without provider-balancing | **15%** (IBE/BRI provider dominance) |
 | Register region assignments are correct for ≥90% of high/medium-confidence rows | 70% (keyword mapper not audited; MULTI/OTHER edge cases) |
+
+## 2026-12-01: Region-mapper spot audit (descriptive; n = 70 random distinct high/medium-confidence origin strings)
+- Region assignment: 0/70 clear errors; 1 arguable ("German, Lotharingia (according to Pächt and Alexander)" → GER).
+- Confidence assignment: 4/70 wrong (hedges not recognised: "prob.", "vielleicht", "script of English appearance", "in part"). Hedge list extended. Register rebuilt. **0/240 pilot manuscripts change frame membership.**
+- Limit: n = 70 gives a 95% upper bound of ~4% on the region-error rate (rule of three). The audit was done by the same agent that wrote the mapper (not independent).
+
+## 2026-12-01: Hypothesis provenance (context for the audit; from the user's Voynich citation ledger)
+- The red-cheek/red-lip idea appears in Voynich Ninja posts by R. Sale (thread-3903 ¶110 and ¶101, 2022; thread-4296 ¶0 and ¶2, 2024). They observe "dabs of red paint" on the VMS nymphs and a trend "primarily in 'Germanic' sources … like Hageneau, Alsace and Strasbourg", based on hand-picked examples (Manuscript Miniatures: Rosengarten zu Worms, Ortnit, an Alsatian picture bible of 1410, e-codices UB Basel A II 12).
+- **Audit implications:** (1) The hypothesis was generated from selected Alsatian/German exemplars, so those manuscripts must be excluded from, or flagged in, any confirmatory sample. (2) The register's rule `alsace->GER` aligns region coding with the source of the hypothesis. An auditor should test sensitivity with Alsace coded as a separate stratum. (3) The VMS motivation creates anchoring risk; coders must stay blind to region and to the VMS context.
+- No earlier Project Rouge ledger was found in that server.
+
+## 2026-12-01: Manus 1201–1500 extension COMPLETE (descriptive)
+- 18,165/18,165 records with full JSON + TEI (0 incomplete). 10,523 re-used by hard-link from the 1400–1450 harvest; 7,577 newly fetched. 10,835 decorated.
+- Origin: only **413/18,165 (2.3%)** have a "luogo di copia" and so a region (ITA 370, FRA 21, LOW 9, GER 8, BRI 4, OTHER 1); 17,752 UNKNOWN. **Manus cannot populate non-Italian region cells, and its Italian cell membership rests on 370 records.** Strict-period counts (all regions): 1201–1300 1,345; 1301–1400 3,807; 1401–1450 1,723; 1451–1500 3,743.
+- Final register: 57,877 rows (local, incl. EggyK 1,323); public register 56,554 rows (Manus 18,165; HSP 15,509; Bodleian 14,387; Mandragore 8,091; KB 402 quarantined).
