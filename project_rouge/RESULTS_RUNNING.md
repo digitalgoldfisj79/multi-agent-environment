@@ -199,3 +199,16 @@ Purpose: code matching covariates from the images, blind to region/period/source
   - Not published: the blinding key (never), originals `pilot/images/` (until coding is closed; see corrections B) and the 381 MB EggyK XLSX (public source URL; derived CSVs included).
   - Downstream scripts (b03, c01, d01) already read the full register, so no analysis output changes.
 - Calibration: "47/47 collided images restored to the intended canvas region" P(survives 60d) = 90% (36 exact; 11 rest on same-URL/same-dimension identity without byte proof). "c05 computes κ/α correctly" = 95% (textbook checks pass; same author wrote the tests).
+
+## 2026-12-01 (round 3c): PROTOCOL v2_fast + PRE-REGISTRATION (written before any v2 coding; user request)
+**Change (user decision):** the user will code all 578 images personally in one fast pass: `face` (yes | no | unclear), then, only on yes, `cheek_red` (dab | none | other_red | unclear). Mapping to the prior rubric: dab = B; other_red = C/D/E/F merged; none = A; unclear = U. Lips are not scored. The published tool now runs v2_fast. The v1 covariate tool is kept unpublished as `pilot/coding_app/index_v1_covariates.html`.
+**Consequences, stated before coding:**
+1. v2 merges the covariate pass and the pigment pass, which v1 had kept separate. Technique and support are **not** coded, so the technique × support matched comparison cannot come from this pass.
+2. The coder holds the hypothesis (anchoring risk). Blinding to region, period and source still holds, subject to the repository-linkage limit in corrections B.
+3. With one coder, all v2 results are **provisional single-coder results**. A second, independent coder on a random subset (target ≥150 images, so that ≈40+ images get a double "face = yes") is required for κ (`c05 --protocol v2_fast`).
+4. Unit of aggregation: a manuscript counts as dab-positive if any of its images is coded dab. Manuscripts with no face = yes image are *not codable*, never negative.
+**Pre-registered reading of the v2 result:**
+- **No H1/H2 verdict from this pass.** It has ≤10 manuscripts per cell, provider confounds (corrections B; pilot result) and no technique matching. Any per-cell dab rate is descriptive only, whatever its value.
+- **Feasibility. FEASIBLE** for a full study: ≥20 of 24 cells have ≥3 manuscripts with a face = yes image. **INFEASIBLE** (redesign the selection toward figurative pages before any pigment study): <12 of 24 cells reach that. Between = unresolved.
+- **Reliability** (once a second coder exists). Pooled κ ≥ 0.60 on `cheek_red` (images both coders call face = yes) means dab is codable at 1600 px. κ < 0.60 means it is not reliably codable from these copies: revise the rubric or code from full-resolution IIIF, and do not use the single-coder dab labels.
+- Expected weak spot, stated in advance: face yield on the 341 hash-ordered random pages is probably low (UNVERIFIED), so HSP-heavy cells may fail feasibility.

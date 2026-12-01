@@ -3,7 +3,7 @@
 Input (either):
   --csv  rouge_covariate_codes_v1.csv   (admin export from the coding artifact)
   --json DIR                            (ArtifactData dump: DIR/codes/<uid>/images/<CODE>.json)
-Only rows with protocol == "v1" are used; one row per (coder, code) (latest coded_at wins).
+Only rows with the chosen --protocol (v1 default, or v2_fast) are used; one row per (coder, code) (latest coded_at wins).
 
 Per field (faces, codable_face, technique, support_visual, quality):
   - category prevalence over all codings;
@@ -35,8 +35,14 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from rcommon import save_pickle
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FIELDS = ["faces", "codable_face", "technique", "support_visual", "quality"]
-DECISION_FIELDS = ["technique", "codable_face"]
+PROTOCOLS = {  # protocol -> (fields, decision fields)
+    "v1": (["faces", "codable_face", "technique", "support_visual", "quality"], ["technique", "codable_face"]),
+    # v2_fast (2026-12-01): face yes/no/unclear; cheek_red only on face == yes (null otherwise, so the
+    # cheek_red kappa is computed on images where BOTH coders said face == yes)
+    "v2_fast": (["face", "cheek_red"], ["face", "cheek_red"]),
+}
+PROTOCOL = "v1"
+FIELDS, DECISION_FIELDS = PROTOCOLS[PROTOCOL]
 THRESH = 0.60
 OUT = os.path.join(ROOT, "out")
 
@@ -100,7 +106,7 @@ def load_rows(args):
             rows.append(d)
     latest = {}
     for r in rows:
-        if r.get("protocol") != "v1":
+        if r.get("protocol") != PROTOCOL:
             continue
         k = (r["coder"], r["code"])
         if k not in latest or str(r.get("coded_at", "")) > str(latest[k].get("coded_at", "")):
@@ -198,7 +204,11 @@ def main():
     ap.add_argument("--json")
     ap.add_argument("--join-key", action="store_true")
     ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--protocol", default="v1", choices=sorted(PROTOCOLS))
     a = ap.parse_args()
+    global PROTOCOL, FIELDS, DECISION_FIELDS
+    PROTOCOL = a.protocol
+    FIELDS, DECISION_FIELDS = PROTOCOLS[PROTOCOL]
     if a.selftest:
         selftest()
         return
