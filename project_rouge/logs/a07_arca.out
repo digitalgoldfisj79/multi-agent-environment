@@ -1,0 +1,9 @@
+2026-12-01T21:53:22+00:00 arca: page 20 / ~243
+2026-12-01T21:53:43+00:00 arca: page 40 / ~243
+2026-12-01T21:54:03+00:00 arca: page 60 / ~243
+2026-12-01T21:54:32+00:00 arca: page 80 / ~243
+2026-12-01T21:54:53+00:00 arca: page 100 / ~243
+2026-12-01T21:54:53+00:00 backoff 500 https://api.irht.cnrs.fr/manuscripts arca p101 sleep 10s
+2026-12-01T21:55:05+00:00 backoff 500 https://api.irht.cnrs.fr/manuscripts arca p101 sleep 20s
+2026-12-01T21:55:27+00:00 backoff 500 https://api.irht.cnrs.fr/manuscripts arca p101 sleep 40s
+2026-12-01T21:56:09+00:00 backoff 500 https://api.irht.cnrs.fr/manuscripts arca p101 sleep 80s

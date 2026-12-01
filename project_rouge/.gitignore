@@ -12,3 +12,7 @@ __pycache__/
 checkpoints/register_eggyk.pkl
 register/local_only/
 deliverables_local/
+# private Supabase-derived material: kept local, delivered to the user directly
+docs/supabase_prior_ledger/
+raw/manucomp/
+checkpoints/register_manucomp.pkl

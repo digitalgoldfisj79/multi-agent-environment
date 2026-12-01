@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<!--[if IE 9]> <html lang="es" class="ie9"> <![endif]-->
+<!--[if gt IE 8]><!--> <html lang="es"  > <!--<![endif]-->
+  <head>
+    
+<!-- Open Graph protocol markup -->
+<meta property="og:title" content="Datos abiertos BNE" />
+<meta property="og:description" content="ckan-docker *spatial Open Data portal" />
+<meta property="og:image" content="https://bnelab.bne.es/wp-content/uploads/2018/10/logo_bnelab.png" />
+<!-- ./ Open Graph protocol markup -->
+
+
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-P5PGMTV');</script>
+    <!-- End Google Tag Manager -->
+    
+  <meta charset="utf-8" />
+      <meta name="csrf_field_name" content="_csrf_token" />
+      <meta name="_csrf_token" content="IjY0ZmI0Y2UzODlmOWRiOWIxMWE3NThhZjBmMTBkYzI5ZWU5MDQxM2Ei.aw9B3g.v4GCD1w3kvzQWDJKV4ue3Sw3NBE" />
+
+      <meta name="generator" content="ckan 2.10.5" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+    <title>Bienvenida - Datos abiertos BNE</title>
+
+    
+    
+    <link rel="shortcut icon" href="https://bnelab.bne.es/wp-content/themes/bnelab-theme/images/icon/favicon.ico" />
+    
+    
+        <link rel="alternate" type="text/n3" href="http://datosabiertos.bne.es/catalogo/catalog.n3"/>
+        <link rel="alternate" type="text/turtle" href="http://datosabiertos.bne.es/catalogo/catalog.ttl"/>
+        <link rel="alternate" type="application/rdf+xml" href="http://datosabiertos.bne.es/catalogo/catalog.xml"/>
+        <link rel="alternate" type="application/ld+json" href="http://datosabiertos.bne.es/catalogo/catalog.jsonld"/>
+    
+
+  
+    
+  
+  
+  
+    
+      
+      
+      
+    
+    
+
+  
+
+  
+
+  
+
+    
+    
+
+  
+
+
+    
+      
+      
+    
+
+    
+    <link href="/catalogo/webassets/base/1c87a999_main.css" rel="stylesheet"/>
+<link href="/catalogo/webassets/ckanext-harvest/c95a0af2_harvest_css.css" rel="stylesheet"/>
+<link href="/catalogo/webassets/ckanext-scheming/728ec589_scheming_css.css" rel="stylesheet"/>
+<link href="/catalogo/webassets/ckanext-schemingdcat/4d4357ed-schemingdcat.css" rel="stylesheet"/>
+<link href="/catalogo/webassets/ckanext-bne/f540d9a9-bne.css" rel="stylesheet"/>
+<link href="/catalogo/webassets/ckanext-geoview/f197a782_geo-resource-styles.css" rel="stylesheet"/>
+<link href="/catalogo/webassets/ckanext-activity/6ac15be0_activity.css" rel="stylesheet"/>
+    
+  </head>
+
+  
+  <body data-site-root="http://datosabiertos.bne.es/catalogo/" data-locale-root="http://datosabiertos.bne.es/catalogo/" >
+
+    <!-- Google Tag Manager (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id='GTM-P5PGMTV'"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    
+  
+    <div class="visually-hidden-focusable"><a href="#content">Skip to main content</a></div>
+  
+
+  
+    
+
+ 
+<div class="account-masthead">
+  <div class="container">
+     
+    <nav class="account not-authed" aria-label="Cuenta">
+      <ul class="list-unstyled">
+        
+  
+    
+        <li><a href="/catalogo/user/login">Iniciar Sesión</a></li>
+         
+    
+    <li>
+      <a href="/catalogo/contact" title="Contacto">
+        
+           Contacto
+        
+      </a>
+    </li>
+
+
+  
+  
+    <li class="nav-item dropdown">
+      
+
+<a class="nav-link dropdown-toggle" href="#" id="languageDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+  <i class="fas fa-globe"></i> Español
+</a>
+<ul class="dropdown-menu" aria-labelledby="languageDropdown">
+  
+    <li>
+      <a class="dropdown-item" href="/catalogo/es/" aria-current="true">
+        
+        Español
+      </a>
+    </li>
+  
+    <li>
+      <a class="dropdown-item" href="/catalogo/en/" >
+        
+        English
+      </a>
+    </li>
+  
+</ul>
+    </li>
+  
+
+      </ul>
+    </nav>
+     
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="container">
+      
+    <nav class="navbar navbar-expand-lg navbar-light">
+      <hgroup class="header-image navbar-left">
+
+      
+  <a class="logo" href="/catalogo/">
+    
+      
+    
+    <img src="https://bnelab.bne.es/wp-content/uploads/2018/10/logo_bnelab.png" alt="Datos abiertos BNE" title="Datos abiertos BNE" />
+  </a>
+
+
+       </hgroup>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-navigation-toggle"
+        aria-controls="main-navigation-toggle" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="fa fa-bars text-white"></span>
+      </button>
+
+      <div class="main-navbar collapse navbar-collapse" id="main-navigation-toggle">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          
+            
+<ul class="nav nav-pills">
+  <li><a href="/catalogo/dataset/">Catálogo de Datos Abiertos</a></li>
+  
+
+  <li><a href="/catalogo/about">Información</a></li>
+
+  <li><a href="/catalogo/contact">Contacto</a></li>
+
+  <li><a href="/catalogo/blog">Blog</a></li>
+
+</ul>
+
+          </ul>
+
+      
+      
+          <form class="d-flex site-search" action="/catalogo/dataset/" method="get">
+              <label class="d-none" for="field-sitewide-search">Buscar conjuntos de datos...</label>
+              <input id="field-sitewide-search" class="form-control me-2"  type="text" name="q" placeholder="Buscar" aria-label="Buscar conjuntos de datos..."/>
+              <button class="btn" type="submit" aria-label="Enviar"><i class="fa fa-search"></i></button>
+          </form>
+      
+      </div>
+    </nav>
+  </div>
+</header>
+
+  
+  <div class="homepage layout-1">
+    <div id="content" class="container">
+      
+            <div class="flash-messages">
+              
+                
+              
+            </div>
+          
+    </div>
+    
+      <div role="main">
+  <div class="main hero">
+    <div class="container">
+      <div class="row row1">
+        <div class="col-md-12">
+          
+
+            
+
+
+
+
+
+<div class="module module-search module-narrow module-shallow box">
+  <form class="module-content search-form" method="get" action="/catalogo/dataset/">
+    
+<input type="hidden" name="_csrf_token" value="IjY0ZmI0Y2UzODlmOWRiOWIxMWE3NThhZjBmMTBkYzI5ZWU5MDQxM2Ei.aw9B3g.v4GCD1w3kvzQWDJKV4ue3Sw3NBE"/>
+    <div class="sdct-about-heading-container">
+      <h3 class="sdct-about-heading">Datos abiertos BNE</h3>
+      
+        <div class="open-data-intro">
+            
+              <p>Explora el catálogo de datos abiertos y reutilizables de la BNE, listos para descarga y visualización</p>
+            
+        </div>
+      
+      </div>
+
+    <div class="search-input form-group search-giant">
+      <input aria-label="Buscar conjuntos de datos" id="field-main-search" type="text" class="form-control" name="q" value="" autocomplete="off" placeholder="
+ej. autoras
+" />
+      <button type="submit" aria-labelledby="search-label">
+        <i class="fa fa-search"></i>
+        <span class="sr-only" id="search-label">Buscar</span>
+      </button>
+    </div>
+    <div class="tags index_tags tag-container">
+      <h3>Etiquetas populares</h3>
+      
+        <a class="tag" href="/catalogo/dataset/?tags=Cat%C3%A1logo+general">Catálogo general</a>
+      
+        <a class="tag" href="/catalogo/dataset/?tags=BNE">BNE</a>
+      
+        <a class="tag" href="/catalogo/dataset/?tags=cultura-ocio">Cultura y ocio</a>
+      
+        <a class="tag" href="/catalogo/dataset/?tags=datosabiertos.bne.es">datosabiertos.bne.es</a>
+      
+        <a class="tag" href="/catalogo/dataset/?tags=Registros+de+autoridad">Registros de autoridad</a>
+      
+        <a class="tag" href="/catalogo/dataset/?tags=Colecciones+digitales">Colecciones digitales</a>
+      
+    </div>
+  </div>
+  </form>
+          
+
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="main">
+    <div class="container">
+      <div class="row row2">
+        <div class="col-md-12">
+          
+            
+              
+            
+          
+        </div>
+      </div>
+      <div class="row row2"></div>
+        <div class="col-md-12">
+          
+            
+
+              
+            
+<div class="sct-about-h3-container">
+    <h3 class="sct-about-h3"> Destacados </h3>
+</div>
+    
+
+
+<div class="row fondodestacados">
+	<div class="destacados-media-grid" id='ulShowcase'>
+		
+		
+
+			<div class="destacados-media-item">
+				<img src="https://datosabiertos.bne.es/catalogo/uploads/showcase/2024-07-22-121842.150235autoridades-personas.jpg" alt="Catálogo de autoridades. Personas" class="destacados-media-image" >
+				<h3 class='destacados-media-heading'><a href="/catalogo/dataset/catalogo-de-autoridades-persona1">Catálogo de autoridades. Personas</a></h3>
+				<a href="/catalogo/dataset/catalogo-de-autoridades-persona1" title="Ver Catálogo de autoridades. Personas" class='destacados-media-view' target='ckan'></a>
+
+ 				<p>Registros de autoridad del catálogo de la BNE (https://catalogo.bne.es/), para las entradas relativas a nombres de persona: autores, creadores, etc. Estos registros de autoridad establecen de forma normalizada el punto de acceso que se utiliza en los registros bibliográficos, y que en este caso...</p>
+			</div>
+		
+		
+
+			<div class="destacados-media-item">
+				<img src="https://datosabiertos.bne.es/catalogo/uploads/showcase/2024-07-22-123303.111785bdh.jpg" alt="Biblioteca Digital. Documentos en dominio público" class="destacados-media-image" >
+				<h3 class='destacados-media-heading'><a href="/catalogo/dataset/biblioteca-digital-documentos-en-dominio-publico">Biblioteca Digital. Documentos en dominio público</a></h3>
+				<a href="/catalogo/dataset/biblioteca-digital-documentos-en-dominio-publico" title="Ver Biblioteca Digital. Documentos en dominio público" class='destacados-media-view' target='ckan'></a>
+
+ 				<p>BNE Digital (https://bnedigital.bne.es/) recoge la colección de obras digitalizadas de la BNE: libros, material gráfico, manuscritos, material cartográfico, partituras, registros sonoros. En este conjunto de datos se incluyen las obras que se encuentran en dominio público, en cumplimiento de la...</p>
+			</div>
+		
+	</div>
+</div>
+
+<div class="sct-about-h3-container">
+    <h3 class="sct-about-h3"> Explora y usa datos abiertos </h3>
+</div>
+    <div class="bne-pills">
+    
+    
+        <div class=pill-card onclick="location.href = '/catalogo/bne/?table=geo'">
+            <div class="pill-card-icon" style="background-color: #01472e;">
+                <i class="fas fa-atlas"></i>                
+            </div>  
+            <a>Geográfico</a>
+        </div>  
+    
+        <div class=pill-card onclick="location.href = '/catalogo/bne/?table=per'">
+            <div class="pill-card-icon" style="background-color: #370278;">
+                <i class="fas fa-user"></i>                
+            </div>  
+            <a>Persona</a>
+        </div>  
+    
+        <div class=pill-card onclick="location.href = '/catalogo/bne/?table=mon'">
+            <div class="pill-card-icon" style="background-color: #19653e;">
+                <i class="fas fa-book"></i>                
+            </div>  
+            <a>Monografías modernas</a>
+        </div>  
+    
+        <div class=pill-card onclick="location.href = '/catalogo/bne/?table=moa'">
+            <div class="pill-card-icon" style="background-color: #5e2b46;">
+                <i class="fas fa-scroll"></i>                
+            </div>  
+            <a>Monografías antiguas</a>
+        </div>  
+    
+        <div class=pill-card onclick="location.href = '/catalogo/bne/?table=ent'">
+            <div class="pill-card-icon" style="background-color: #597d6d;">
+                <i class="fas fa-building"></i>                
+            </div>  
+            <a>Entidades</a>
+        </div>  
+    
+        <div class=pill-card onclick="location.href = '/catalogo/bne/?table=mss'">
+            <div class="pill-card-icon" style="background-color: #746b2c;">
+                <i class="fas fa-pen-nib"></i>                
+            </div>  
+            <a>Manuscritos</a>
+        </div>  
+    
+        <div class=pill-card onclick="location.href = '/catalogo/bne/?table=ser'">
+            <div class="pill-card-icon" style="background-color: #0d1a37;">
+                <i class="fas fa-newspaper"></i>                
+            </div>  
+            <a>Prensa y Revista</a>
+        </div>  
+    
+        <div class=pill-card onclick="location.href = '/catalogo/bne/?table=par'">
+            <div class="pill-card-icon" style="background-color: #3e7c1b;">
+                <i class="fas fa-music"></i>                
+            </div>  
+            <a>Partituras</a>
+        </div>  
+    
+        <div class=pill-card onclick="location.href = '/catalogo/bne/?table=ele'">
+            <div class="pill-card-icon" style="background-color: #7c3c73;">
+                <i class="fas fa-floppy-disk"></i>                
+            </div>  
+            <a>Recursos electrónicos</a>
+        </div>  
+    
+        <div class=pill-card onclick="location.href = '/catalogo/bne/?table=mam'">
+            <div class="pill-card-icon" style="background-color: #041e6a;">
+                <i class="fas fa-file"></i>                
+            </div>  
+            <a>Materiales mixtos</a>
+        </div>  
+    
+        <div class=pill-card onclick="location.href = '/catalogo/bne/?table=map'">
+            <div class="pill-card-icon" style="background-color: #602703;">
+                <i class="fas fa-location-dot"></i>                
+            </div>  
+            <a>Mapas</a>
+        </div>  
+    
+        <div class=pill-card onclick="location.href = '/catalogo/bne/?table=grp'">
+            <div class="pill-card-icon" style="background-color: #7a6d7c;">
+                <i class="fas fa-photo-film"></i>                
+            </div>  
+            <a>Filminas y Transparencias</a>
+        </div>  
+    
+        <div class=pill-card onclick="location.href = '/catalogo/bne/?table=gra'">
+            <div class="pill-card-icon" style="background-color: #046126;">
+                <i class="fas fa-paintbrush"></i>                
+            </div>  
+            <a>Dibujos, Carteles y Fotografias</a>
+        </div>  
+    
+        <div class=pill-card onclick="location.href = '/catalogo/bne/?table=son'">
+            <div class="pill-card-icon" style="background-color: #633050;">
+                <i class="fas fa-solid fa-record-vinyl"></i>                
+            </div>  
+            <a>Grabaciones sonoras</a>
+        </div>  
+    
+        <div class=pill-card onclick="location.href = '/catalogo/bne/?table=vid'">
+            <div class="pill-card-icon" style="background-color: #2e302e;">
+                <i class="fas fa-video"></i>                
+            </div>  
+            <a>Videograbaciones</a>
+        </div>  
+    
+        <div class=pill-card onclick="location.href = '/catalogo/bne/?table=kit'">
+            <div class="pill-card-icon" style="background-color: #5c2545;">
+                <i class="fas fa-play"></i>                
+            </div>  
+            <a>Kit multimedia</a>
+        </div>  
+    
+        <div class=pill-card onclick="location.href = '/catalogo/bne/?table=con'">
+            <div class="pill-card-icon" style="background-color: #772a0e;">
+                <i class="fas fa-landmark"></i>                
+            </div>  
+            <a>Congresos</a>
+        </div>  
+    
+        <div class=pill-card onclick="location.href = '/catalogo/bne/?table=gen'">
+            <div class="pill-card-icon" style="background-color: #4a442f;">
+                <i class="fas fa-folder-tree"></i>                
+            </div>  
+            <a>Genero y Forma</a>
+        </div>  
+    
+        <div class=pill-card onclick="location.href = '/catalogo/bne/?table=mat'">
+            <div class="pill-card-icon" style="background-color: #200559;">
+                <i class="fas fa-building-columns"></i>                
+            </div>  
+            <a>Materia</a>
+        </div>  
+    
+        <div class=pill-card onclick="location.href = '/catalogo/bne/?table=tit'">
+            <div class="pill-card-icon" style="background-color: #75393f;">
+                <i class="fas fa-graduation-cap"></i>                
+            </div>  
+            <a>Titulos</a>
+        </div>  
+    
+</div>
+
+<div class="sct-about-h3-container">
+    <h3 class="sct-about-h3"> Blog </h3>
+</div>
+    
+
+
+
+<div class="row fondoblog">
+	<div class="blog-media-grid" >
+        
+        <div class="blog-entry">
+            <h3><a href="/catalogo/blog/visualizacion-temas-sxx">¿Sobre qué temas se editan libros en España? Una visualización de las materias más publicadas a lo largo del siglo XX </a></h3>
+            <a>Nos proponemos explorar, trabajando con estos conjuntos de datos abiertos, c&oacute;mo han evolucionado los temas de inter&eacute;s en los libros que se publican en Espa&ntilde;a. La pregunta: &iquest;para qu&eacute; puede servir este an&aacute;lisis? Los datos derivados de los cat&aacute;logos bibliogr&aacute;ficos de la BNE son un recurso excepcional para estudiar cambios culturales, pol&iacute;ticos, econ&oacute;micos o sociales.&nbsp; En este caso, a trav&eacute;s de las materias publicadas podemos estudiar el libro como reflejo de la sociedad, identificando temas predominantes que han marcado cada d&eacute;cada, analizar cambios en las preocupaciones e intereses generales, trazar relaciones entre la historia y la producci&oacute;n...</a>
+
+        </div>
+        
+        <div class="blog-entry">
+            <h3><a href="/catalogo/blog/presentacion">El blog de datosabiertos.bne.es</a></h3>
+            <a>&iquest;Qu&eacute; se puede hacer con todos estos datos? &iquest;Qu&eacute; an&aacute;lisis permiten?&nbsp; Bienvenidos al Blog del portal de datos abiertos y reutilizables de la BNE.&nbsp; Datos abiertos en la Biblioteca Nacional de Espa&ntilde;a &nbsp; La mejora, estructuraci&oacute;n, enriquecimiento y puesta a disposici&oacute;n p&uacute;blica de conjuntos de datos de la BNE es uno de los grandes ejes de trabajo de BNElab. La Biblioteca Nacional de Espa&ntilde;a genera masivamente datos normalizados, interoperables, estandarizados: sus cat&aacute;logos bibliogr&aacute;ficos y de autoridad son su principal herramienta y fuente de informaci&oacute;n, pero tambi&eacute;n mantiene y publica vocabularios normalizados, estad&iacute;sticas,...</a>
+
+        </div>
+        
+	</div>
+</div>
+
+
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+    
+  </div>
+
+    <footer class="site-footer">
+    <div class="container">
+      
+		<div>
+			<div id="menu-footer-menu-es-bnelab" class="footer-links-menu">
+				<div><b><u>DATOS ABIERTOS</u></b></div>
+				<div id="menu-item-1">
+					<a href="/catalogo/pages/que-son ">Resumen</a>
+				</div>
+				<div id="menu-item-2">
+					<a href="/catalogo/pages/info-plataforma-ckan">Información</a>
+				</div>
+				<div id="menu-item-3">
+					<a href="/catalogo/pages/api ">API CKAN</a>
+				</div>
+			</div>
+		</div>
+
+		<div class="div-widget-footer">
+			<div  class="widget widget_media_image">
+				<a href="http://www.bne.es/">
+					<img src="/catalogo/images/default/logo-bne-optimizado.svg" class="img_bne" alt="logo bne">
+				</a>
+			</div>
+			<div  class="widget widget_media_image">
+				<a href="http://www.mineco.gob.es/">
+					<img src="/catalogo/images/default/gob_mc_bne-6.png" class="img_min" alt="logo ministerio">
+				</a>
+			</div>
+			<div  class="widget widget_media_image">
+				<a href="https://planderecuperacion.gob.es/">
+					<img src="/catalogo/images/default/prtr2.png" class="img_recu" alt="logo plan recuperacion">
+				</a>
+			</div>
+			<div  class="widget widget_media_image">
+				<a href="https://next-generation-eu.europa.eu/index_es">
+					<img src="/catalogo/images/default/ue_next.png" class="img_next" alt="logo next">
+				</a>
+			</div>
+			<div  class="widget widget_media_image">
+				<a href="https://www.red.es/es">
+					<img src="/catalogo/images/default/redes_blanco.png" class="img_red" alt="logo red.es">
+				</a>
+			</div>
+		</div>
+
+		<div>
+			<div id="menu-footer-menu-es-bnelab" class="footer-links-menu">
+				<div id="menu-item-825">
+					<a href="http://www.bne.es/es/NavegacionRecursiva/Pie/avisoLegal/">Aviso legal</a>
+				</div>
+				<div id="menu-item-826">
+					<a href="http://www.bne.es/es/NavegacionRecursiva/Pie/Protecciondedatos/">Protección de datos</a>
+				</div>
+				<div id="menu-item-827">
+					<a href="http://www.bne.es/es/NavegacionRecursiva/Pie/Cookies/">Política de cookies</a>
+				</div>
+				<div id="menu-item-477">
+					<a title="Contacta con BNElab" href="mailto:bnelab@bne.es">bnelab@bne.es</a>
+				</div>
+			</div>
+		</div>	
+
+<!-- 		<div class="col-lg-12 alineado">	
+			<p class="p-small statement">Financiado por la Unión Europea - NextGenerationEU</p>
+			<img class="img-logo" src="/base/images/logo PRTR.png" alt="alternative">
+			<img class="img-logo" src="/base/images/logo_fundedbyEU.png" alt="alternative">
+		</div> -->
+	
+    </div>
+  </footer>
+  
+  
+  
+  
+  
+    
+
+  
+
+      
+
+    
+    
+    <link href="/catalogo/webassets/vendor/f3b8236b_select2.css" rel="stylesheet"/>
+<link href="/catalogo/webassets/vendor/d05bf0e7_fontawesome.css" rel="stylesheet"/>
+    <script src="/catalogo/webassets/vendor/8c3c143a_jquery.js" type="text/javascript"></script>
+<script src="/catalogo/webassets/vendor/5027b870_vendor.js" type="text/javascript"></script>
+<script src="/catalogo/webassets/vendor/6d1ad7e6_bootstrap.js" type="text/javascript"></script>
+<script src="/catalogo/webassets/base/9fede730_main.js" type="text/javascript"></script>
+<script src="/catalogo/webassets/base/0d750fad_ckan.js" type="text/javascript"></script>
+<script src="/catalogo/webassets/activity/0fdb5ee0_activity.js" type="text/javascript"></script>
+  </body>
+</html>

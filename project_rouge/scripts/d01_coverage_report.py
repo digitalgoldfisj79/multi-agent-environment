@@ -17,12 +17,12 @@ from rcommon import CKPT, LOGS, OUT, load_pickle, log
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 NOT_HARVESTED = {
-    "irht_initiale_bvmm": "EXCLUDED: bvmm/arca robots.txt Disallow for ClaudeBot; Arca API excluded to respect owner intent; Initiale has no API",
+    "irht_initiale": "Initiale site DOWN during session ('Service temporairement indisponible'); BVMM/Arca robots overridden by user; Arca API harvested (see arca row)",
     "onb": "UNREACHABLE: every connection reset at egress tunnel (api/iiif/www/digital.onb.ac.at); cause UNVERIFIED",
     "vatican": "QUALIFIED ONLY: IIIF manifests reachable (robots allow); manifests carry shelfmark/date/language but no production place; no bulk metadata API identified; images 'Copyright BAV'",
-    "bne": "EXCLUDED: datosabiertos.bne.es robots Disallow /; bdh.bne.es returned 403",
+    "bne": "BLOCKED: CKAN API reachable (robots overridden) but all download/digital hosts (www.bne.es, bdh-rd, bnedigital, bdh, datos) return Cloudflare 403 challenges; not circumvented. Dataset URLs in docs/bne_links.txt",
     "biblissima": "QUALIFIED ONLY: HTML search UI (iiif.biblissima.fr/collections/search); no documented bulk/JSON API found; aggregator, so used only for dedup awareness",
-    "e-codices": "BLOCKED DURING SESSION: probes OK (OAI Identify, IIIF collection of 100 sub-collections) then empty replies host-wide incl. robots.txt",
+    "e-codices": "BLOCKED DURING SESSION: probes OK then empty replies host-wide (rechecked round 2); not circumvented",
     "gallica": "Cloudflare challenge (HTTP 403); not circumvented; Mandragore images taken from mandragore.bnf.fr IIIF instead",
 }
 

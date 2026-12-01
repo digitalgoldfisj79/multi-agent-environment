@@ -55,3 +55,6 @@
 {"step": "pilot", "register_id": "mandragore:mdgcd2503", "notes": [], "ts": "2026-12-01T20:09:26+00:00"}
 {"step": "pilot", "register_id": "mandragore:mdgcd5334", "notes": [], "ts": "2026-12-01T20:11:53+00:00"}
 {"step": "pilot", "register_id": "mandragore:mdgcd1954", "notes": [], "ts": "2026-12-01T20:14:33+00:00"}
+{"url": "https://www.bne.es/media/datosgob/bdh/tipodoc/manuscritos_json.zip", "status": "fail_head", "error": "HTTP 403", "provider": "bne", "ts": "2026-12-01T21:53:59+00:00"}
+{"url": "https://www.bne.es/media/datosgob/catalogo-bibliografico/manuscritos/manuscritos-JSON.zip", "status": "fail_head", "error": "HTTP 403", "provider": "bne", "ts": "2026-12-01T21:53:59+00:00"}
+{"url": "https://www.bne.es/media/datosgob/catalogo-bibliografico/manuscritos/manuscritos-MARCXML.xml", "status": "fail_head", "error": "HTTP 403", "provider": "bne", "ts": "2026-12-01T21:54:01+00:00"}

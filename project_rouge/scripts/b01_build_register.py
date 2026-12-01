@@ -46,7 +46,8 @@ def norm_key(settlement, shelf):
     settlement = alias.get(settlement, settlement)
     shelf = _strip(shelf or "")
     s = re.sub(r"[^a-z0-9]", "", settlement)
-    k = re.sub(r"\b(ms|mss|cod|codex|hs|cgm|clm|n\.?)\b", "", (shelf or "").lower())
+    # strip only generic designators; fonds prefixes (cgm/clm/cpg, latin/français…) are kept (fix 2026-12-01)
+    k = re.sub(r"\b(ms|mss|cod|codex|hs|n\.?)\b", "", (shelf or "").lower())
     k = re.sub(r"[^a-z0-9]", "", k)
     return f"{s}|{k}" if k else None
 
@@ -251,7 +252,7 @@ def ad_kb():
                 date_text=g("dc:date"), origin_text="; ".join(spatials) or None, substrate=g("dcterms:medium"),
                 genre=g("dc:title"), decorated=True, iiif_manifest=None, annotated_regions_available=True,
                 image_rights="Public Domain Mark (ByvanckB images, per KB)", metadata_rights="CC0 (per KB)",
-                retrieval_status="metadata", access_flags="QUARANTINED: services.kb.nl robots.txt Disallow / (harvest preceded audit)",
+                retrieval_status="metadata", access_flags="robots.txt Disallow / overridden by user instruction 2026-12-01 (documented OAI-PMH API, CC0)",
                 original_fields={"raw": rec[:4000]}))
     return rows
 
@@ -289,8 +290,79 @@ def ad_eggyk():
     return rows
 
 
+# ------------------------------------------------------------------ ManuComp (Supabase release r16)
+REPO_LIKE = re.compile(r"bibliot|librar|universit|stiftsbib|staatsbib|archiv|museum|apostolica|kloster(bib)?|"
+                       r"see merlon|collection|sammlung", re.I)
+
+
+def ad_manucomp():
+    rows = []
+    for f in sorted(glob.glob(os.path.join(RAW, "manucomp", "r16_manuscripts_part*.json"))):
+        for r in json.load(open(f, encoding="utf-8")):
+            po = r.get("place_of_origin")
+            repo_like = bool(po and REPO_LIKE.search(po))
+            lib = r.get("library_held") or ""
+            nm = r.get("name") or ""
+            parts = [x.strip() for x in nm.split(",")]
+            shelf = parts[-1] if len(parts) >= 2 else nm
+            mcity = re.match(r"^(?:(?:France|Germany|Italy|Spain|Austria|Switzerland|Belgium|Netherlands|United Kingdom|"
+                             r"England|Deutschland|Italia|Vatican City),\s*)?([^,.]+)[.,]", nm)
+            sett = mcity.group(1).strip() if mcity else (lib.split(",")[0].strip() if lib else None)
+            if re.search(r"biblioth.que nationale de france", nm, re.I):
+                sett = "Paris"
+            rows.append(row(
+                register_id=f"manucomp:{r['manuscript_id']}", source="manucomp", source_record_id=r["manuscript_id"],
+                production_unit_id=f"manucomp:{r['manuscript_id']}", holding_institution=lib or None,
+                holding_settlement=sett, shelfmark=shelf,
+                date_text=r.get("date_display"), earliest=r.get("date_start"),
+                latest=r.get("date_end") if r.get("date_start") is not None else None,
+                date_rule=("manucomp_date_start_end" if r.get("date_start") is not None else None),
+                origin_text=(None if repo_like else po),
+                region=("UNKNOWN" if repo_like or not po else None),
+                region_rule=("place_of_origin is a repository (not used)" if repo_like else None),
+                artist_attribution="; ".join(r.get("workshop_keys") or []) or None,
+                genre="; ".join(r.get("topic_keys") or []) or None, decorated=None,
+                iiif_manifest=r.get("iiif_manifest_url"), annotated_regions_available=False,
+                image_rights="per holding library (see manifest)", metadata_rights="user's ManuComp release r16 (Supabase)",
+                retrieval_status="metadata",
+                access_flags="SELECTION-BIASED: Voynich-adjacent curated comparanda (ManuComp); candidate list only",
+                original_fields=r))
+    return rows
+
+
+# ------------------------------------------------------------------ IRHT Arca (robots overridden by user, 2026-12-01)
+def ad_arca():
+    rows, seen = [], set()
+    files = sorted(glob.glob(os.path.join(RAW, "irht", "api", "arca_parts", "*", "*.json")) +
+                   glob.glob(os.path.join(RAW, "irht", "api", "arca_pages", "*.json")))
+    for f in files:
+        for r in json.load(open(f, encoding="utf-8")).get("data", []):
+            if r["id"] in seen:
+                continue
+            seen.add(r["id"])
+            sm = r.get("shelfmark") or {}
+            col = sm.get("collection") or {}
+            rep = col.get("repository") or {}
+            city = (rep.get("city") or {})
+            mans = [x.get("manifest_url") for x in (r.get("reproductions") or []) if x.get("manifest_url")]
+            ill = [i.get("name") for i in (r.get("illustrations") or [])]
+            rows.append(row(
+                register_id=f"arca:{r['id']}", source="arca", source_record_id=str(r["id"]),
+                production_unit_id=f"arca:{r.get('ark')}", holding_institution=rep.get("name"),
+                holding_settlement=city.get("name"), shelfmark=(sm.get("idno") or sm.get("identifier")),
+                date_text=r.get("dating"), origin_text=None, region="UNKNOWN",
+                region_rule="Arca records holding location only (repository NOT used)",
+                substrate=r.get("support"), illustration_technique=";".join(ill) or None, genre=r.get("content"),
+                decorated=any(i in ("iconographie", "ornement", "héraldique") for i in ill),
+                iiif_manifest=";".join(mans) or None, annotated_regions_available=False,
+                image_rights="per holding library / IRHT (verify per manifest)", metadata_rights="IRHT Arca API",
+                retrieval_status="metadata", access_flags="robots.txt (ClaudeBot) overridden by user instruction 2026-12-01",
+                original_fields=r))
+    return rows
+
+
 ADAPTERS = {"mandragore": ad_mandragore, "hsp": ad_hsp, "bodleian": ad_bodleian, "manus": ad_manus,
-            "kb_byvanck": ad_kb, "eggyk": ad_eggyk}
+            "kb_byvanck": ad_kb, "eggyk": ad_eggyk, "manucomp": ad_manucomp, "arca": ad_arca}
 
 
 def main():
@@ -304,15 +376,25 @@ def main():
             log(f"register {name}: {len(rows)} rows")
         allrows += load_pickle(ck, [])
     df = pd.DataFrame(allrows, columns=COLS)
+    # make register_id unique: duplicates (same Bodleian xml:id for several items / one Mandragore campaign
+    # under two shelfmarks) get a stable suffix from the shelfmark hash
+    import hashlib
+    dmask = df.register_id.duplicated(keep=False)
+    df.loc[dmask, "register_id"] = df.loc[dmask].apply(
+        lambda r: f"{r.register_id}#{hashlib.sha1(str(r.shelfmark).encode()).hexdigest()[:6]}", axis=1)
+    assert df.register_id.is_unique, "register_id still not unique"
     # cross-source duplicate groups (same normalised settlement|shelfmark in >1 source)
     dup = df.dropna(subset=["dedup_key"]).groupby("dedup_key")["source"].nunique()
     multi = set(dup[dup > 1].index)
     df["dup_group"] = df["dedup_key"].where(df["dedup_key"].isin(multi))
-    pri = {"bodleian": 0, "mandragore": 0, "hsp": 1, "manus": 1, "kb_byvanck": 2, "eggyk": 9}
+    pri = {"bodleian": 0, "mandragore": 0, "hsp": 1, "manus": 1, "kb_byvanck": 2, "manucomp": 3, "arca": 4, "eggyk": 9}
     df["_p"] = df["source"].map(pri)
     df["is_primary"] = True
-    sub = df[df["dup_group"].notna()].sort_values("_p")
-    df.loc[sub[sub.duplicated("dup_group", keep="first")].index, "is_primary"] = False
+    # within a cross-source group, demote only rows whose SOURCE has lower priority than the best source
+    # present; all rows of the best source stay primary (e.g. several Mandragore campaigns of one MS)
+    sub = df[df["dup_group"].notna()]
+    best = sub.groupby("dup_group")["_p"].transform("min")
+    df.loc[sub.index[sub["_p"] > best], "is_primary"] = False
     df = df.drop(columns=["_p"])
     for c in ("earliest", "latest"):
         df[c] = pd.to_numeric(df[c], errors="coerce").astype("Int64")
@@ -320,7 +402,7 @@ def main():
     # the public register omits EggyK rows (dedup flags above were computed WITH EggyK included).
     os.makedirs(os.path.join(REG, "local_only"), exist_ok=True)
     df.to_parquet(os.path.join(REG, "local_only", "unified_register_with_eggyk.parquet"), index=False)
-    pub = df[df.source != "eggyk"]
+    pub = df[~df.source.isin(["eggyk", "manucomp"])]  # third-party / private-DB-derived rows stay local
     pub.to_parquet(os.path.join(REG, "unified_register.parquet"), index=False)
     pub.to_csv(os.path.join(REG, "unified_register.csv"), index=False)
     log(f"register: {len(df)} rows; sources {df['source'].value_counts().to_dict()}; "

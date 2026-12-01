@@ -563,3 +563,114 @@
 2026-12-01T21:24:44+00:00 coverage report: 13 providers; pilot cells 24; failures 57
 2026-12-01T21:25:08+00:00 package: manifest of 69562 files
 2026-12-01T21:25:36+00:00 package: manifest of 69562 files
+2026-12-01T21:41:07+00:00 register mandragore: 8091 rows
+2026-12-01T21:41:15+00:00 register bodleian: 14387 rows
+2026-12-01T21:41:18+00:00 register: 57877 rows; sources {'manus': 18165, 'hsp': 15509, 'bodleian': 14387, 'mandragore': 8091, 'eggyk': 1323, 'kb_byvanck': 402}; cross-source dup groups 170; non-primary rows 174
+2026-12-01T21:49:31+00:00 register kb_byvanck: 402 rows
+2026-12-01T21:49:32+00:00 register manucomp: 7637 rows
+2026-12-01T21:49:35+00:00 register: 65514 rows; sources {'manus': 18165, 'hsp': 15509, 'bodleian': 14387, 'mandragore': 8091, 'manucomp': 7637, 'eggyk': 1323, 'kb_byvanck': 402}; cross-source dup groups 183; non-primary rows 187
+2026-12-01T21:50:18+00:00 register manucomp: 7637 rows
+2026-12-01T21:50:20+00:00 register: 65514 rows; sources {'manus': 18165, 'hsp': 15509, 'bodleian': 14387, 'mandragore': 8091, 'manucomp': 7637, 'eggyk': 1323, 'kb_byvanck': 402}; cross-source dup groups 897; non-primary rows 1133
+2026-12-01T21:50:44+00:00 register hsp: 15509 rows
+2026-12-01T21:50:44+00:00 register eggyk: 1323 rows
+2026-12-01T21:50:45+00:00 register manucomp: 7637 rows
+2026-12-01T21:50:47+00:00 register: 65514 rows; sources {'manus': 18165, 'hsp': 15509, 'bodleian': 14387, 'mandragore': 8091, 'manucomp': 7637, 'eggyk': 1323, 'kb_byvanck': 402}; cross-source dup groups 893; non-primary rows 994
+2026-12-01T21:53:22+00:00 arca: page 20 / ~243
+2026-12-01T21:53:43+00:00 arca: page 40 / ~243
+2026-12-01T21:53:59+00:00 files bne: fail_head None None
+2026-12-01T21:53:59+00:00 files bne: fail_head None None
+2026-12-01T21:54:01+00:00 files bne: fail_head None None
+2026-12-01T21:54:01+00:00 files bne: DONE 0/3 ok
+2026-12-01T21:54:03+00:00 arca: page 60 / ~243
+2026-12-01T21:54:32+00:00 arca: page 80 / ~243
+2026-12-01T21:54:53+00:00 arca: page 100 / ~243
+2026-12-01T21:54:53+00:00 backoff 500 https://api.irht.cnrs.fr/manuscripts arca p101 sleep 10s
+2026-12-01T21:55:05+00:00 backoff 500 https://api.irht.cnrs.fr/manuscripts arca p101 sleep 20s
+2026-12-01T21:55:27+00:00 backoff 500 https://api.irht.cnrs.fr/manuscripts arca p101 sleep 40s
+2026-12-01T21:55:53+00:00 technique/support coded: {"bodleian": {"support": {"parchment": 9212, "paper": 2886, "unknown": 2289}, "technique": {"unknown": 12327, "painted": 1586, "both": 295, "pen_drawing": 179}}, "eggyk": {"support": {"unknown": 1323}, "technique": {"unknown": 1323}}, "hsp": {"support": {"parchment": 9189, "paper": 5475, "mixed": 735, "unknown": 110}, "technique": {"unknown": 15509}}, "kb_byvanck": {"support": {"parchment": 365, "paper": 17, "mixed": 14, "unknown": 6}, "technique": {"unknown": 402}}, "mandragore": {"support": {"unknown": 8091}, "technique": {"unknown": 8086, "pen_drawing": 4, "painted": 1}}, "manucomp": {"support": {"unknown": 7637}, "technique": {"unknown": 7637}}, "manus": {"support": {"parchment": 9933, "paper": 6472, "unknown": 1650, "mixed": 110}, "technique": {"unknown": 15149, "pen_drawing": 1516, "painted": 1286, "both": 214}}}
+2026-12-01T21:56:09+00:00 backoff 500 https://api.irht.cnrs.fr/manuscripts arca p101 sleep 80s
+2026-12-01T21:56:21+00:00 technique/support coded: {"bodleian": {"support": {"parchment": 9212, "paper": 2886, "unknown": 2289}, "technique": {"unknown": 12468, "painted": 1837, "both": 44, "pen_drawing": 38}}, "eggyk": {"support": {"unknown": 1323}, "technique": {"unknown": 1323}}, "hsp": {"support": {"parchment": 9189, "paper": 5475, "mixed": 735, "unknown": 110}, "technique": {"unknown": 15509}}, "kb_byvanck": {"support": {"parchment": 365, "paper": 17, "mixed": 14, "unknown": 6}, "technique": {"unknown": 402}}, "mandragore": {"support": {"unknown": 8091}, "technique": {"unknown": 8088, "pen_drawing": 2, "painted": 1}}, "manucomp": {"support": {"unknown": 7637}, "technique": {"unknown": 7637}}, "manus": {"support": {"parchment": 9933, "paper": 6472, "unknown": 1650, "mixed": 110}, "technique": {"unknown": 16526, "painted": 1490, "pen_drawing": 139, "both": 10}}}
+2026-12-01T21:58:52+00:00 arca part '15e s.': nbResults=12517 pages=100 capped=True
+2026-12-01T22:00:05+00:00 arca part '14e s.': nbResults=6954 pages=70 capped=False
+2026-12-01T22:01:22+00:00 arca part '13e s.': nbResults=6415 pages=65 capped=False
+2026-12-01T22:01:31+00:00 arca part '13e s.-14e s.': nbResults=669 pages=7 capped=False
+2026-12-01T22:01:39+00:00 arca part '14e s.-15e s.': nbResults=618 pages=7 capped=False
+2026-12-01T22:01:43+00:00 arca part '15e s. (seconde moitié)': nbResults=301 pages=4 capped=False
+2026-12-01T22:01:47+00:00 arca part '15e s. (milieu)': nbResults=222 pages=3 capped=False
+2026-12-01T22:01:52+00:00 arca part '15e s. (fin)': nbResults=340 pages=4 capped=False
+2026-12-01T22:01:57+00:00 arca part '13e s. (fin)': nbResults=225 pages=3 capped=False
+2026-12-01T22:02:00+00:00 arca part '14e s. (fin)': nbResults=173 pages=2 capped=False
+2026-12-01T22:02:03+00:00 arca part '15e s. (début)': nbResults=158 pages=2 capped=False
+2026-12-01T22:02:05+00:00 arca part '15e s. (première moitié)': nbResults=90 pages=1 capped=False
+2026-12-01T22:02:07+00:00 arca part '15e s. (1480-1500)': nbResults=22 pages=1 capped=False
+2026-12-01T22:02:17+00:00 arca part '14e s. (début)': nbResults=179 pages=2 capped=False
+2026-12-01T22:02:20+00:00 arca part '14e s. (première moitié)': nbResults=141 pages=2 capped=False
+2026-12-01T22:02:22+00:00 arca part '13e s. (seconde moitié)': nbResults=135 pages=2 capped=False
+2026-12-01T22:02:24+00:00 arca part '15e s. (premier quart)': nbResults=79 pages=1 capped=False
+2026-12-01T22:02:26+00:00 arca part '15e s. (troisième quart)': nbResults=137 pages=2 capped=False
+2026-12-01T22:02:28+00:00 arca part '14e s. (seconde moitié)': nbResults=99 pages=1 capped=False
+2026-12-01T22:02:30+00:00 arca part '13e s. (début)': nbResults=125 pages=2 capped=False
+2026-12-01T22:02:31+00:00 arca part '15e s. (1476-1500)': nbResults=11 pages=1 capped=False
+2026-12-01T22:02:34+00:00 arca part '15e s. (1470)': nbResults=131 pages=2 capped=False
+2026-12-01T22:02:36+00:00 arca part '14e s. (milieu)': nbResults=60 pages=1 capped=False
+2026-12-01T22:02:37+00:00 arca part '14e s. (premier quart)': nbResults=84 pages=1 capped=False
+2026-12-01T22:02:39+00:00 arca part '13e s. (milieu)': nbResults=102 pages=2 capped=False
+2026-12-01T22:02:43+00:00 arca part '15e s. (ca. 1470)': nbResults=128 pages=2 capped=False
+2026-12-01T22:04:00+00:00 arca part '13e s. ?': nbResults=6415 pages=65 capped=False
+2026-12-01T22:04:03+00:00 arca part '15e s. (1471)': nbResults=109 pages=2 capped=False
+2026-12-01T22:04:14+00:00 arca part '13e s. (deuxième quart)': nbResults=151 pages=2 capped=False
+2026-12-01T22:04:15+00:00 arca part '13e s. (premier quart)': nbResults=82 pages=1 capped=False
+2026-12-01T22:04:18+00:00 arca part '15e s. (1480)': nbResults=105 pages=2 capped=False
+2026-12-01T22:04:20+00:00 arca part '13e s. (troisième quart)': nbResults=101 pages=2 capped=False
+2026-12-01T22:04:23+00:00 arca part '13e s.-15e s.': nbResults=103 pages=2 capped=False
+2026-12-01T22:04:24+00:00 arca part '14e s.-19e s.': nbResults=2 pages=1 capped=False
+2026-12-01T22:04:25+00:00 arca part '15e s. (1451-1475)': nbResults=7 pages=1 capped=False
+2026-12-01T22:04:27+00:00 arca part '15e s. (1475)': nbResults=94 pages=1 capped=False
+2026-12-01T22:06:11+00:00 arca part '15e s. ?': nbResults=12517 pages=100 capped=True
+2026-12-01T22:06:12+00:00 arca part '15e s. (1475-1500)': nbResults=24 pages=1 capped=False
+2026-12-01T22:06:14+00:00 arca part '15e s. (ca. 1480)': nbResults=83 pages=1 capped=False
+2026-12-01T22:06:16+00:00 arca part '15e s. (quatrième quart)': nbResults=101 pages=2 capped=False
+2026-12-01T22:06:18+00:00 arca part '15e s. (1450)': nbResults=79 pages=1 capped=False
+2026-12-01T22:06:19+00:00 arca part '15e s.-18e s.': nbResults=39 pages=1 capped=False
+2026-12-01T22:06:21+00:00 arca part '13e s. (première moitié)': nbResults=65 pages=1 capped=False
+2026-12-01T22:06:22+00:00 arca part '15e s. (1490)': nbResults=51 pages=1 capped=False
+2026-12-01T22:06:23+00:00 arca part '15e s. (1450-1470)': nbResults=10 pages=1 capped=False
+2026-12-01T22:06:25+00:00 arca part '15e s. (1478)': nbResults=52 pages=1 capped=False
+2026-12-01T22:06:26+00:00 arca part '15e s. (1482)': nbResults=53 pages=1 capped=False
+2026-12-01T22:06:28+00:00 arca part '15e s. (ca. 1460)': nbResults=68 pages=1 capped=False
+2026-12-01T22:06:29+00:00 arca part '15e s. (deuxième quart)': nbResults=65 pages=1 capped=False
+2026-12-01T22:07:42+00:00 arca part '14e s. ?': nbResults=6954 pages=70 capped=False
+2026-12-01T22:07:44+00:00 arca part '15e s. (1469)': nbResults=58 pages=1 capped=False
+2026-12-01T22:07:45+00:00 arca part '15e s. (1477)': nbResults=56 pages=1 capped=False
+2026-12-01T22:07:46+00:00 arca part '15e s. (ca. 1490)': nbResults=40 pages=1 capped=False
+2026-12-01T22:07:48+00:00 arca part '15e s. (1472)': nbResults=58 pages=1 capped=False
+2026-12-01T22:07:49+00:00 arca part '15e s. (1489)': nbResults=51 pages=1 capped=False
+2026-12-01T22:07:50+00:00 arca part '15e s. (1498)': nbResults=52 pages=1 capped=False
+2026-12-01T22:07:52+00:00 arca part '15e s. (1460)': nbResults=70 pages=1 capped=False
+2026-12-01T22:07:53+00:00 arca part '14e s. (deuxième quart)': nbResults=47 pages=1 capped=False
+2026-12-01T22:07:53+00:00 arca partitioned: DONE unique=22504 sum_of_partition_totals=57877 (overlaps possible for multi-dated records)
+2026-12-01T22:08:41+00:00 arca part '15e s.||support=?': nbResults=1955 pages=20 capped=False
+2026-12-01T22:09:54+00:00 arca part '15e s.||support=parchemin': nbResults=6988 pages=70 capped=False
+2026-12-01T22:10:52+00:00 arca part '15e s.||support=papier': nbResults=4126 pages=42 capped=False
+2026-12-01T22:10:56+00:00 arca part '15e s.||support=parchemin, papier': nbResults=240 pages=3 capped=False
+2026-12-01T22:11:01+00:00 arca part '15e s.||support=papier, parchemin': nbResults=279 pages=3 capped=False
+2026-12-01T22:11:47+00:00 arca part '15e s.||support=papier ?': nbResults=4126 pages=42 capped=False
+2026-12-01T22:11:51+00:00 arca part '15e s.||support=parchemin, papier ?': nbResults=240 pages=3 capped=False
+2026-12-01T22:13:17+00:00 arca part '15e s.||support=parchemin ?': nbResults=6988 pages=70 capped=False
+2026-12-01T22:13:18+00:00 arca part '15e s.||support=papier encarté de parchemin': nbResults=33 pages=1 capped=False
+2026-12-01T22:13:22+00:00 arca part '15e s.||support=parchemin noir': nbResults=4 pages=1 capped=False
+2026-12-01T22:13:23+00:00 arca part '15e s.||support=parchemin pourpre': nbResults=3 pages=1 capped=False
+2026-12-01T22:13:24+00:00 arca part '15e s.||support=papier interfolié de parchemin': nbResults=3 pages=1 capped=False
+2026-12-01T22:13:26+00:00 arca part '15e s.||support=parchemin, papier encarté de parchemin': nbResults=1 pages=1 capped=False
+2026-12-01T22:13:31+00:00 arca part '15e s.||support=tablettes de cire': nbResults=1 pages=1 capped=False
+2026-12-01T22:13:32+00:00 arca part '15e s.||support=tissu': nbResults=1 pages=1 capped=False
+2026-12-01T22:13:38+00:00 arca part '15e s.||support=papier sablé d'or': nbResults=1 pages=1 capped=False
+2026-12-01T22:13:39+00:00 arca after support sub-partition: unique=24244 (target 24259)
+2026-12-01T22:13:52+00:00 register arca: 24244 rows
+2026-12-01T22:13:57+00:00 register: 89758 rows; sources {'arca': 24244, 'manus': 18165, 'hsp': 15509, 'bodleian': 14387, 'mandragore': 8091, 'manucomp': 7637, 'eggyk': 1323, 'kb_byvanck': 402}; cross-source dup groups 1816; non-primary rows 2172
+2026-12-01T22:14:03+00:00 technique/support coded: {"arca": {"support": {"parchment": 16031, "paper": 4377, "unknown": 2999, "mixed": 837}, "technique": {"unknown": 24244}}, "bodleian": {"support": {"parchment": 9212, "paper": 2886, "unknown": 2289}, "technique": {"unknown": 12468, "painted": 1837, "both": 44, "pen_drawing": 38}}, "eggyk": {"support": {"unknown": 1323}, "technique": {"unknown": 1323}}, "hsp": {"support": {"parchment": 9189, "paper": 5475, "mixed": 735, "unknown": 110}, "technique": {"unknown": 15509}}, "kb_byvanck": {"support": {"parchment": 365, "paper": 17, "mixed": 14, "unknown": 6}, "technique": {"unknown": 402}}, "mandragore": {"support": {"unknown": 8091}, "technique": {"unknown": 8088, "pen_drawing": 2, "painted": 1}}, "manucomp": {"support": {"unknown": 7637}, "technique": {"unknown": 7637}}, "manus": {"support": {"parchment": 9933, "paper": 6472, "unknown": 1650, "mixed": 110}, "technique": {"unknown": 16526, "painted": 1490, "pen_drawing": 139, "both": 10}}}
+2026-12-01T22:14:03+00:00 coverage report: 15 providers; pilot cells 24; failures 60
+2026-12-01T22:14:37+00:00 package: manifest of 70296 files
+2026-12-01T22:15:15+00:00 register arca: 24244 rows
+2026-12-01T22:15:19+00:00 register: 89758 rows; sources {'arca': 24244, 'manus': 18165, 'hsp': 15509, 'bodleian': 14387, 'mandragore': 8091, 'manucomp': 7637, 'eggyk': 1323, 'kb_byvanck': 402}; cross-source dup groups 1816; non-primary rows 2172
+2026-12-01T22:15:44+00:00 package: manifest of 70295 files

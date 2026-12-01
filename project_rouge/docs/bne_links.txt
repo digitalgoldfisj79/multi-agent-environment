@@ -1,0 +1,3 @@
+https://www.bne.es/media/datosgob/bdh/tipodoc/manuscritos_json.zip
+https://www.bne.es/media/datosgob/catalogo-bibliografico/manuscritos/manuscritos-JSON.zip
+https://www.bne.es/media/datosgob/catalogo-bibliografico/manuscritos/manuscritos-MARCXML.xml

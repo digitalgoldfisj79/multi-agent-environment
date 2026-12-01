@@ -1,9 +1,22 @@
 # PROJECT ROUGE: running results and controlling retractions
 
 ## RETRACTED / CONTROLLING CORRECTIONS (read first)
-- (none yet in this ledger)
-- NOTE: earlier Project Rouge ledgers could not be recovered (see Inventory). Any retraction recorded in them is
-  NOT reflected here. The user must supply those ledgers before anything here is treated as cumulative.
+### A. Imported from the prior Project Rouge ledger (Supabase `public.handoff_docs`, 50 docs, read in full 2026-12-01; copy in `docs/supabase_prior_ledger/`)
+- **Narrow Bodensee/Konstanz specificity of red lips/cheeks: FALSIFIED (Oct 2026).** Do not revive.
+- **Frankfurt Ms germ. qu. 6: WITHDRAWN** after user reinspection (`voynich_rouge_four_comparators_connections_20261130`).
+- Withdrawn B labels: Vienna 3072, Heidelberg Cpg 148, Munich Cgm 3974 (later 16th-c cheek red), St Gallen VadSlg 352/1–2 (strict positive withdrawn); Bonn S712 negation bug ("ohne … Wangen- und Lippenrot" is NOT a positive).
+- VMS f72v1 terminal cross DISPUTED; all exact P+A+X crown joint-match claims withdrawn. Pal.lat.1994: only *Sol* (f5v) is B-like, so the illustrator-wide B signature is withdrawn. Bellifortis branch parked.
+- Schopf-workshop-wide B hypothesis deprioritised (Freiburg Hs 331 non-B; Basel A II 4 f61v C/D; Stamm 1983 / Saurma-Jeltsch reproductions no dots).
+- User C/D/non-B: Liège Wittert 3 (C), Zürich C5 (~C), Chantilly 348 (D), Besançon 1360 (D), Stuttgart HB XI 28 (C/D), Heidelberg Cpg 794 (D), Salzburg M II 180 (D), Munich Clm 28141 (D), Bern 801 (little B), the Tyrol four (non-B), Augsburg 2 Cod 154 (no), Donaueschingen 117 (no), K2790 (mixed B/D).
+- Prior bounding numbers: **the metric does not resolve** any October comparison (all <2 null SD; e.g. strict Upper Rhine +6.49 pp, null SD 3.61, 1.80 SD).
+- BnF/Arsenal full BAM text scan (97,206 XML): no explicit European 1400–1450 Type B description.
+- Retained user-B discovery set (NOT a prevalence sample): Heidelberg Cpg 359, Vienna Cod. 2953 II, Karlsruhe St Georgen 81, Trier Hs 852/1311 II; early EggyK positives Karlsruhe St Peter perg. 122, Stuttgart Cod. brev. 125, St Gallen Cod. Sang. 402; literature: Wettingen Bibles / Oetenbach master (Freuler 2026).
+- **Rubric (prior, adopted here):** A none · **B compact localised cheek dab** (irregular/elongated allowed) · C directional strokes · D diffuse wash · E hatching · F full tint · U unresolved; lips scored separately.
+### B. Corrections to this ledger
+- **2026-12-01: the pilot frame is NOT matched on technique, support or genre.** The prior frozen design requires matching (pen drawing + selective colour vs opaque painting; paper vs parchment; genre). The pilot mixes Mandragore painted miniatures, Bodleian slides and HSP random pages. **The pilot is a feasibility/access test only and must be redrawn (or post-stratified on independently coded technique/support) before any H1/H2 test.**
+- 2026-12-01: pilot independence check. None of the 240 pilot manuscripts is in the prior discovery or negative panels (regex check against 27 shelfmarks).
+- 2026-12-01: `register_id` was not unique (17 rows / 9 ids: Bodleian multi-item files, one Mandragore campaign under 2 shelfmarks). Fixed with a stable shelfmark-hash suffix.
+- 2026-12-01 (user instruction): **robots.txt exclusions lifted** ("Ignore robots"). KB Byvanck un-quarantined. BVMM/Arca/IRHT API and BNE open data re-opened at conservative rates. **Not done:** defeating Gallica's Cloudflare challenge, or disguising traffic to get past ÖNB/e-codices connection blocks (active access controls).
 
 ## Calibration tracker
 | Finding | Date | P(survives 60d) | Status |
@@ -126,3 +139,32 @@ will be drawn from it.**
 - 18,165/18,165 records with full JSON + TEI (0 incomplete). 10,523 re-used by hard-link from the 1400–1450 harvest; 7,577 newly fetched. 10,835 decorated.
 - Origin: only **413/18,165 (2.3%)** have a "luogo di copia" and so a region (ITA 370, FRA 21, LOW 9, GER 8, BRI 4, OTHER 1); 17,752 UNKNOWN. **Manus cannot populate non-Italian region cells, and its Italian cell membership rests on 370 records.** Strict-period counts (all regions): 1201–1300 1,345; 1301–1400 3,807; 1401–1450 1,723; 1451–1500 3,743.
 - Final register: 57,877 rows (local, incl. EggyK 1,323); public register 56,554 rows (Manus 18,165; HSP 15,509; Bodleian 14,387; Mandragore 8,091; KB 402 quarantined).
+
+## 2026-12-01 (round 2): ManuComp integration and register fixes (descriptive)
+- ManuComp release `2026-09-14-r16` (frozen, current) exported from Supabase: 7,637 manuscripts (4 parts, ids unique; sha256 sidecars in `raw/manucomp/`). 6,181 with IIIF manifest; 3,072 strict-period in 1201–1500.
+- **ManuComp `place_of_origin` contains repositories** ("Heidelberg, Universitatsbibliothek" 307, "Biblioteca Apostolica Vaticana" 87, "St Gallen, Stiftsbibliothek" 25 …). Repository-like origins are set to UNKNOWN. Region known for 1,006/7,637.
+- ManuComp is **selection-biased** (admission = Voynich-adjacent curated comparanda), so it is a candidate list, not a sampling frame.
+- Dedup fixes: (i) the key no longer strips fonds prefixes (Clm ≠ Cgm; a false merge was found by spot check); (ii) within a duplicate group only lower-priority *sources* are demoted, so multiple Mandragore campaigns of one manuscript all stay primary. The earlier version wrongly demoted same-source rows in 4 "eggyk+hsp+hsp" groups (minor).
+- Register now 65,514 rows (local) / 64,191 public; 893 cross-source duplicate groups (mandragore+manucomp 306, hsp+manucomp 223 incl. EggyK, …).
+
+## 2026-12-01 (round 2): re-opened providers (descriptive)
+- **BNE:** the CKAN API on datosabiertos.bne.es (robots overridden) lists CC0 datasets "Biblioteca Digital. Manuscritos" and "Catálogo bibliográfico. Manuscritos" (JSON/CSV/MARCXML). **All download hosts (www.bne.es, bdh-rd, bnedigital, bdh, datos.bne.es) return Cloudflare HTTP 403 challenges.** Not circumvented. BNE unavailable this session (dataset URLs recorded in `docs/bne_links.txt` for a manual download by the user).
+- **IRHT Arca API** (robots overridden): 183,553 manuscripts with images online. Facets give HOLDING country/city, not origin. Harvesting the digital-reproduction subset dated 13th–15th c. (24,259 records; facet list capped at 100 dating strings, so rarer dating strings are not covered). Many Arca reproductions are B&W microfilm, unusable for pigment.
+- **IRHT Initiale:** "Service temporairement indisponible" (site down), not a block.
+- **KB Byvanck:** un-quarantined (user instruction).
+- **ÖNB / e-codices:** still connection-reset / empty reply. Not circumvented.
+
+## 2026-12-01 (round 2): MATCHING-COVARIATE AUDIT: technique and support (descriptive; `scripts/b03_technique_support.py`)
+- **Support** codable from metadata for most rows (HSP 99%, Bodleian 84%, Manus 91%, KB 99%). **Not** codable for Mandragore (0%), ManuComp (0%) or EggyK (0%).
+- **Technique** (figurative pen drawing vs painted) is almost uncodable from metadata. The first rule (drawing terms) had poor precision: Manus "a penna" = pen-flourished initials / manicula; Bodleian `drawing` type = diagrams and initials. The refined rule (drawing term + figurative term within 80 chars, excluding initial/flourish/diagram contexts) gives pen_drawing: Bodleian 38 (+44 both), Manus 139 (+10 both). HSP 0%, Mandragore 5 rows, ManuComp 0%. Spot check after refinement: still some ambiguity (Manus "presenza di disegni" next to "iniziali figurate"). Precision UNVERIFIED by an independent coder.
+- **Frame feasibility (primary, IIIF, high/medium localisation, strict period; n = 3,332):** paper manuscripts = 461, of which **GER 385**, ITA 68, BRI 16, LOW 9, FRA 5, IBE 1 (Mandragore support unknown, so FRA/IBE paper counts are under-observed, not absent). Metadata technique known for 423/3,332.
+- **Consequence (controlling for the next phase):** the prior frozen design (match pen drawing + support + genre across regions) **cannot be met from catalogue metadata** with the accessible providers. A paper/pen-drawing regional comparison has essentially no non-German comparators in the accessible frame, which is a structural confound in favour of H2. Options: (1) blinded *visual* coding of technique, support and face presence as covariates before any pigment coding; (2) parchment-only matched comparison (feasible GER/FRA/ITA/BRI; not IBE; LOW thin before 1451); (3) obtain Mandragore support from the BnF BAM records (the user's prior BAM exports) and KdiH technique fields for German material.
+- **No matched redraw was performed.** Any draw now would be unmatched on technique, and the brief says to stop after the pilot and audit.
+- P(survives 60d): "accessible paper IIIF frame is ≥80% German" = 85% (Mandragore support unknown could add French paper MSS); "technique is not metadata-codable at scale with these providers" = 90%.
+
+## 2026-12-01 (round 2) summary and status
+- Register (local, all sources): 89,758 rows (Arca 24,244; Manus 18,165; HSP 15,509; Bodleian 14,387; Mandragore 8,091; ManuComp 7,637; EggyK 1,323; KB 402). Public register omits EggyK and ManuComp (third-party / private-DB-derived).
+- Arca harvest: 24,244/24,259 (99.94%). The API caps deep paging at 10,000; recovered by partitioning on dating, and the oversized "15e s." partition on support. 15 records unaccounted for (UNVERIFIED cause: facet-string edge cases).
+- Not obtained (active blocks, not circumvented): Gallica, BNE (all hosts Cloudflare), ÖNB (connection resets), e-codices (empty replies). Initiale down.
+- Prior Project Rouge ledger (Supabase) read in full and its retractions moved to the top of this file. A verbatim copy is kept locally (not in the public repo).
+- **Status of the brief:** acquisition pilot and coverage audit done; round-2 audit shows the matched design is **not yet feasible** from metadata (technique uncodable; paper frame ≈84% German). No geographical conclusion is drawn.

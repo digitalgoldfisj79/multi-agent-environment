@@ -1,0 +1,1724 @@
+{
+ "openapi": "3.0.0",
+ "info": {
+  "title": "Arca API",
+  "description": "Arca API!",
+  "version": "1.0"
+ },
+ "servers": [
+  {
+   "url": "https://api.irht.cnrs.fr",
+   "description": "API over HTTPS"
+  }
+ ],
+ "paths": {
+  "/manuscripts/byOldBVMMId/{oldBVMMId}": {
+   "get": {
+    "summary": "Get a single manuscript by its old bvmm id (for compatibility).",
+    "operationId": "get_app_medium_manuscript_manuscript_getamanuscritbyoldbvmmid",
+    "parameters": [
+     {
+      "name": "oldBVMMId",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "pattern": "[a-z0-9]+"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "$ref": "#/components/schemas/Successful"
+     },
+     "404": {
+      "$ref": "#/components/schemas/Error404"
+     }
+    }
+   }
+  },
+  "/repositories": {
+   "get": {
+    "tags": [
+     "Repositories"
+    ],
+    "summary": "Search repositories.",
+    "operationId": "get_app_medium_repositories_repository_getallrepositories",
+    "parameters": [
+     {
+      "name": "q",
+      "in": "query",
+      "description": "Quick search",
+      "required": false,
+      "allowEmptyValue": false,
+      "schema": {
+       "type": "string",
+       "default": null,
+       "example": "vatican"
+      }
+     },
+     {
+      "name": "imagesOnline",
+      "in": "query",
+      "description": "filter manuscripts with images online only",
+      "required": false,
+      "allowEmptyValue": false,
+      "schema": {
+       "type": "boolean",
+       "default": 0,
+       "pattern": "(0|1)"
+      }
+     },
+     {
+      "name": "withReproductions",
+      "in": "query",
+      "description": "filter manuscripts with reproductions",
+      "required": false,
+      "allowEmptyValue": false,
+      "schema": {
+       "type": "boolean",
+       "default": 0,
+       "pattern": "(0|1)"
+      }
+     },
+     {
+      "name": "city",
+      "in": "query",
+      "description": "search a city by a name or part of name",
+      "required": false,
+      "allowEmptyValue": false,
+      "schema": {
+       "type": "string",
+       "default": ""
+      }
+     },
+     {
+      "name": "country",
+      "in": "query",
+      "description": "search a country by a name or part of name",
+      "required": false,
+      "allowEmptyValue": false,
+      "schema": {
+       "type": "string",
+       "default": ""
+      }
+     },
+     {
+      "name": "shortname",
+      "in": "query",
+      "description": "search a repository by a short name",
+      "required": false,
+      "allowEmptyValue": false,
+      "schema": {
+       "type": "string",
+       "default": ""
+      }
+     },
+     {
+      "name": "repository",
+      "in": "query",
+      "description": "search a repository by a name or part of name",
+      "required": false,
+      "allowEmptyValue": false,
+      "schema": {
+       "type": "string",
+       "default": ""
+      }
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "description": "page number",
+      "required": false,
+      "allowEmptyValue": false,
+      "schema": {
+       "type": "string",
+       "default": 1,
+       "pattern": "\\d+"
+      }
+     },
+     {
+      "name": "nbPerPage",
+      "in": "query",
+      "description": "Index limit",
+      "required": false,
+      "allowEmptyValue": false,
+      "schema": {
+       "type": "string",
+       "default": 10,
+       "pattern": "\\d+"
+      }
+     },
+     {
+      "name": "sort",
+      "in": "query",
+      "description": "sort field",
+      "required": false,
+      "allowEmptyValue": false,
+      "schema": {
+       "type": "string",
+       "default": "country"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "$ref": "#/components/schemas/Successful"
+     },
+     "404": {
+      "$ref": "#/components/schemas/Error404"
+     }
+    }
+   }
+  },
+  "/repositories/{id}": {
+   "get": {
+    "tags": [
+     "Repositories"
+    ],
+    "summary": "Get a repository with medium fields.",
+    "operationId": "get_app_medium_repositories_repository_getarepository",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "$ref": "#/components/schemas/Successful"
+     },
+     "404": {
+      "$ref": "#/components/schemas/Error404"
+     }
+    }
+   }
+  },
+  "/manuscripts": {
+   "get": {
+    "tags": [
+     "Manuscripts"
+    ],
+    "summary": "Search manuscripts.",
+    "operationId": "get_app_medium_manuscript_manuscript_getallmanuscriptsearch",
+    "parameters": [
+     {
+      "name": "q",
+      "in": "query",
+      "description": "Quick search",
+      "required": false,
+      "allowEmptyValue": false,
+      "schema": {
+       "type": "string",
+       "default": null,
+       "example": "chartres 6"
+      }
+     },
+     {
+      "name": "mode",
+      "in": "query",
+      "description": "Choose the result mode",
+      "required": false,
+      "allowEmptyValue": false,
+      "schema": {
+       "type": "string",
+       "default": "short",
+       "pattern": "(short|medium|full)",
+       "enum": [
+        "short",
+        "medium",
+        "full"
+       ]
+      }
+     },
+     {
+      "name": "imagesOnline",
+      "in": "query",
+      "description": "filter manuscripts with images online only",
+      "required": false,
+      "allowEmptyValue": false,
+      "schema": {
+       "type": "boolean",
+       "default": 0,
+       "pattern": "((0|1))"
+      }
+     },
+     {
+      "name": "withReproductions",
+      "in": "query",
+      "description": "filter manuscripts with reproductions",
+      "required": false,
+      "allowEmptyValue": false,
+      "schema": {
+       "type": "boolean",
+       "default": 0,
+       "pattern": "(0|1)"
+      }
+     },
+     {
+      "name": "nbPerPage",
+      "in": "query",
+      "description": "Results per page",
+      "required": false,
+      "allowEmptyValue": false,
+      "schema": {
+       "type": "string",
+       "default": 100,
+       "pattern": "\\d+"
+      }
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "description": "page number",
+      "required": false,
+      "allowEmptyValue": false,
+      "schema": {
+       "type": "string",
+       "default": 1,
+       "pattern": "\\d+"
+      }
+     },
+     {
+      "name": "withAggregations",
+      "in": "query",
+      "description": "display aggregations",
+      "required": false,
+      "allowEmptyValue": false,
+      "schema": {
+       "type": "string",
+       "default": 0,
+       "pattern": "(0|1)"
+      }
+     },
+     {
+      "name": "sort",
+      "in": "query",
+      "description": "The direction desc|asc can be set using a colon (`date_creation`, `identifier` fields available). Ex : date_creation:asc",
+      "required": false,
+      "allowEmptyValue": true,
+      "schema": {
+       "type": "string",
+       "default": null,
+       "pattern": "%app.sortregex%"
+      }
+     },
+     {
+      "name": "strict",
+      "in": "query",
+      "description": "If set at 1, filters are case sensitive",
+      "required": false,
+      "allowEmptyValue": false,
+      "schema": {
+       "type": "string",
+       "default": 0,
+       "pattern": "(0|1)"
+      }
+     },
+     {
+      "name": "country[]",
+      "in": "query",
+      "description": "country filter (case sensitive). Can be multiple",
+      "required": false,
+      "allowEmptyValue": true,
+      "explode": true,
+      "schema": {
+       "type": "array",
+       "items": [],
+       "default": null
+      }
+     },
+     {
+      "name": "city[]",
+      "in": "query",
+      "description": "city filter (case sensitive). Can be multiple",
+      "required": false,
+      "allowEmptyValue": true,
+      "explode": true,
+      "schema": {
+       "type": "array",
+       "items": [],
+       "default": null
+      }
+     },
+     {
+      "name": "repository[]",
+      "in": "query",
+      "description": "repository filter (case sensitive). Can be multiple",
+      "required": false,
+      "allowEmptyValue": true,
+      "explode": true,
+      "schema": {
+       "type": "array",
+       "items": [],
+       "default": null
+      }
+     },
+     {
+      "name": "collection[]",
+      "in": "query",
+      "description": "collection filter (case sensitive). Can be multiple",
+      "required": false,
+      "allowEmptyValue": true,
+      "explode": true,
+      "schema": {
+       "type": "array",
+       "items": [],
+       "default": null
+      }
+     },
+     {
+      "name": "shelfmark[]",
+      "in": "query",
+      "description": "shelfmark filter (case sensitive).",
+      "required": false,
+      "allowEmptyValue": true,
+      "explode": true,
+      "schema": {
+       "type": "array",
+       "items": [],
+       "default": null
+      }
+     },
+     {
+      "name": "language[]",
+      "in": "query",
+      "description": "language filter (case sensitive). Can be multiple",
+      "required": false,
+      "allowEmptyValue": true,
+      "explode": true,
+      "schema": {
+       "type": "array",
+       "items": [],
+       "default": null
+      }
+     },
+     {
+      "name": "support[]",
+      "in": "query",
+      "description": "support filter (case sensitive). Can be multiple",
+      "required": false,
+      "allowEmptyValue": true,
+      "explode": true,
+      "schema": {
+       "type": "array",
+       "items": [],
+       "default": null
+      }
+     },
+     {
+      "name": "documentType[]",
+      "in": "query",
+      "description": "document type filter (case sensitive). Can be multiple",
+      "required": false,
+      "allowEmptyValue": true,
+      "explode": true,
+      "schema": {
+       "type": "array",
+       "items": [],
+       "default": null
+      }
+     },
+     {
+      "name": "dating[]",
+      "in": "query",
+      "description": "dating filter (case sensitive). Can be multiple",
+      "required": false,
+      "allowEmptyValue": true,
+      "explode": true,
+      "schema": {
+       "type": "array",
+       "items": [],
+       "default": null
+      }
+     },
+     {
+      "name": "illustration[]",
+      "in": "query",
+      "description": "illustrations filter. (case sensitive) Can be multiple",
+      "required": false,
+      "allowEmptyValue": true,
+      "explode": true,
+      "schema": {
+       "type": "array",
+       "items": [],
+       "default": null
+      }
+     },
+     {
+      "name": "subject[]",
+      "in": "query",
+      "description": "subjects filter (case sensitive). Can be multiple",
+      "required": false,
+      "allowEmptyValue": true,
+      "explode": true,
+      "schema": {
+       "type": "array",
+       "items": [],
+       "default": null
+      }
+     },
+     {
+      "name": "processType[]",
+      "in": "query",
+      "description": "process type filter (case sensitive). Can be multiple",
+      "required": false,
+      "allowEmptyValue": true,
+      "explode": true,
+      "schema": {
+       "type": "array",
+       "items": [],
+       "default": null
+      }
+     },
+     {
+      "name": "repositoryId[]",
+      "in": "query",
+      "description": "repository identifier",
+      "required": false,
+      "allowEmptyValue": true,
+      "explode": true,
+      "schema": {
+       "type": "array",
+       "items": [],
+       "default": null
+      }
+     },
+     {
+      "name": "alt",
+      "in": "query",
+      "description": "searching in alt_shelfmarks or not. Default is yes",
+      "required": false,
+      "allowEmptyValue": false,
+      "schema": {
+       "type": "string",
+       "default": 1
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "$ref": "#/components/schemas/Successful"
+     },
+     "404": {
+      "$ref": "#/components/schemas/Error404"
+     }
+    }
+   }
+  },
+  "/manuscripts/{id}": {
+   "get": {
+    "tags": [
+     "Manuscripts"
+    ],
+    "summary": "Get a manuscript.",
+    "operationId": "get_app_medium_manuscript_manuscript_getamanuscript",
+    "parameters": [
+     {
+      "name": "mode",
+      "in": "query",
+      "description": "Choose the result mode",
+      "required": false,
+      "allowEmptyValue": false,
+      "schema": {
+       "type": "string",
+       "default": "short",
+       "pattern": "(short|medium|full)",
+       "enum": [
+        "short",
+        "medium",
+        "full"
+       ]
+      }
+     },
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "$ref": "#/components/schemas/Successful"
+     },
+     "404": {
+      "$ref": "#/components/schemas/Error404"
+     }
+    }
+   }
+  },
+  "/manuscripts/ark:/{ark}": {
+   "get": {
+    "tags": [
+     "Manuscripts"
+    ],
+    "summary": "Get a manuscript.",
+    "operationId": "get_app_medium_manuscript_manuscript_getamanuscript_1",
+    "parameters": [
+     {
+      "name": "mode",
+      "in": "query",
+      "description": "Choose the result mode",
+      "required": false,
+      "allowEmptyValue": false,
+      "schema": {
+       "type": "string",
+       "default": "short",
+       "pattern": "(short|medium|full)",
+       "enum": [
+        "short",
+        "medium",
+        "full"
+       ]
+      }
+     },
+     {
+      "name": "ark",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "pattern": "63955/m[a-z0-9]+"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "$ref": "#/components/schemas/Successful"
+     },
+     "404": {
+      "$ref": "#/components/schemas/Error404"
+     }
+    }
+   }
+  },
+  "/repositories/{id}/stats": {
+   "get": {
+    "tags": [
+     "Repositories management"
+    ],
+    "summary": "Get all stats for a repository.",
+    "operationId": "get_app_medium_repositories_repository_getstats",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "$ref": "#/components/schemas/Successful"
+     },
+     "404": {
+      "$ref": "#/components/schemas/Error404"
+     }
+    }
+   }
+  },
+  "/repositories/{id}/manuscripts": {
+   "get": {
+    "tags": [
+     "Repositories"
+    ],
+    "summary": "Search manuscripts.",
+    "operationId": "get_app_medium_repositories_repository_getmanuscripts",
+    "parameters": [
+     {
+      "name": "q",
+      "in": "query",
+      "description": "Quick search",
+      "required": false,
+      "allowEmptyValue": false,
+      "schema": {
+       "type": "string",
+       "default": null,
+       "example": "chartres 6"
+      }
+     },
+     {
+      "name": "mode",
+      "in": "query",
+      "description": "Choose the result mode",
+      "required": false,
+      "allowEmptyValue": false,
+      "schema": {
+       "type": "string",
+       "default": "short",
+       "pattern": "(short|medium|full)",
+       "enum": [
+        "short",
+        "medium",
+        "full"
+       ]
+      }
+     },
+     {
+      "name": "imagesOnline",
+      "in": "query",
+      "description": "filter manuscripts with images online only",
+      "required": false,
+      "allowEmptyValue": false,
+      "schema": {
+       "type": "boolean",
+       "default": 0,
+       "pattern": "(0|1)"
+      }
+     },
+     {
+      "name": "withReproductions",
+      "in": "query",
+      "description": "filter manuscripts with reproductions",
+      "required": false,
+      "allowEmptyValue": false,
+      "schema": {
+       "type": "boolean",
+       "default": 0,
+       "pattern": "(0|1)"
+      }
+     },
+     {
+      "name": "country[]",
+      "in": "query",
+      "description": "country filter (case sensitive). Can be multiple",
+      "required": false,
+      "allowEmptyValue": true,
+      "explode": true,
+      "schema": {
+       "type": "array",
+       "items": [],
+       "default": null
+      }
+     },
+     {
+      "name": "city[]",
+      "in": "query",
+      "description": "city filter (case sensitive). Can be multiple",
+      "required": false,
+      "allowEmptyValue": true,
+      "explode": true,
+      "schema": {
+       "type": "array",
+       "items": [],
+       "default": null
+      }
+     },
+     {
+      "name": "repository[]",
+      "in": "query",
+      "description": "repository filter (case sensitive). Can be multiple",
+      "required": false,
+      "allowEmptyValue": true,
+      "explode": true,
+      "schema": {
+       "type": "array",
+       "items": [],
+       "default": null
+      }
+     },
+     {
+      "name": "collection[]",
+      "in": "query",
+      "description": "collection filter (case sensitive). Can be multiple",
+      "required": false,
+      "allowEmptyValue": true,
+      "explode": true,
+      "schema": {
+       "type": "array",
+       "items": [],
+       "default": null
+      }
+     },
+     {
+      "name": "shelfmark[]",
+      "in": "query",
+      "description": "shelfmark filter (case sensitive).",
+      "required": false,
+      "allowEmptyValue": true,
+      "explode": true,
+      "schema": {
+       "type": "array",
+       "items": [],
+       "default": null
+      }
+     },
+     {
+      "name": "language[]",
+      "in": "query",
+      "description": "language filter (case sensitive). Can be multiple",
+      "required": false,
+      "allowEmptyValue": true,
+      "explode": true,
+      "schema": {
+       "type": "array",
+       "items": [],
+       "default": null
+      }
+     },
+     {
+      "name": "support[]",
+      "in": "query",
+      "description": "support filter (case sensitive). Can be multiple",
+      "required": false,
+      "allowEmptyValue": true,
+      "explode": true,
+      "schema": {
+       "type": "array",
+       "items": [],
+       "default": null
+      }
+     },
+     {
+      "name": "documentType[]",
+      "in": "query",
+      "description": "document type filter (case sensitive). Can be multiple",
+      "required": false,
+      "allowEmptyValue": true,
+      "explode": true,
+      "schema": {
+       "type": "array",
+       "items": [],
+       "default": null
+      }
+     },
+     {
+      "name": "dating[]",
+      "in": "query",
+      "description": "dating filter (case sensitive). Can be multiple",
+      "required": false,
+      "allowEmptyValue": true,
+      "explode": true,
+      "schema": {
+       "type": "array",
+       "items": [],
+       "default": null
+      }
+     },
+     {
+      "name": "illustration[]",
+      "in": "query",
+      "description": "illustrations filter. (case sensitive) Can be multiple",
+      "required": false,
+      "allowEmptyValue": true,
+      "explode": true,
+      "schema": {
+       "type": "array",
+       "items": [],
+       "default": null
+      }
+     },
+     {
+      "name": "subject[]",
+      "in": "query",
+      "description": "subjects filter (case sensitive). Can be multiple",
+      "required": false,
+      "allowEmptyValue": true,
+      "explode": true,
+      "schema": {
+       "type": "array",
+       "items": [],
+       "default": null
+      }
+     },
+     {
+      "name": "processType[]",
+      "in": "query",
+      "description": "process type filter (case sensitive). Can be multiple",
+      "required": false,
+      "allowEmptyValue": true,
+      "explode": true,
+      "schema": {
+       "type": "array",
+       "items": [],
+       "default": null
+      }
+     },
+     {
+      "name": "alt",
+      "in": "query",
+      "description": "searching in alt_shelfmarks or not. Default is yes",
+      "required": false,
+      "allowEmptyValue": false,
+      "schema": {
+       "type": "string",
+       "default": 1
+      }
+     },
+     {
+      "name": "nbPerPage",
+      "in": "query",
+      "description": "Results per page",
+      "required": false,
+      "allowEmptyValue": false,
+      "schema": {
+       "type": "string",
+       "default": 100,
+       "pattern": "\\d+"
+      }
+     },
+     {
+      "name": "page",
+      "in": "query",
+      "description": "page number",
+      "required": false,
+      "allowEmptyValue": false,
+      "schema": {
+       "type": "string",
+       "default": 1,
+       "pattern": "\\d+"
+      }
+     },
+     {
+      "name": "withAggregations",
+      "in": "query",
+      "description": "display aggregations",
+      "required": false,
+      "allowEmptyValue": false,
+      "schema": {
+       "type": "string",
+       "default": 0,
+       "pattern": "(0|1)"
+      }
+     },
+     {
+      "name": "sort",
+      "in": "query",
+      "description": "The direction desc|asc can be set using a colon (`date_creation`, `identifier` fields available). Ex : date_creation:asc",
+      "required": false,
+      "allowEmptyValue": true,
+      "schema": {
+       "type": "string",
+       "default": null,
+       "pattern": "%app.sortregex%"
+      }
+     },
+     {
+      "name": "strict",
+      "in": "query",
+      "description": "If set at 1, filters are case sensitive",
+      "required": false,
+      "allowEmptyValue": false,
+      "schema": {
+       "type": "string",
+       "default": 0,
+       "pattern": "(0|1)"
+      }
+     },
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "$ref": "#/components/schemas/Successful"
+     },
+     "404": {
+      "$ref": "#/components/schemas/Error404"
+     }
+    }
+   }
+  },
+  "/manuscripts/{id}/reproductions": {
+   "get": {
+    "tags": [
+     "Manuscripts"
+    ],
+    "summary": "List of reproductions for a manuscript.",
+    "operationId": "get_app_medium_reproduction_reproduction_getreproductionsformanuscript",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "query",
+      "description": "Manuscript id",
+      "required": false,
+      "allowEmptyValue": true,
+      "schema": {
+       "type": "string",
+       "default": "null"
+      }
+     },
+     {
+      "name": "ark",
+      "in": "query",
+      "description": "Manuscript Ark identifier",
+      "required": false,
+      "allowEmptyValue": true,
+      "schema": {
+       "type": "string",
+       "default": "null"
+      }
+     },
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "pattern": "[0-9]+"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "$ref": "#/components/schemas/Successful"
+     },
+     "404": {
+      "$ref": "#/components/schemas/Error404"
+     }
+    }
+   }
+  },
+  "/manuscripts/ark:/{ark}/reproductions": {
+   "get": {
+    "tags": [
+     "Manuscripts"
+    ],
+    "summary": "List of reproductions for a manuscript.",
+    "operationId": "get_app_medium_reproduction_reproduction_getreproductionsformanuscript_1",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "query",
+      "description": "Manuscript id",
+      "required": false,
+      "allowEmptyValue": true,
+      "schema": {
+       "type": "string",
+       "default": "null"
+      }
+     },
+     {
+      "name": "ark",
+      "in": "query",
+      "description": "Manuscript Ark identifier",
+      "required": false,
+      "allowEmptyValue": true,
+      "schema": {
+       "type": "string",
+       "default": "null"
+      }
+     },
+     {
+      "name": "ark",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "pattern": "63955/m[a-z0-9]+"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "$ref": "#/components/schemas/Successful"
+     },
+     "404": {
+      "$ref": "#/components/schemas/Error404"
+     }
+    }
+   }
+  },
+  "/reproductions/{id}/views/jpeg/_export": {
+   "get": {
+    "tags": [
+     "Reproductions"
+    ],
+    "summary": "Export jpg views to zip format (filename reproduction{id}.zip)",
+    "operationId": "get_app_medium_reproduction_sommaire_exportviewsjpeg",
+    "parameters": [
+     {
+      "name": "ratio",
+      "in": "query",
+      "description": "ratio for size",
+      "required": false,
+      "allowEmptyValue": false,
+      "schema": {
+       "type": "string",
+       "default": "25",
+       "pattern": "(25|50|full)"
+      }
+     },
+     {
+      "name": "sorted",
+      "in": "query",
+      "description": "sorted by order field",
+      "required": false,
+      "allowEmptyValue": false,
+      "schema": {
+       "type": "string",
+       "default": "no"
+      }
+     },
+     {
+      "name": "views",
+      "in": "query",
+      "description": "list of views",
+      "required": false,
+      "allowEmptyValue": false,
+      "schema": {
+       "type": "string",
+       "default": []
+      }
+     },
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "$ref": "#/components/schemas/Successful"
+     },
+     "404": {
+      "$ref": "#/components/schemas/Error404"
+     }
+    },
+    "security": [
+     {
+      "JWT": []
+     }
+    ]
+   }
+  },
+  "/reproductions/{id}/views/csv/_export": {
+   "get": {
+    "tags": [
+     "Reproductions"
+    ],
+    "summary": "Export views",
+    "operationId": "get_app_medium_reproduction_sommaire_exportviewscsv",
+    "parameters": [
+     {
+      "name": "filename",
+      "in": "query",
+      "description": "filename",
+      "required": false,
+      "allowEmptyValue": false,
+      "schema": {
+       "description": "name of file",
+       "type": "string",
+       "default": null,
+       "pattern": "[a-zA-Z\\.]"
+      }
+     },
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "$ref": "#/components/schemas/Successful"
+     },
+     "404": {
+      "$ref": "#/components/schemas/Error404"
+     }
+    },
+    "security": [
+     {
+      "JWT": []
+     }
+    ]
+   }
+  },
+  "/manuscripts/{id}/all-links": {
+   "get": {
+    "tags": [
+     "Manuscripts"
+    ],
+    "summary": "List all links related to the manuscript.",
+    "operationId": "get_app_medium_utils_link_getlistalllinks",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "query",
+      "description": "Manuscript id",
+      "required": false,
+      "allowEmptyValue": true,
+      "schema": {
+       "type": "string",
+       "default": "null"
+      }
+     },
+     {
+      "name": "ark",
+      "in": "query",
+      "description": "Manuscript Ark identifier",
+      "required": false,
+      "allowEmptyValue": true,
+      "schema": {
+       "type": "string",
+       "default": "null"
+      }
+     },
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "pattern": "\\d+"
+      }
+     }
+    ],
+    "responses": {
+     "201": {
+      "$ref": "#/components/schemas/Successful"
+     },
+     "404": {
+      "$ref": "#/components/schemas/Error404"
+     }
+    }
+   }
+  },
+  "/manuscripts/ark:/{ark}/all-links": {
+   "get": {
+    "tags": [
+     "Manuscripts"
+    ],
+    "summary": "List all links related to the manuscript.",
+    "operationId": "get_app_medium_utils_link_getlistalllinks_1",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "query",
+      "description": "Manuscript id",
+      "required": false,
+      "allowEmptyValue": true,
+      "schema": {
+       "type": "string",
+       "default": "null"
+      }
+     },
+     {
+      "name": "ark",
+      "in": "query",
+      "description": "Manuscript Ark identifier",
+      "required": false,
+      "allowEmptyValue": true,
+      "schema": {
+       "type": "string",
+       "default": "null"
+      }
+     },
+     {
+      "name": "ark",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "pattern": "63955/m[a-z0-9]+"
+      }
+     }
+    ],
+    "responses": {
+     "201": {
+      "$ref": "#/components/schemas/Successful"
+     },
+     "404": {
+      "$ref": "#/components/schemas/Error404"
+     }
+    }
+   }
+  },
+  "/repositories/{id}/related-links": {
+   "get": {
+    "tags": [
+     "Repositories"
+    ],
+    "summary": "Get a list of related links.",
+    "operationId": "get_app_medium_utils_link_getexternalurl",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "$ref": "#/components/schemas/Successful"
+     },
+     "404": {
+      "$ref": "#/components/schemas/Error404"
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "shelfmark": {
+    "required": [
+     "idno",
+     "collection",
+     "type"
+    ],
+    "properties": {
+     "idno": {
+      "type": "string"
+     },
+     "collection": {
+      "description": "Collection identifier",
+      "type": "integer"
+     },
+     "type": {
+      "type": "integer",
+      "default": 1
+     },
+     "note": {
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "manuscript": {
+    "required": [
+     "support"
+    ],
+    "properties": {
+     "support": {
+      "description": "A support identifier (/support-types)",
+      "type": "integer"
+     },
+     "content": {
+      "type": "string"
+     },
+     "dimensions": {
+      "type": "string"
+     },
+     "availability": {
+      "type": "string"
+     },
+     "nbpage": {
+      "description": "Page numbering",
+      "type": "string"
+     },
+     "note": {
+      "type": "string"
+     },
+     "dating": {
+      "type": "string"
+     },
+     "publication": {
+      "description": "Publication settings",
+      "type": "string"
+     },
+     "bookbinding": {
+      "type": "string"
+     },
+     "other_shelfmarks": {
+      "description": "List of other shelfmarks using a separator",
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "names": {
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "main": {
+      "type": "boolean",
+      "default": 0
+     }
+    },
+    "type": "object"
+   },
+   "repository": {
+    "required": [
+     "name",
+     "city"
+    ],
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "city": {
+      "type": "integer"
+     },
+     "short_name": {
+      "type": "string"
+     },
+     "repository_code": {
+      "type": "string"
+     },
+     "address": {
+      "type": "string"
+     },
+     "numbers": {
+      "type": "string"
+     },
+     "managing_institution": {
+      "type": "string"
+     },
+     "publicaton": {
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "collection": {
+    "required": [
+     "name"
+    ],
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "origin": {
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "collection_names": {
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "origin": {
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "country": {
+    "required": [
+     "name"
+    ],
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "short_name": {
+      "type": "string"
+     },
+     "geonames": {
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "city": {
+    "required": [
+     "name"
+    ],
+    "properties": {
+     "name": {
+      "type": "string"
+     },
+     "short_name": {
+      "type": "string"
+     },
+     "geonames": {
+      "type": "string"
+     },
+     "latitude": {
+      "type": "string"
+     },
+     "longitude": {
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "reproduction": {
+    "required": [
+     "subject",
+     "process_type",
+     "progress_status"
+    ],
+    "properties": {
+     "subject": {
+      "type": "integer"
+     },
+     "process_type": {
+      "type": "integer"
+     },
+     "progress_status": {
+      "type": "integer"
+     },
+     "note": {
+      "type": "string"
+     },
+     "nb_global_views": {
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "storage": {
+    "required": [
+     "storage_type",
+     "place",
+     "support_identifier"
+    ],
+    "properties": {
+     "type": {
+      "type": "integer"
+     },
+     "place": {
+      "type": "integer"
+     },
+     "support_identifier": {
+      "type": "string"
+     },
+     "notes": {
+      "type": "string"
+     },
+     "source": {
+      "type": "string"
+     },
+     "origin": {
+      "type": "string"
+     },
+     "media_condition": {
+      "type": "string"
+     },
+     "archiving": {
+      "type": "string"
+     },
+     "photographer": {
+      "type": "string"
+     },
+     "elements_count": {
+      "type": "string"
+     },
+     "operator": {
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "link": {
+    "required": [
+     "href",
+     "title",
+     "type"
+    ],
+    "properties": {
+     "href": {
+      "type": "string",
+      "example": "http://jonas.irht.cnrs.fr/14"
+     },
+     "type": {
+      "type": "string",
+      "example": "Notice"
+     },
+     "title": {
+      "description": "The type of origin",
+      "example": "Jonas"
+     }
+    },
+    "type": "object"
+   },
+   "identifier": {
+    "required": [
+     "id"
+    ],
+    "properties": {
+     "id": {
+      "type": "integer"
+     }
+    },
+    "type": "object",
+    "nullable": false
+   },
+   "section": {
+    "type": "object",
+    "allOf": [
+     {
+      "$ref": "#/components/schemas/identifier"
+     },
+     {
+      "properties": {
+       "comment": {
+        "type": "string",
+        "nullable": true
+       }
+      },
+      "type": "object"
+     }
+    ]
+   },
+   "stored_in": {
+    "properties": {
+     "content": {
+      "type": "string"
+     },
+     "path": {
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "contact": {
+    "properties": {
+     "lastname": {
+      "type": "string"
+     },
+     "firstname": {
+      "type": "string"
+     },
+     "civility": {
+      "type": "integer"
+     },
+     "type": {
+      "type": "integer"
+     },
+     "notes": {
+      "type": "string"
+     },
+     "main": {
+      "type": "boolean"
+     }
+    },
+    "type": "object"
+   },
+   "contact_detail": {
+    "properties": {
+     "type": {
+      "type": "integer"
+     },
+     "details": {
+      "type": "string"
+     }
+    },
+    "type": "object"
+   },
+   "source": {
+    "type": "object",
+    "allOf": [
+     {
+      "$ref": "#/components/schemas/identifier"
+     },
+     {
+      "properties": {
+       "date": {
+        "type": "string",
+        "format": "date"
+       }
+      },
+      "type": "object"
+     }
+    ]
+   },
+   "user": {
+    "properties": {
+     "email": {
+      "type": "string"
+     },
+     "firstname": {
+      "type": "string"
+     },
+     "lastname": {
+      "type": "string"
+     },
+     "plainPassword": {
+      "type": "string"
+     },
+     "active": [],
+     "roles": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "institution": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "type": "object"
+   },
+   "UnauthorizedError": {
+    "description": "Credentials are missing or invalid"
+   },
+   "Created": {
+    "description": "Object created"
+   },
+   "Updated": {
+    "description": "Object updated"
+   },
+   "Deleted": {
+    "description": "Object deleted"
+   },
+   "Successful": {
+    "description": "Returned when successful"
+   },
+   "Error404": {
+    "description": "Returned when page not found"
+   },
+   "Existing": {
+    "description": "Association already set"
+   },
+   "BadRequest": {
+    "description": "Something wrong with data provided"
+   },
+   "TokenExpired": {
+    "description": "Token is expired"
+   }
+  },
+  "securitySchemes": {
+   "JWT": {
+    "type": "apiKey",
+    "description": "Your Json Web Token",
+    "name": "X-Authorization",
+    "in": "header",
+    "bearerFormat": "JWT"
+   }
+  }
+ },
+ "security": [
+  {
+   "JWT": []
+  }
+ ],
+ "tags": [
+  {
+   "name": "Manuscripts",
+   "description": "Access to manuscripts data"
+  },
+  {
+   "name": "Repositories",
+   "description": "Access to repositories data"
+  },
+  {
+   "name": "Repositories management"
+  },
+  {
+   "name": "Reproductions",
+   "description": "Reproductions"
+  }
+ ]
+}
