@@ -22,6 +22,12 @@ Delivery: private Hugging Face bucket https://huggingface.co/buckets/Digitalgold
 | Tübingen, UB, Md 2 | opendigi.ub.uni-tuebingen.de | manifest only (656 canvases, Wayback snapshot 2026-06-08) | FAILED: host unreachable from container (reset) and from HF sandbox (TCP timeout); Wayback holds only 9 images at 800 px | Tuebingen_Md2_PARTIAL/ | — |
 | Erfurt, UB, Dep. Erf. CA 8° 89 | DHB https://dhb.thulb.uni-jena.de/receive/ufb_cbu_00023344 | — | NOT DOWNLOADED: all DHB URLs incl. IIIF API redirect to a proof-of-work bot challenge; automated solving refused by permission classifier | — | — |
 | Prague, NK ČR, XI C 2 | manuscripta.cz NK_XI_C_2 | — | NO DIGITISATION FOUND (manuscripta.cz: no digital copy; Europeana API: no NK ČR hit) | — | — |
+| Cambridge, Trinity College, O.2.40 (James 1144; added on request, user-supplied manifest) | IIIF v2 https://mss-cat.trin.cam.ac.uk/Manuscript/O.2.40/manifest.json, size `full`; image server on port 8183 (unreachable from container, fetched in HF sandbox). Licence CC BY-NC 4.0 | 185/185 JPEG, 0 failed, 0 truncated (1516.3 MB images) | DONE | Cambridge_Trinity_O.2.40.zip (1,516,544,452) | d6af0e391ddcb1c446b1308862470fc9dbcb040c13d3268da47f3569367017dc |
+
+User-supplied manifest (sha256 75a31327…) vs live manifest (sha256 6090f98f…): identical image-service list
+(sha256 of the 185 joined service IDs = e956aa8a… for both); the only difference is `?utm_source=chatgpt.com`
+appended to the user copy's own @id (154,404 vs 154,381 bytes). 9 of 185 service IDs contain literal spaces; the
+downloader now percent-encodes them.
 
 Local container copy of Florence zip (also contains IA's derived JP2 zip): 1,052,033,150 bytes.
 ONB image size: ONB info.json lists 1358×1887 as the largest size for Cod. 5327 p.1 — this is ONB's public maximum, not a choice made here.

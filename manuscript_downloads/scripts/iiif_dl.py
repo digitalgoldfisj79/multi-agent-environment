@@ -61,7 +61,7 @@ def main():
         safe = re.sub(r'[^A-Za-z0-9._-]+', '_', lab)[:60]
         dest = os.path.join(a.out, f'{i:04d}_{safe}.jpg')
         size = a.size if not a.size.isdigit() else f'{a.size},'
-        url = f'{sid}/full/{size}/0/{a.quality}.jpg' if sid else direct
+        url = (f'{sid}/full/{size}/0/{a.quality}.jpg' if sid else direct).replace(' ', '%20')
         jobs.append((i, lab, url, dest))
     log = []
     def work(j):
