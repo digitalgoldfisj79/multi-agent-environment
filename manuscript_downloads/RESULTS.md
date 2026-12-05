@@ -10,6 +10,9 @@
 
 ## Status table (final, 2026-12-05)
 
+UPDATE 2026-12-05: user reports Erfurt CA 8° 89 downloaded via Codex from the manifest JSON (not verified by Claude: no file seen).
+Tübingen re-tested 2026-12-05: opendigi still unreachable from container (www.ub.uni-tuebingen.de reachable, HTTP 200).
+
 Delivery: private Hugging Face bucket https://huggingface.co/buckets/Digitalgoldfish79/astro-mss-facsimiles
 (listing verified with hf_fs after upload). Vatican and Florence zips also exist in the session container (ephemeral).
 
